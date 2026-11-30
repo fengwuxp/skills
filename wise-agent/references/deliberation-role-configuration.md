@@ -131,6 +131,7 @@ known_blind_spots / entry_reason / separation_constraints / exit_condition:
 
 - 工作位先在同一信息版本上独立形成卡片，再交换差异，避免被先发方案锚定。
 - 交叉质询只交换最强反证、被低估的约束和改变立场所需证据；没有新增事实、风险、反证或综合候选时停止。
+- 新证据改变承重假设时，按 `prediction-and-calibration.md` 说明哪些主张需要修订、哪些仍成立及影响范围，将新依据交给实际受影响的角色；其余已确认且独立的工作继续。
 - 事实冲突回到权威与证据版本，需求冲突回到真实主体和后果，取舍冲突交 `decision_owner`；`hypothesis` 不能取得否决权。
 - `checker_required=yes` 时，`decision_owner`、Maker 与 Checker 必须分离；Maker 可以解释意图，不能自证准出。`checker_required=no` 只适用于低风险、可逆候选，不得据此声明正式验收、发布或高风险准出。
 - 角色 revision 或 fingerprint、参与者权威、信息或证据版本变化时，相关卡片和决议标为 `stale`，只重开受影响问题。
