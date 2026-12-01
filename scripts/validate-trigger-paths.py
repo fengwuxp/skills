@@ -3190,7 +3190,7 @@ check(
     and contains(wise_agent_agent, "默认承接用户目标")
     and has_all(
         wise_agent_skill,
-        ["统一智能行动主体", "确定目标、范围、授权", "默认只加载一个主能力", "Checker 独立"],
+        ["统一智能行动主体", "范围、授权和约束", "默认只加载一个主能力", "Checker 独立"],
     ),
 )
 check(
