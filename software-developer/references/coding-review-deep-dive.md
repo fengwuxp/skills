@@ -12,7 +12,7 @@
 ## 不适用场景
 
 - 用户只要求通用 Clean Code 启发时，优先读 `clean-code.md`。
-- 用户要求完整架构方案、系统分析设计或生产变更方案时，先读 `scenario-routing.md` 选择专项 reference。
+- 用户要求完整架构方案、系统分析设计或生产变更方案时，先读 `../../senior-software-architect/references/scenario-routing.md` 选择专项 reference。
 - 未阅读代码、diff、测试或调用链时，不输出确定性 Review 结论。
 
 ## 读取后必须产出
@@ -24,7 +24,7 @@
 ## 需要继续读取的 reference
 
 - Java/Spring 强制规则先读项目本地规范和 `wind-coding-conventions` 通用层；Wind 专项按依赖或上下文启用。
-- Review 输出格式读 `review-and-output-templates.md`。
+- Review 输出格式读 `../../senior-software-architect/references/review-and-output-templates.md`。
 - 测试问题读 `testing.md`；生产、安全或外部依赖风险读对应专项 reference。
 
 ## 按任务读取索引
@@ -35,20 +35,20 @@
 | Java/Wind 源码 Review | `规则结果消费`、`重点问题定级` | 不复制项目本地规范或规则 Skill 正文 |
 | 架构坏味扫描 | `架构健康扫描契约`、`Review 问题模式`、按需读取 `Java 架构坏味启发式扫描` | 不按行数、依赖数机械重构 |
 | 复杂性和模块边界 Review | `架构健康扫描契约`、`Review 导航顺序`、`编码判断顺序`、`Review 问题模式` | 不把类多、方法短或测试通过当设计良好证据 |
-| 设计依据涉及类似系统或未核实机制 | `architecture.md` 的 `2.1 类似系统调研与适配` | 不因缺少调研记录制造 finding |
+| 设计依据涉及类似系统或未核实机制 | `../../senior-software-architect/references/architecture.md` 的 `2.1 类似系统调研与适配` | 不因缺少调研记录制造 finding |
 | 原则和 DDD 误用扫描 | `Review 问题模式`、`原则误用 CR 提示` | 不把原则名或 DDD 术语当作问题证据 |
 | 复用和方法抽取判断 | `编码判断顺序`、`Review 问题模式` | 不为一行包装或偶发重复抽公用工具 |
 | 过度设计专项 CR | `最小正确实现 / 过度设计专项 CR`、`Review 问题模式` | 不替代正确性、安全、性能和业务语义 Review |
 | Open Code Review / OCR 输出判读 | `Review 导航顺序`、`重点问题定级`、`整改建议写法` | 不把外部工具输出当最终 CR |
 | 大 PR / 多文件 Review | `Review 导航顺序`、`重点问题定级` | 不从边角文件或格式问题开始 |
-| Review 交付 | `整改建议写法`、`红线`，再读 `review-and-output-templates.md` | 不输出“优化一下”类不可执行建议 |
+| Review 交付 | `整改建议写法`、`红线`，再读 `../../senior-software-architect/references/review-and-output-templates.md` | 不输出“优化一下”类不可执行建议 |
 
 ## Review 导航顺序
 
 处理多文件、大变更或上下文不完整的 Review 时，先判断整体方向，再进入细节：
 
 1. 先看变更说明和整体目的：本次变更是否应该发生，是否属于当前系统方向，是否有清楚的 what / why / 验证信息。
-   当关键设计依据涉及类似系统经验，或未知机制、真实备选会影响当前判断时，按 `architecture.md` 第 2.1 节核对适配；当前源码和契约足以判断时直接审查，不因缺少调研文档而阻塞。
+   当关键设计依据涉及类似系统经验，或未知机制、真实备选会影响当前判断时，按 `../../senior-software-architect/references/architecture.md` 第 2.1 节核对适配；当前源码和契约足以判断时直接审查，不因缺少调研文档而阻塞。
 2. 先看主路径和核心文件：从业务规则、接口契约、状态流转、数据写入、外部依赖、并发或权限安全等主要影响面开始。
 3. 重大设计问题先反馈：如果主路径存在明显边界、契约或复杂度问题，先给出阻塞意见，避免作者继续在错误方向上堆叠后续变更。
 4. 再按逻辑顺序看其余文件：可以先读测试理解行为，再读实现；也可以按调用链、模块依赖或代码审查工具顺序推进，但必须覆盖被分配审查的范围。
@@ -60,12 +60,12 @@
 
 ## 编码判断顺序
 
-进入代码 CR 时，先按 `project-governance-service-api-modeling.md` 的“能力价值与架构裁决”核对本轮接口与方法；依据当前源码、调用方和测试重新判断，不能沿用写前结论直接准出，再按以下顺序展开问题。
+进入代码 CR 时，先按 `../../senior-software-architect/references/project-governance-service-api-modeling.md` 的“能力价值与架构裁决”核对本轮接口与方法；依据当前源码、调用方和测试重新判断，不能沿用写前结论直接准出，再按以下顺序展开问题。
 
 1. **先看业务语义**：名称、模型、方法和测试是否表达真实业务意图。
 2. **再看领域语言**：关键对象、动作、状态和异常是否使用业务能理解的统一语言；同一词在不同上下文中是否被强行统一或混用。
 3. **再看边界方向**：Controller、Application、Domain、Infrastructure、Converter、Repository 是否各司其职。
-4. **再看契约完整性**：按 `project-governance-service-api-modeling.md` 的“契约与模型裁决”和“契约与实现对齐”核对承诺与实现，不能仅凭签名未变认定兼容，也不能把影响业务判断的状态当作实现细节隐藏。
+4. **再看契约完整性**：按 `../../senior-software-architect/references/project-governance-service-api-modeling.md` 的“契约与模型裁决”和“契约与实现对齐”核对承诺与实现，不能仅凭签名未变认定兼容，也不能把影响业务判断的状态当作实现细节隐藏。
 5. **再看失败路径**：异常、事务、重试、补偿、日志、告警和人工兜底是否匹配风险。
 6. **再看工程一致性**：命名、格式、工具使用、测试、依赖和本地项目风格是否一致；涉及生成文件或脚手架时，按 `workflow.md` 的“生成产物与脚手架”核对权威源、维护方式及覆盖边界。
 7. **最后看复用质量**：抽取的方法、工具类和参数对象是否提升业务表达、稳定复用和测试边界，而不是制造跳转和调用链复杂度。
@@ -112,7 +112,7 @@ Review 输出要说明真实后果，不只写“建议优化”。
 
 ## 规则结果消费
 
-Java 源码任务先读取项目本地规范和 `wind-coding-conventions` 的通用 Java 层；只有存在 Wind 高置信度信号时才叠加专项。规则 Skill 只提供适用层级和偏差，架构师负责把每条偏差映射到源码事实、业务不变量、契约、失败路径、测试和生产风险。
+Java 源码任务先读取项目本地规范和 `wind-coding-conventions` 的通用 Java 层；只有存在 Wind 高置信度信号时才叠加专项。规则 Skill 只提供适用层级和偏差，软件开发者负责把每条偏差映射到源码事实、业务不变量、契约、失败路径、测试和生产风险。
 
 规则发现不得直接决定严重级别。Review 时逐条回答：
 

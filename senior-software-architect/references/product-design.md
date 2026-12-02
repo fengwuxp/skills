@@ -26,7 +26,7 @@
 ## 需要继续读取的 reference
 
 - 完整产品方案读 `产品架构专家`。
-- 系分设计读 `system-analysis-design.md`；测试资产读 `testing.md`。
+- 系分设计读 `system-analysis-design.md`；测试资产读 `../../software-developer/references/testing.md`。
 - 架构图形化读 `diagram-output.md`；工程治理读 `project-governance-standards.md`。
 
 ## 按任务读取索引
@@ -37,7 +37,7 @@
 | 能力到工程映射 | `3. 能力边界与工程映射`、`5. 面向开发的友好性` | 不替产品专家补完整能力地图 |
 | 流程图和表达检查 | `4. 图文表达方式` | 不把图当作需求验收 |
 | 测试友好性和验收 | `6. 面向测试的友好性`、`9. 工程侧 Review 清单` | 不写不可验证验收标准 |
-| 业务驱动验证到 TDD 映射 | `3.2 业务驱动验证闭环`、`3.3 业务驱动验证到 TDD 映射`，再读 `testing.md` | 不把所有业务验证都塞进单元测试 |
+| 业务驱动验证到 TDD 映射 | `3.2 业务驱动验证闭环`、`3.3 业务驱动验证到 TDD 映射`，再读 `../../software-developer/references/testing.md` | 不把所有业务验证都塞进单元测试 |
 | 是否转交产品专家 | `8. 需要转交产品架构专家的事项`、`10. 与其他规范的关系` | 不自行下金融、合规或产品结论 |
 
 ## 目录
@@ -172,7 +172,7 @@
 
 ## 6. 面向测试的友好性
 
-测试友好的材料必须能提取正常、异常、边界、权限、幂等、并发、兼容和状态机场景；测试层级、数据和通过标准复用 `testing.md`。
+测试友好的材料必须能提取正常、异常、边界、权限、幂等、并发、兼容和状态机场景；测试层级、数据和通过标准复用 `../../software-developer/references/testing.md`。
 
 ## 7. 设计严谨性原则
 
@@ -215,4 +215,4 @@
 - `project-governance-standards.md`：定义项目落地规范、评审清单和工程治理要求。
 - `skill-tree.md`：定义产品语义校准能力在架构师技能树中的位置。
 - `knowledge-graph.md`：定义业务知识、产品语义和工程映射的索引。
-- `testing.md`：定义验收标准如何沉淀为测试资产。
+- `../../software-developer/references/testing.md`：定义验收标准如何沉淀为测试资产。

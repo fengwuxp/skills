@@ -28,9 +28,9 @@
 
 - AI 协作总纲读 `ai-assisted-engineering.md`。
 - 端到端 AI Native 产品到研发流程、角色编排和 GSD / 工程执行准入判断按 `SKILL.md` 工作原则核对目标、约束、授权和验收；有既有准入结论时核对其有效事实，否则使用已确认的用户与项目事实，并在已经进入工程侧大项目编排后细化任务包、上下文账本、Wave 和验证矩阵。产品侧上下文缺口回到 `product-architecture-expert/references/ai-native-product-context.md`。
-- 生命周期、验证命令和 Git 边界读 `workflow.md`。
+- 生命周期、验证命令和 Git 边界读 `../../software-developer/references/workflow.md`。
 - 受控工程执行 Loop 的工程细节读 `cad-mode.md`；Execution Grant 和 Git 授权服从其既有权威来源。
-- Java 代码修改读项目本地规范、`wind-coding-conventions` 通用层和 `coding-review-deep-dive.md`；Wind 专项按依赖或上下文启用；测试读 `testing.md`。
+- Java 代码修改读项目本地规范、`wind-coding-conventions` 通用层和 `../../software-developer/references/coding-review-deep-dive.md`；Wind 专项按依赖或上下文启用；测试读 `../../software-developer/references/testing.md`。
 - 生产、数据、安全或外部依赖读 `production-readiness.md`、`negative-constraints.md` 和对应专项 reference。
 
 ## 按任务读取索引
@@ -450,7 +450,7 @@ GSD Round 0
 - 是否满足阶段退出条件。
 - 下一阶段建议或停止条件。
 
-大项目最终收口必须回到 `workflow.md` 的 Review/Ship：验证证据、残余风险、回滚/监控、Git 边界和需要用户判断的事项都要明确。
+大项目最终收口必须回到 `../../software-developer/references/workflow.md` 的 Review/Ship：验证证据、残余风险、回滚/监控、Git 边界和需要用户判断的事项都要明确。
 
 ## 15. 外部 GSD 来源边界
 

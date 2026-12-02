@@ -1,6 +1,6 @@
 # Spec 模板最佳实践
 
-本文定义知止者研发流程中 Spec / SDD / OpenSpec / Harness 输入的模板落地方式。它用于把意图压缩成可审、可执行、可验证的约束，不替代 `产品架构专家` 的 PRD，也不替代 `资深架构师` 的系统设计、测试和源码级 CR。
+本文定义知止者研发流程中 Spec / SDD / OpenSpec / Harness 输入的模板落地方式。它用于把意图压缩成可审、可执行、可验证的约束，不替代 `product-architecture-expert` 的 PRD、`senior-software-architect` 的系统设计或 `software-developer` 的实现、测试和源码级 CR。
 
 ## 使用时机
 
@@ -15,7 +15,7 @@
 ## 不适用场景
 
 - 只写普通 PRD、产品方案、Backlog 或 User Story，优先交给 `产品架构专家`。
-- 只做具体架构设计、代码修改、补测试、源码级 CR 或生产变更，优先交给 `资深架构师`。
+- 具体架构设计与生产风险判断交给 `senior-software-architect`；代码修改、补测试和源码级 CR 交给 `software-developer`。
 - 只想复制外部 ASD / SSD Harness 的目录、命令、脚本、模板或安装方式；本仓库只吸收可迁移方法，不把外部 Harness 写成默认依赖。
 - 缺少业务目标、owner、对象、规则和验收种子时，不直接输出完整 Spec；先回到 Round 0 或产品上下文包。
 
@@ -38,7 +38,7 @@
 - 项目执行规范 组合、GSD + 项目执行规范、状态机、Ledger、预算 / 时间盒和跨轮交接读 `execution-specification.md`。
 - AI 代码交付闭环、独立验证、CR 减负和指标读 `code-delivery.md`。
 - 验证矩阵、CR、发布和复盘读 `verification-review-release.md`。
-- 具体系统设计、测试策略、TDD、补测试和源码级 CR 回到 `senior-software-architect`。
+- 具体系统设计回到 `senior-software-architect`；可执行测试策略、TDD、补测试和源码级 CR 回到 `software-developer`。
 
 ## 按任务读取索引
 

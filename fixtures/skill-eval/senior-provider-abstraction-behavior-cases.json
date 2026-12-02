@@ -15,16 +15,25 @@
         "senior-software-architect/agents/openai.yaml",
         "senior-software-architect/references/scenario-routing.md",
         "senior-software-architect/references/project-governance-service-api-modeling.md",
-        "senior-software-architect/references/workflow.md",
-        "senior-software-architect/references/coding-review-deep-dive.md",
+        "senior-software-architect/references/review-and-output-templates.md",
+        "software-developer/SKILL.md",
+        "software-developer/references/workflow.md",
+        "software-developer/references/coding-review-deep-dive.md",
+        "software-developer/references/testing.md",
+        "software-developer/references/testing-practices.md",
+        "software-developer/references/testing-practices-java-spring-common.md",
+        "software-developer/references/testing-practices-java-unit-db.md",
+        "software-developer/references/testing-practices-java-service-flow.md",
+        "software-developer/references/testing-practices-business-funds.md",
         "senior-software-architect/references/architecture.md",
+        "wind-coding-conventions/SKILL.md",
         "wind-coding-conventions/references/code-style.md",
         "wind-coding-conventions/references/java-coding-conventions.md",
         "wind-coding-conventions/references/wind-coding-conventions.md",
         "wind-coding-conventions/references/wind-coding-examples.md",
         "llm-coding-hygiene/SKILL.md"
       ],
-      "sha256": "f790f0e6ae790ed6942d5bda4b7b107e49dfaa3f20175ea86e060c2f4724342b"
+      "sha256": "f80dd534c94de569731458c2e1e96a41dae24a3be303ace7db614c2268ac570f"
     }
   },
   "rubric": {

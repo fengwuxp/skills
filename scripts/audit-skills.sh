@@ -91,7 +91,7 @@ check_script_patterns() {
   local distributed_test_sha
   if [[ -f scripts/test-distributed-skill-bundles.py ]]; then
     distributed_test_sha="$(shasum -a 256 scripts/test-distributed-skill-bundles.py)"
-    if [[ "${distributed_test_sha%% *}" == "98b9ce504d228c6888268e42dfa12209eb6cee4b0ebd4128b9361b9ac29ceb22" ]]; then
+    if [[ "${distributed_test_sha%% *}" == "3d9d12052d29879d0ba81356820a6c853dd368f2108ed23a9a515574fe1d3b2e" ]]; then
       output="$(printf '%s\n' "${output}" | awk -v prefix='./scripts/test-distributed-skill-bundles.py:' 'index($0, prefix) != 1')"
     fi
   fi

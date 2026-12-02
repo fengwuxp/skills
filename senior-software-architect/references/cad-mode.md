@@ -10,8 +10,8 @@
 
 ## 不适用场景
 
-- 简单、确定、局部、一次可完成的修改；使用 `workflow.md` 的快速编码模式。
-- 普通一次性交付；使用 `workflow.md` 的标准工程生命周期。
+- 简单、确定、局部、一次可完成的修改；使用 `../../software-developer/references/workflow.md` 的快速编码模式。
+- 普通一次性交付；使用 `../../software-developer/references/workflow.md` 的标准工程生命周期。
 - 业务语义、公共契约、数据模型、兼容策略或风险取舍仍未确认。
 - 用户只要求 Review、方案评估、概念讨论或明确不希望连续执行。
 
@@ -26,7 +26,7 @@
 - 项目执行规范、成功标准、预算和跨轮交接读取 `wise-agent/references/execution-specification.md`。
 - Loop 状态、反馈、无进展检测、执行前对账和恢复读取 `wise-agent/references/delivery-execution-control.md`。
 - 适用授权、Git 与高风险授权策略读取 `wise-agent/references/planning-execution-admission.md` 和项目授权规则。
-- 工程生命周期、验证命令和 Git 基础规约读取 `workflow.md`。
+- 工程生命周期、验证命令和 Git 基础规约读取 `../../software-developer/references/workflow.md`。
 - 大项目 Stage、Wave、Atomic Task 和上下文账本读取 `ai-large-project-orchestration.md`。
 
 本文只定义工程 profile 的准入、轮内动作、工程停止条件和回写，不复制 Goal、Loop、Grant、Git 或 GSD 规则。

@@ -1,6 +1,6 @@
 ---
 name: java-service-code-generator
-description: 根据 DDL/schema、Java 类或字段表格生成 Wind Java Service 脚手架；仅在用户明确要求生成、转换、脚手架或配套代码，且有结构化输入时触发。代码评审、Bug 修复和补测试优先交给架构师。
+description: 根据 DDL/schema、Java 类或字段表格生成 Wind Java Service 脚手架；仅在用户明确要求生成、转换、脚手架或配套代码，且有结构化输入时触发。代码评审、Bug 修复和补测试优先交给软件开发能力。
 ---
 
 # Java Service 代码生成
@@ -21,7 +21,7 @@ description: 根据 DDL/schema、Java 类或字段表格生成 Wind Java Service
 5. 将输入源归一为内部表结构模型，识别表名、表注释、字段、主键、空值约束、默认值、自增、字段注释和逻辑删除/租户/版本字段。
 6. 优先使用内置 `scripts/generate_scaffold.py` 做确定性生成；在本仓库维护时可使用 `python3 java-service-code-generator/scripts/generate_scaffold.py`，安装到 Codex 后可使用 `$CODEX_HOME/skills/java-service-code-generator/scripts/generate_scaffold.py`。
 7. 不确定时先生成到评审目录；业务模块和包名明确时，才直接生成到模块源码目录。
-8. 生成后对比附近已有代码，先按 `wind-coding-conventions` 检查通用 Java 约规，并根据项目证据叠加 Wind 专项，再交给 `senior-software-architect` 做源码级 CR；重点检查注释、空指针处理、参数数量、伪复用、MapStruct、Lombok、不可变对象、验证注解和查询链路可读性。
+8. 生成后对比附近已有代码，先按 `wind-coding-conventions` 检查通用 Java 约规，并根据项目证据叠加 Wind 专项，再交给 `software-developer` 做源码级 CR；重点检查注释、空指针处理、参数数量、伪复用、MapStruct、Lombok、不可变对象、验证注解和查询链路可读性。
 
 ## 输入源路由
 
@@ -49,7 +49,7 @@ description: 根据 DDL/schema、Java 类或字段表格生成 Wind Java Service
 ## 生成规程与参考
 
 - 详细代码生成规程、Entity/Request/Query/Service/MyBatis-Flex/类型映射规则见 `references/code-generation-rules.md`。
-- Wind 项目风格、模块约定和已知模式见 `references/wind-project-patterns.md`；生成后规则审查回到 `wind-coding-conventions`，源码级 CR / TDD 回到 `senior-software-architect`。
+- Wind 项目风格、模块约定和已知模式见 `references/wind-project-patterns.md`；生成后规则审查回到 `wind-coding-conventions`，源码级 CR / TDD 回到 `software-developer`。
 - 生成必须优先使用 `scripts/generate_scaffold.py`；脚本是确定性执行面，Skill 负责输入识别、参数推断和审查。
 
 ## 脚本安全边界
@@ -63,7 +63,7 @@ description: 根据 DDL/schema、Java 类或字段表格生成 Wind Java Service
 
 - 单次业务生成验证实际输入和生成结果；生成器维护才运行跨输入类型回归。验证范围与维护检查项由 `references/code-generation-rules.md` 的“生成后验证”统一持有。
 - Java 类或字段表格输入如果生成 DDL 草案，必须提示用户该 DDL 是推断结果，需要 DBA/架构师确认。
-- 检查 Entity、Request、Query、Service、ServiceImpl、Converter 是否符合 `references/code-generation-rules.md`，并用 `wind-coding-conventions` 做生成后规则审查；源码级 CR 交回 `senior-software-architect`，重点确认 Entity 不外露、服务接口不透传、MapStruct 不夹带业务逻辑。
+- 检查 Entity、Request、Query、Service、ServiceImpl、Converter 是否符合 `references/code-generation-rules.md`，并用 `wind-coding-conventions` 做生成后规则审查；源码级 CR 交回 `software-developer`，重点确认 Entity 不外露、服务接口不透传、MapStruct 不夹带业务逻辑。
 - 写入真实项目模块必须使用目标项目实际构建工具（Maven / Gradle 等）运行受影响模块的定向编译或测试；未能执行时状态只能是 `PENDING`，不得宣称生成代码已可交付或生产可用。
 - 最终向用户报告生成/修改的文件、关键假设和剩余风险；本仓库 Git 操作默认由用户执行。
 
@@ -81,5 +81,5 @@ description: 根据 DDL/schema、Java 类或字段表格生成 Wind Java Service
 - 不替代架构师、DBA 或业务负责人确认表设计、索引、唯一约束、金额精度、状态机、枚举和数据生命周期。
 - 不在未检查目标模块、基础包名、本地命名风格和已有文件冲突时写入真实源码目录。
 - 不默认覆盖已有文件；需要覆盖时必须先说明影响范围并取得用户确认。
-- 不生成绕过 `senior-software-architect` 编码红线的代码，包括 Java 关键字 / 保留字 / 受限标识符命名、用参数数量替代职责判断、伪复用、无意义一行方法抽取、吞异常、裸日志、敏感信息泄露或模糊空值契约。
+- 不生成绕过 `software-developer` 编码红线的代码，包括 Java 关键字 / 保留字 / 受限标识符命名、用参数数量替代职责判断、伪复用、无意义一行方法抽取、吞异常、裸日志、敏感信息泄露或模糊空值契约。
 - 不把 Java 类、字段表格、JSON、OpenAPI、IDL 或数据样例推断出的 DDL 当作已确认生产 DDL；必须标记为待 DBA/架构师确认。

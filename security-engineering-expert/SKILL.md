@@ -16,7 +16,7 @@ description: |
 
 - 产品主体、对象、规则和业务价值由 `product-architecture-expert` 持有；本 Skill消费已确认事实，补资产与资损、滥用和控制要求。
 - 支付对象、资金责任、账本、清结算和对账语义由 `payment-expert` 持有；本 Skill负责资金安全、账户接管、内部滥用、指令完整性、异常放款、止损和恢复，不改写支付事实。
-- 系统设计、代码实现、Bug、TDD、源码 CR 和生产变更由 `senior-software-architect` 持有；本 Skill提供安全不变量、攻击/滥用路径、控制约束和验收种子。修复已验证或可信的安全 finding 时，架构师仍持有工程交付责任，并按需加载 `codex-security:fix-finding` 作为专项方法能力。
+- 系统设计与架构取舍由 `senior-software-architect` 持有，代码实现、Bug、TDD、源码 CR 与实现验证由 `software-developer` 承接；本 Skill提供安全不变量、攻击/滥用路径、控制约束和验收种子。修复已验证或可信的安全 finding 时，软件开发能力仍持有代码交付责任，并按需加载 `codex-security:fix-finding` 作为专项方法能力。
 - 仅要求仓库/path 扫描、Git diff 扫描、finding 验证、仓库威胁模型或基于扫描证据的加固方案时，按 `references/security-scenario-routing.md` 使用精确的 `codex-security:*` 能力；本 Skill不重复实现扫描器，也不把扫描无发现当成安全完成。
 - 法律条款、监管适用性、牌照、隐私和正式合规结论交对应专业方；公开标准只作设计与验证基线。
 - 独立控制评估由与设计、实现责任分离的 Checker 或人类评估 Owner 持有；本 Skill为其准备范围、控制声明、证据和已知缺口，不代替独立性确认。

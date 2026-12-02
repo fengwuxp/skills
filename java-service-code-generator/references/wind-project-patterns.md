@@ -18,7 +18,7 @@
 
 ## 需要继续读取的 reference
 
-- 生成规程和验证读 `code-generation-rules.md`；Wind 规则审查交给 `wind-coding-conventions`，源码级 Review 交给 `资深架构师`。
+- 生成规程和验证读 `code-generation-rules.md`；Wind 规则审查交给 `wind-coding-conventions`，源码级 Review 交给 `software-developer`。
 
 ## 按任务读取索引
 

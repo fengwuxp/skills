@@ -197,6 +197,7 @@ def behavior_case_criteria_has(path: str, case_id: str, required_terms: tuple[st
 
 
 senior_skill = "senior-software-architect/SKILL.md"
+developer_skill = "software-developer/SKILL.md"
 senior_agent = "senior-software-architect/agents/openai.yaml"
 senior_routing = "senior-software-architect/references/scenario-routing.md"
 wind_skill = "wind-coding-conventions/SKILL.md"
@@ -208,18 +209,18 @@ wind_skill_java = "wind-coding-conventions/references/java-coding-conventions.md
 wind_skill_architecture = "wind-coding-conventions/references/wind-architecture-patterns.md"
 wind_skill_source_map = "wind-coding-conventions/references/source-map.md"
 senior_diagram = "senior-software-architect/references/diagram-output.md"
-workflow = "senior-software-architect/references/workflow.md"
+workflow = "software-developer/references/workflow.md"
 ai_engineering = "senior-software-architect/references/ai-assisted-engineering.md"
 production_readiness = "senior-software-architect/references/production-readiness.md"
 ai_large_project = "senior-software-architect/references/ai-large-project-orchestration.md"
 cad_mode = "senior-software-architect/references/cad-mode.md"
 negative_constraints = "senior-software-architect/references/negative-constraints.md"
 architecture = "senior-software-architect/references/architecture.md"
-testing = "senior-software-architect/references/testing.md"
+testing = "software-developer/references/testing.md"
 coding = wind_skill_java
 knowledge_graph = "senior-software-architect/references/knowledge-graph.md"
-review = "senior-software-architect/references/coding-review-deep-dive.md"
-debugging = "senior-software-architect/references/debugging-diagnosis.md"
+review = "software-developer/references/coding-review-deep-dive.md"
+debugging = "software-developer/references/debugging-diagnosis.md"
 adr_tradeoff = "senior-software-architect/references/adr-and-tradeoff.md"
 language_agnostic = "senior-software-architect/references/language-agnostic-architecture.md"
 security = "senior-software-architect/references/security-architecture.md"
@@ -253,14 +254,14 @@ project_governance_refs = [
 ]
 senior_project_modules = "senior-software-architect/references/project-governance-codebase-and-modules.md"
 testing_practice_refs = [
-    "senior-software-architect/references/testing-practices-java-spring-common.md",
-    "senior-software-architect/references/testing-practices-java-unit-db.md",
-    "senior-software-architect/references/testing-practices-java-web.md",
-    "senior-software-architect/references/testing-practices-java-service-flow.md",
-    "senior-software-architect/references/testing-practices-business-funds.md",
-    "senior-software-architect/references/testing-practices-non-java-and-selection.md",
+    "software-developer/references/testing-practices-java-spring-common.md",
+    "software-developer/references/testing-practices-java-unit-db.md",
+    "software-developer/references/testing-practices-java-web.md",
+    "software-developer/references/testing-practices-java-service-flow.md",
+    "software-developer/references/testing-practices-business-funds.md",
+    "software-developer/references/testing-practices-non-java-and-selection.md",
 ]
-testing_java_spring_common = "senior-software-architect/references/testing-practices-java-spring-common.md"
+testing_java_spring_common = "software-developer/references/testing-practices-java-spring-common.md"
 skill_tree_refs = [
     "senior-software-architect/references/skill-tree-architecture-design.md",
     "senior-software-architect/references/skill-tree-engineering-quality.md",
@@ -1231,7 +1232,7 @@ check(
         ["`wise-agent` 默认装载入口", "同一 Agent", "不产生第二人格或重复 Owner"],
     )
     and has_all(product_skill, ["知止者按需装载", "显式调用本 Skill 只表示优先装载该能力"])
-    and has_all(senior_skill, ["知止者按需装载", "显式调用本 Skill 只表示优先装载工程能力"])
+    and has_all(senior_skill, ["知止者持有目标、授权和最终交付", "同一Agent可以按需装载两项能力"])
     and has_all(document_skill, ["知止者按需装载", "显式调用只表示优先装载成文能力"])
     and has_all(hanzi_skill, ["知止者按需装载", "显式调用只表示优先装载考据能力"])
     and has_all(codegen_skill, ["知止者按需装载的确定性 Java Service 代码生成能力包"])
@@ -1770,13 +1771,7 @@ check(
             "源码设计、代码 CR、Bug 修复、TDD 和验证不触发本 Skill 主责",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "Java 设计、源码级 CR、TDD、Bug 修复和验证统一读取",
-            "架构师不复制约规正文",
-        ],
-    )
+    and has_all(developer_skill, ["wind-coding-conventions/references/code-style.md", "Java再加载", "Wind依赖", "缺少必需能力只暂停依赖它的写入"])
     and has_all(
         senior_routing,
         [
@@ -1804,7 +1799,7 @@ check(
             "senior-software-architect/references/project-governance-codebase-and-modules.md",
             "senior-software-architect/references/project-governance-service-api-modeling.md",
             "senior-software-architect/references/project-governance-data-security-quality.md",
-            "senior-software-architect/references/coding-review-deep-dive.md",
+            "software-developer/references/coding-review-deep-dive.md",
         ]
     ),
 )
@@ -2292,15 +2287,7 @@ check(
             "产品上下文交接卡（Product Context Card）",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "范围与结果收敛",
-            "任务文档和正式设计只留最终结论",
-            "按入口核对任务契约",
-            "不重开已确认的产品流程",
-        ],
-    )
+    and has_all(senior_skill, ["正式文档只保留当前采用的结论", "已确认决策不重复会商", "只暂停依赖该项的动作"])
     and has_all(
         "README.md",
         [
@@ -2428,7 +2415,7 @@ check(
             "依赖 / 配置冲突决策澄清门禁",
             "Java 项目以 `wind-coding-conventions` 的通用层为规则来源",
             "Wind 专项按声明、依赖、包名、类型或模块上下文启用",
-            "系统设计、TDD、源码级 CR、安全可靠性、生产风险和受控工程执行仍回 `资深架构师`",
+            "系统设计与生产风险回架构师，TDD、源码CR和代码执行回软件开发能力",
             "不把 WorkBuddy 类工具输出当成项目编码约规",
         ],
     )
@@ -2468,7 +2455,7 @@ check(
             "静默协同护栏",
             "只读源码 CR、仅诊断且不写代码、纯项目编码规范检查和文档任务不自动触发",
             "当前 Agent 持有目标、状态、授权和最终交付",
-            "`senior-software-architect` 持有工程实现、Bug 修复、TDD、源码 CR 和生产风险",
+            "`software-developer` 持有局部实现、Bug 修复、TDD、源码 CR 与代码交付",
             "Ponytail 只补最小正确实现和可删除复杂度专项检查",
             "Superpowers 只补 brainstorming、计划、TDD、调试、Review 和验证方法",
             "项目 `AGENTS.md`、源码、测试和项目编码约规优先",
@@ -3007,18 +2994,7 @@ check(
             "产品专家不输出 Engineering Handoff Card、生产交付卡、Plan Grant、Execution Grant 或上线批准",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "Product Context Card",
-            "Engineering Handoff Card",
-            "生产交付卡",
-            "不把交接卡当成 Execution Grant、测试通过、Git 授权或上线审批",
-            "按入口核对任务契约",
-            "声明视角并分离 Maker/Checker",
-            "独立 Checker 的证据不能由同一视角自证",
-        ],
-    )
+    and has_all(ai_engineering, ["Product Context Card", "Engineering Handoff Card", "生产交付卡", "三卡都不是 Plan Grant / Execution Grant、测试通过、CR 结论、生产审批或 Git 授权"]) and has_all(developer_skill, ["不要求先有架构文档或交接卡", "同一Agent加载两个Skill不构成独立审查"])
     and has_all(
         ai_engineering,
         [
@@ -3559,10 +3535,10 @@ check(
             "质量 / 测试门禁",
             "代码库理解 / 影响可视化门禁",
             "code-understanding-tools.md",
-            "测试策略、TDD、补测试、测试实现和测试代码 CR 回到 `senior-software-architect/references/testing.md`",
+            "测试策略、TDD、补测试、测试实现和测试代码 CR 回到 `software-developer/references/testing.md`",
             "OpenSpec 规定测什么业务事实",
             "产品专家提供验收种子",
-            "资深架构师设计和实现测试",
+            "软件开发设计和实现测试",
             "本技能编排质量门禁",
             "测试矩阵",
             "验证顺序",
@@ -3705,7 +3681,7 @@ check(
             "open-code-review",
             "open-code-review-delegate",
             "自动修复另行授权",
-            "资深架构师",
+            "software-developer",
         ],
     )
     and has_all(
@@ -3741,7 +3717,7 @@ check(
             "设计评审 / PRD-系分合议预审",
             "TDD / 测试设计",
             "编码实现 / AI Maker 执行",
-            "编码评审 / AI Checker / 架构师 CR",
+            "编码评审 / AI Checker / 独立源码 CR",
             "可用性 / 安全性 / 可靠性评估",
             "验证发布 / 监控 / 回滚准备",
             "生产反馈 / 复盘 / 知识回流",
@@ -3774,10 +3750,10 @@ check(
             "冒烟",
             "产品语义、PRD、验收种子和产品合议由 `product-architecture-expert` 负责",
             "Web UI、交互状态、可操作原型和可用性由 `ui-design-expert` 负责",
-            "代码实现和工程验证由 `senior-software-architect` 负责",
+            "代码实现和工程验证由 `software-developer` 负责",
             "product-architecture-expert/references/product-design-and-prd.md",
-            "senior-software-architect/references/testing.md",
-            "senior-software-architect/references/coding-review-deep-dive.md",
+            "software-developer/references/testing.md",
+            "software-developer/references/coding-review-deep-dive.md",
             "写代码的 Agent 不能自证通过",
             "不允许模拟模块、内存版业务 Service 或无业务入口 demo",
             "把阶段名当能力来源",
@@ -4000,14 +3976,7 @@ check(
             "概念定名与需求止损卡",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "本技能遵循当前任务实际生效的上位指令与项目约束",
-            "先抓病机再开药方",
-            "顶层原则落到工程证据",
-        ],
-    )
+    and has_all(senior_skill, ["本技能遵循当前任务实际生效的上位指令与项目约束", "现有责任与消费者", "选能改变决定的最小证据"])
     and has_all(
         "senior-software-architect/references/architecture.md",
         [
@@ -5022,16 +4991,7 @@ check(
             "避免退化为传话筒",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "非标工程问题先建模",
-            "最小可逆实验",
-            "验收优先于步骤",
-            "只改被要求的范围",
-            "Bug 修复先追根因",
-        ],
-    )
+    and has_all(senior_skill, ["非标系统干预与反馈", "system-intervention-and-backcasting.md"]) and has_all(developer_skill, ["按风险复现并定位根因", "授权范围内", "最小必要修改"])
     and has_all(
         senior_routing,
         [
@@ -5698,7 +5658,7 @@ llm_hygiene_readonly_review = skill_eval_cases_by_id.get(
 check(
     "llm coding hygiene stays absent for read-only source review",
     llm_hygiene_readonly_review.get("should_trigger") is False
-    and llm_hygiene_readonly_review.get("preferred_skill") == "senior-software-architect"
+    and llm_hygiene_readonly_review.get("preferred_skill") == "software-developer"
     and "不自动触发" in llm_hygiene_readonly_review.get("negative_reason", ""),
 )
 check(
@@ -5741,7 +5701,7 @@ check(
             "### 2. 任务与专业能力",
             "| 你要交付 | 专业能力与路径 | 最小输入 | 边界 |",
             "产品语义、业务架构规划、产品判断动作链、PRD、Backlog、验收、产品图",
-            "系分、架构、代码、Bug、测试、CR、发布、生产变更、工程图",
+            "系分、系统架构、模块责任、公共契约、ADR、跨模块演进与迁移、架构审查、工程图",
             "DDL/schema/Java 类/字段表格到 Java Service 脚手架",
             "Java 项目通用编码约规，或按依赖/上下文启用 Wind 专项",
             "复杂可编辑架构图、代码库结构转图或架构描述转图",
@@ -5921,8 +5881,8 @@ check(
             "Backlog",
             "不负责工程实现、代码 Review 和生产排障",
             "路径：[senior-software-architect](./senior-software-architect)",
-            "系分、架构、代码、Bug、测试、CR、发布、生产变更、工程图",
-            "不替代产品专家定义复杂业务语义、PRD 和金融产品规则",
+            "系分、系统架构、模块责任、公共契约、ADR、跨模块演进与迁移、架构审查、工程图",
+            "代码交付由软件开发能力承接，不替代产品或领域事实",
             "路径：[document-authoring](./document-authoring)",
             "路径：[hanzi-philology](./hanzi-philology)",
             "路径：[java-service-code-generator](./java-service-code-generator)",
@@ -5936,24 +5896,11 @@ check(
 )
 check(
     "senior skill routes diagram output",
-    has_all(
-        senior_skill,
-        [
-            "references/diagram-output.md",
-            "正式图形化交付默认只生成 SVG",
-        ],
-    ),
+    has_all(senior_skill, ["references/diagram-output.md"]) and has_all(senior_diagram, ["SVG"]),
 )
 check(
     "senior skill delegates complete routing to scenario reference",
-    has_all(
-        senior_skill,
-        [
-            "references/scenario-routing.md",
-            "product-architecture-expert",
-            "payment-expert",
-        ],
-    ),
+    has_all(senior_skill, ["references/scenario-routing.md", "product-architecture-expert", "产品、支付与安全事实分别按需消费对应专业能力"]),
 )
 check(
     "senior skill anchors context-responsive architecture",
@@ -6010,7 +5957,7 @@ check(
     "senior metadata triggers diagram output",
     all(
         term in frontmatter(senior_skill)
-        for term in ["架构", "系统分析设计", "系分", "工程图", "代码评审", "测试/TDD", "生产变更", "接手代码库"]
+        for term in ["架构", "系统分析设计", "系分", "工程图", "公共接口契约", "质量属性取舍", "生产风险设计"]
     ),
 )
 check(
@@ -6071,10 +6018,7 @@ negative_reason_has(
 )
 check(
     "senior openai yaml keeps concise engineering scope",
-    has_all(
-        senior_agent,
-        ["$senior-software-architect", "源码、测试和项目约束", "回滚", "生产风险"],
-    ),
+    has_all(senior_agent, ["$senior-software-architect", "现有系统及实际约束", "公共契约与架构取舍", "兼容、演进和未验证风险"]),
 )
 check(
     "product skill routes directly with conditional discovery",
@@ -6462,7 +6406,7 @@ expected_handling_has(
 )
 negative_reason_has(
     "payment-funds-review-negative-code-fix",
-    ("senior-software-architect", "不接管 Maker 工作"),
+    ("software-developer", "不接管 Maker 工作"),
 )
 negative_reason_has(
     "payment-funds-review-negative-product-design",
@@ -6488,7 +6432,7 @@ check(
             "不得宣称生成代码已可交付或生产可用",
             "ServiceImpl",
             "仅在用户明确要求生成、转换、脚手架或配套代码",
-            "代码评审、Bug 修复和补测试优先交给架构师",
+            "代码评审、Bug 修复和补测试优先交给软件开发能力",
         ],
     )
     and has_all(
@@ -6526,13 +6470,13 @@ check(
         for path in [
             "senior-software-architect/references/project-governance-standards.md",
             *project_governance_refs,
-            "senior-software-architect/references/testing-practices.md",
+            "software-developer/references/testing-practices.md",
             *testing_practice_refs,
             "senior-software-architect/references/skill-tree.md",
             *skill_tree_refs,
             "senior-software-architect/references/architecture.md",
-            "senior-software-architect/references/clean-code.md",
-            "senior-software-architect/references/coding-review-deep-dive.md",
+            "software-developer/references/clean-code.md",
+            "software-developer/references/coding-review-deep-dive.md",
             "senior-software-architect/references/language-agnostic-architecture.md",
             "senior-software-architect/references/product-design.md",
             "senior-software-architect/references/production-readiness.md",
@@ -6543,11 +6487,11 @@ check(
             "senior-software-architect/references/system-analysis-design.md",
             "senior-software-architect/references/system-analysis-template.md",
             "senior-software-architect/references/scenario-routing.md",
-            "senior-software-architect/references/workflow.md",
+            "software-developer/references/workflow.md",
             "senior-software-architect/references/ai-assisted-engineering.md",
             "senior-software-architect/references/cad-mode.md",
-            "senior-software-architect/references/testing.md",
-            "senior-software-architect/references/debugging-diagnosis.md",
+            "software-developer/references/testing.md",
+            "software-developer/references/debugging-diagnosis.md",
             "senior-software-architect/references/diagram-output.md",
             "senior-software-architect/references/knowledge-graph.md",
             wind_skill_java,
@@ -7103,7 +7047,7 @@ check(
             "### 2. 任务与专业能力",
             "| 你要交付 | 专业能力与路径 | 最小输入 | 边界 |",
             "产品语义、业务架构规划、产品判断动作链、PRD、Backlog、验收、产品图",
-            "系分、架构、代码、Bug、测试、CR、发布、生产变更、工程图",
+            "系分、系统架构、模块责任、公共契约、ADR、跨模块演进与迁移、架构审查、工程图",
             "DDL/schema/Java 类/字段表格到 Java Service 脚手架",
             "Java 项目通用编码约规，或按依赖/上下文启用 Wind 专项",
             "复杂可编辑架构图、代码库结构转图或架构描述转图",
@@ -8711,7 +8655,7 @@ check(
 check(
     "senior clean code and review turn principles into judgment frameworks",
     has_all(
-        "senior-software-architect/references/clean-code.md",
+        "software-developer/references/clean-code.md",
         [
             "### 1.1 开发原则判断框架",
             "开发原则是提醒维度，不是自动结论",
@@ -8749,7 +8693,7 @@ check(
 check(
     "senior clean code deepens Clean Architecture dependency rule",
     has_all(
-        "senior-software-architect/references/clean-code.md",
+        "software-developer/references/clean-code.md",
         [
             "### 2.1 Clean Architecture 依赖规则诊断",
             "Clean Architecture 首先检查依赖方向，不首先检查层数",
@@ -9348,7 +9292,7 @@ check(
         ],
     )
     and has_all(
-        "senior-software-architect/references/testing.md",
+        "software-developer/references/testing.md",
         [
             "若验证对象是节点、通信边或状态传播",
             "不要为了覆盖隐藏边而断言内部调用顺序",
@@ -9383,7 +9327,7 @@ check(
 check(
     "senior testing separates code observable and review verification assets",
     has_all(
-        "senior-software-architect/references/testing.md",
+        "software-developer/references/testing.md",
         [
             "业务驱动验证进入 TDD 前",
             "AC-xxx",
@@ -9402,7 +9346,7 @@ check("workflow defines external knowledge freshness gate", contains(workflow, "
 check(
     "external knowledge gate rejects model-memory-only answers",
     has_all(
-        workflow,
+        "senior-software-architect/references/external-knowledge-verification.md",
         [
             "不得只依赖模型记忆或历史经验",
             "名称、版本、生效/发布日期、核验日期、适用模块",
@@ -9434,8 +9378,8 @@ check(
     has_all(
         workflow,
         [
-            "实际需要 AI 协作编排或多 Agent 时读取 `ai-assisted-engineering.md`",
-            "实际采用受控工程执行 Loop、Plan Grant / Execution Grant 或自动分轮推进时读取 `cad-mode.md`",
+            "实际需要 AI 协作编排或多 Agent 时读取 `../../senior-software-architect/references/ai-assisted-engineering.md`",
+            "实际采用受控工程执行 Loop、Plan Grant / Execution Grant 或自动分轮推进时读取 `../../senior-software-architect/references/cad-mode.md`",
         ],
     ),
 )
@@ -9457,7 +9401,7 @@ check(
         ai_engineering,
         [
             "## 工程生命周期映射",
-            "AI 编码协作按 `workflow.md`",
+            "AI 编码协作按 `../../software-developer/references/workflow.md`",
             "不得把“用户说继续”解释为扩大范围、跳过 Plan Grant / Execution Grant、验证或高风险人工确认点",
         ],
     ),
@@ -9513,13 +9457,7 @@ check(
 )
 check(
     "senior harness plan checker is wired and scoped",
-    has_all(
-        senior_skill,
-        [
-            "`scripts/check_harness_plan.py`",
-            "脚本通过不等于执行授权、测试通过或生产审批",
-        ],
-    )
+    has_all(senior_skill, ["`scripts/check_harness_plan.py`", "它只证明结构，不证明设计质量或发布准入"])
     and has_all(
         "scripts/validate.sh",
         [
@@ -9640,7 +9578,6 @@ check(
             "快速编码 / 仅编码 / 测试最后补 / 小范围代码调整",
             "快速编码 + 测试后置",
             "不把测试后置解释为测试可选",
-            "先按 `workflow.md` 判断快速编码准入",
         ],
     )
     and has_all(
@@ -9813,13 +9750,7 @@ check(
             "不安装、不调用、不复刻外部 GSD 工具",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "`references/ai-large-project-orchestration.md`",
-            "不安装或照搬外部 GSD 工具",
-        ],
-    )
+    and has_all(senior_skill, ["references/ai-large-project-orchestration.md", "按实际机制读"]) and has_all(ai_large_project, ["不安装、不调用、不复刻外部 GSD 工具"])
     and has_all(
         senior_routing,
         [
@@ -9925,7 +9856,7 @@ check(
         senior_routing,
         [
             "PRD/产品方案/AI Native 产品上下文到系统设计 / 业务驱动架构",
-            "AI Native 端到端产品到研发流程按 `SKILL.md` 工作原则核对任务契约",
+            "AI Native 端到端产品到研发流程按 `../SKILL.md` 的决策与证据要求核对任务契约",
             "架构师消费已确认的 Hardened Candidate、AI Native 交接结论或等价用户与项目事实",
             "来自业务 MVP 或 AI Native 产品上下文时消费已确认的 Hardened Candidate、AI Native 交接结论或等价用户与项目事实",
         ],
@@ -10167,13 +10098,7 @@ check(
             "回滚",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "`references/refactoring-design-template.md`",
-            "局部、行为保持且可测试的重构不创建独立设计文档",
-        ],
-    )
+    and has_all(senior_skill, ["`references/refactoring-design-template.md`"]) and has_all(developer_skill, ["局部重构", "不顺手扩需求、重构或增加治理文档"])
     and contains(architecture_deliverable_checker, '"refactoring-design"'),
 )
 check(
@@ -10190,13 +10115,7 @@ check(
 )
 check(
     "senior route sends code changes through workflow",
-    has_all(
-        senior_routing,
-        [
-            "用户要“改代码”",
-            "Clarify、Design、Plan、Build、Verify、Review/Ship 生命周期门禁",
-        ],
-    ),
+    has_all(senior_skill, ["从运行时能力目录定位并读取 `software-developer` 的入口"]) and has_all(developer_skill, ["references/workflow.md", "源码、调用方、已有测试及项目规则"]),
 )
 check(
     "senior route sends external dependency changes through freshness gate",
@@ -10367,14 +10286,7 @@ check(
 )
 check(
     "write tests route enters testing before practices",
-    has_all(
-        senior_routing,
-        [
-            "写测试 / 补测试 / 加测试 / 按 TDD 推进",
-            "`testing.md`",
-            "只有命中 `testing.md` 第 6/12 节专项条件时再读 `testing-practices.md`",
-        ],
-    ),
+    has_all(developer_skill, ["测试或TDD", "references/testing.md", "references/testing-practices.md", "不一次读全部"]),
 )
 check(
     "testing reference keeps testing-practices boundary",
@@ -11094,7 +11006,7 @@ check(
 check(
     "testing practice index routes validation boundary and Maven evidence",
     has_all(
-        "senior-software-architect/references/testing-practices.md",
+        "software-developer/references/testing-practices.md",
         [
             "校验边界前移",
             "Maven / Surefire",
@@ -11150,29 +11062,11 @@ check(
             "写库默认使用 selective 方法",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "Java 设计、源码级 CR、TDD、Bug 修复和验证统一读取",
-            "只有存在 Wind 高置信度信号时才叠加专项",
-            "架构师不复制约规正文",
-        ],
-    ),
+    and has_all(developer_skill, ["Java再加载", "存在Wind依赖等明确证据才读取Wind专项", "工具回退不等于省略必需规则"]),
 )
 check(
     "senior keeps concise cross-language source decision red lines",
-    has_all(
-        senior_skill,
-        [
-            "跨语言、始终生效",
-            "项目规则优先",
-            "失败与敏感信息不可丢失",
-            "公共契约和边界不可静默破坏",
-            "业务职责不得错层",
-            "不得引入无主复杂度",
-            "以风险和证据裁决",
-        ],
-    )
+    has_all(developer_skill, ["不得削弱权限、必要校验、持久化、幂等、错误传播、安全或兼容", "当前项目的样式与工具链", "系统责任、公共契约及架构取舍", "真实执行证据"])
     and has_none(
         senior_skill,
         [
@@ -11186,7 +11080,7 @@ check(
 check(
     "clean code treats parameter count as a review signal",
     has_all(
-        "senior-software-architect/references/clean-code.md",
+        "software-developer/references/clean-code.md",
         [
             "参数过多是职责或契约可读性的 Review 信号",
             "保持显式参数或引入稳定业务类型",
@@ -11194,7 +11088,7 @@ check(
         ],
     )
     and has_none(
-        "senior-software-architect/references/clean-code.md",
+        "software-developer/references/clean-code.md",
         ["参数过多时优先抽取参数对象"],
     ),
 )
@@ -11390,14 +11284,7 @@ check(
 )
 check(
     "senior architect keeps architecture decay and entropy review gate",
-    has_all(
-        senior_skill,
-        [
-            "时间边界先过三问",
-            "恢复和退出能力",
-            "保留理由链和必要的复核条件",
-        ],
-    )
+    has_all(senior_skill, ["核对重启后保留什么", "怎样避免重复效果以及谁负责恢复", "恢复和退出能力", "保留理由链和必要的复核条件"])
     and has_all(
         senior_routing,
         [
@@ -15137,14 +15024,7 @@ check(
 )
 check(
     "senior skill exposes deterministic architecture deliverable checker",
-    has_all(
-        senior_skill,
-        [
-            "scripts/check_architecture_deliverable.py",
-            "不判断架构质量",
-            "无法运行脚本时必须说明原因、人工检查结果和残余风险",
-        ],
-    )
+    has_all(senior_skill, ["scripts/check_architecture_deliverable.py", "它只证明结构，不证明设计质量或发布准入", "未运行的验证与残余风险明确报告"])
     and has_all(
         "senior-software-architect/references/review-and-output-templates.md",
         [
@@ -15342,7 +15222,7 @@ check(
             "基础服务、DTO、Request、Query、Entity、Mapper、MapStruct、Service、ServiceImpl 模板是 Wind 编码约规的标准生成面",
             "权威规则以 `wind-coding-conventions` Skill 为准",
             "生成后规则审查回到 `wind-coding-conventions`",
-            "源码级 CR / TDD 回到 `senior-software-architect`",
+            "源码级 CR / TDD 回到 `software-developer`",
             "Entity 不外露",
         ],
     )
@@ -18341,7 +18221,7 @@ behavior_contract_has(
 check(
     "engineering work uses deliverable vertical slices and explicit interaction gates",
     has_all(
-        "senior-software-architect/references/workflow.md",
+        "software-developer/references/workflow.md",
         [
             "可交付竖切任务契约",
             "用户可观察结果",
@@ -20313,14 +20193,7 @@ check(
             "命名确有古文、字源或训诂证据问题时按需调用 `hanzi-philology`",
         ],
     )
-    and has_all(
-        senior_skill,
-        [
-            "结论稳定后由当前 Agent 使用可用文档能力整理",
-            "重新运行架构交付物检查",
-            "不得改动接口、字段、状态、规则编号或验证语义",
-        ],
-    )
+    and has_all(senior_skill, ["正式文档只保留当前采用的结论、依据和契约", "按对应专题运行", "scripts/check_architecture_deliverable.py"])
     and has_all(
         document_routing,
         [
@@ -22917,7 +22790,7 @@ expected_handling_has(
 )
 negative_reason_has(
     "huaxia-practical-wisdom-negative-ordinary-code-review",
-    ("普通工程词不能触发", "senior-software-architect", "工程证据"),
+    ("普通工程词不能触发", "software-developer", "工程证据"),
 )
 negative_reason_has(
     "huaxia-practical-wisdom-negative-classical-exegesis",
@@ -24514,10 +24387,7 @@ check(
 )
 check(
     "senior architect consumes cross-layer security decisions without competing for ownership",
-    has_all(
-        senior_skill,
-        ["由 `security-engineering-expert` 主责", "负责系统设计、代码、测试和生产落地"],
-    )
+    has_all(senior_skill, ["产品、支付与安全事实分别按需消费对应专业能力", "本Skill负责架构判断"]) and has_all(developer_skill, ["支付、安全、产品或界面语义存在专项缺口", "不能用工程默认值补业务决定"])
     and has_all(
         senior_routing,
         ["系统实现范围内的安全架构", "残余风险准出交 `security-engineering-expert`"],

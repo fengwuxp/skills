@@ -1,6 +1,6 @@
 # 项目治理：交付、平台与演进
 
-本文从 `project-governance-standards.md` 拆出，承载前端协作、Git/PR、评审、重构演进、Kubernetes、SOFAStack 和门禁。生产发布专项以 `production-readiness.md` 为准，工作流以 `workflow.md` 为准。
+本文从 `project-governance-standards.md` 拆出，承载前端协作、Git/PR、评审、重构演进、Kubernetes、SOFAStack 和门禁。生产发布专项以 `production-readiness.md` 为准，工作流以 `../../software-developer/references/workflow.md` 为准。
 
 ## 使用时机
 
@@ -20,7 +20,7 @@
 
 - 生产发布读 `production-readiness.md`。
 - 系统分析设计模板读 `system-analysis-design.md`。
-- Git、验证和外部知识时效性读 `workflow.md`。
+- Git与实际验证读 `../../software-developer/references/workflow.md`；外部知识时效性读 `external-knowledge-verification.md`。
 
 ## 按任务读取索引
 
@@ -60,7 +60,7 @@
 - 大量 DTO/生成代码、迁移、重命名或格式化必须单独说明。
 - 合并前必须通过编译、相关测试和静态检查。
 
-更细的提交、PR、验证和外部知识时效性要求读 `workflow.md`。
+更细的提交、PR与实际验证要求读 `../../software-developer/references/workflow.md`；外部知识时效性读 `external-knowledge-verification.md`。
 
 ## 16. 代码评审与设计评审
 
@@ -81,7 +81,7 @@
 - 测试是否覆盖正常、异常、边界场景。
 - 命名、注释和 Javadoc 是否准确表达业务语义。
 
-深度代码 Review 读 `coding-review-deep-dive.md`。
+深度代码 Review 读 `../../software-developer/references/coding-review-deep-dive.md`。
 
 ## 17. 重构与演进
 

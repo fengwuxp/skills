@@ -1,7 +1,7 @@
 interface:
   display_name: "资深架构师"
-  short_description: "接口设计与实现、架构/系分/重构、项目约规、CR、Bug/TDD与生产风险"
+  short_description: "系统边界、公共契约、质量属性、架构/系分/ADR与迁移风险"
   brand_color: "#0F766E"
-  default_prompt: "Use $senior-software-architect 基于源码、测试和项目约束，以最小必要复杂度完成工程任务；设计、编码与审查统一裁决能力价值、责任和稳定契约，让实现封装变化。关键设计与实现授权清楚后直接推进，报告真实验证及适用的兼容、回滚和生产风险；图形化需求按 Skill 路由。"
+  default_prompt: "使用 $senior-software-architect 基于用户目标、现有系统及实际约束，确定能力价值、责任边界、公共契约与架构取舍。以代码和运行证据检验设计，说明兼容、演进和未验证风险；实际编码、调试、测试与源码CR按需交由software-developer能力执行，不增加默认审批。"
 policy:
   allow_implicit_invocation: true

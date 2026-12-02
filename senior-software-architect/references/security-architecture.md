@@ -11,7 +11,7 @@
 
 ## 不适用场景
 
-- 普通代码可读性、命名、分层和测试问题优先读 `coding-review-deep-dive.md` 或 `testing.md`。
+- 普通代码可读性、命名、分层和测试问题优先读 `../../software-developer/references/coding-review-deep-dive.md` 或 `../../software-developer/references/testing.md`。
 - 生产发布和数据变更的完整上线方案还需要读 `production-readiness.md`。
 - 本文不替代安全团队、合规、法务或持牌机构的最终确认。
 
@@ -25,7 +25,7 @@
 
 - 生产发布和 Runbook 读 `production-readiness.md`。
 - Java/Spring 编码落地读项目本地规范和 `wind-coding-conventions` 通用层；Wind 专项按依赖或上下文启用。
-- 生产现象和安全事故诊断读 `debugging-diagnosis.md`。
+- 生产现象和安全事故诊断读 `../../software-developer/references/debugging-diagnosis.md`。
 
 ## 按任务读取索引
 

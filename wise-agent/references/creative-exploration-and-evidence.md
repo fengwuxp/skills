@@ -22,7 +22,7 @@
 
 - 需要现实取舍校准时读取 `huaxia-practical-wisdom/references/classical-lenses.md`、`decision-practice.md` 和 `evidence-boundaries.md`。
 - 形成产品上下文或工程交接时再回到 `product-to-engineering-lifecycle.md`。
-- 进入代码、测试、CR 或发布时回到 `senior-software-architect` 与 `verification-review-release.md`。
+- 进入代码、测试或源码CR时回到 `software-developer`；架构判断按需读取 `senior-software-architect`，发布证据读取 `verification-review-release.md`。
 
 ## 按任务读取索引
 

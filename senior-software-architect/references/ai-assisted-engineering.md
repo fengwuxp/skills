@@ -13,7 +13,7 @@
 
 - 低风险的一行文案、注释、格式修正或只读概念解释。
 - 需求仍处探索阶段，尚未进入实现承诺。
-- 用户明确要求只做普通代码 Review，此时优先读 `coding-review-deep-dive.md`。
+- 用户明确要求只做普通代码 Review，此时优先读 `../../software-developer/references/coding-review-deep-dive.md`。
 
 ## 读取后必须产出
 
@@ -23,8 +23,8 @@
 
 ## 需要继续读取的 reference
 
-- Java/Spring 代码先读项目本地规范、`wind-coding-conventions` 通用层和 `coding-review-deep-dive.md`；Wind 专项按依赖或上下文启用。
-- 测试/TDD 读 `testing.md`；Bug 修复读 `debugging-diagnosis.md`。
+- Java/Spring 代码先读项目本地规范、`wind-coding-conventions` 通用层和 `../../software-developer/references/coding-review-deep-dive.md`；Wind 专项按依赖或上下文启用。
+- 测试/TDD 读 `../../software-developer/references/testing.md`；Bug 修复读 `../../software-developer/references/debugging-diagnosis.md`。
 - 真实恢复、跨责任人交接或已获准的多 Agent/Wave 编排才读 `ai-large-project-orchestration.md` 对应章节；普通多文件工作不增加阶段计划。
 - 实际采用受控工程执行 Loop 才读 `cad-mode.md`；实际采用 Plan Grant / Execution Grant 才读 `wise-agent/references/planning-execution-admission.md` 对应授权规则，不因引用加载协调 Skill。
 - 生产变更读 `production-readiness.md` 和 `negative-constraints.md`。
@@ -156,7 +156,7 @@ Codex 的 thread、voice、tool、automation、side panel 和 artifact 能把工
 
 ## 工程生命周期映射
 
-AI 编码协作按 `workflow.md` 核对目标、设计依据、执行范围和验证，已有依据足够时直接实施。下表是项目实际采用相关阶段时的职责映射，不要求每项任务顺序执行或先产出文档；OpenSpec、Superpowers、Harness 和受控工程执行 Loop 只在已选用且适用时消费，不因 AI 协作补齐整套框架。
+AI 编码协作按 `../../software-developer/references/workflow.md` 核对目标、设计依据、执行范围和验证，已有依据足够时直接实施。下表是项目实际采用相关阶段时的职责映射，不要求每项任务顺序执行或先产出文档；OpenSpec、Superpowers、Harness 和受控工程执行 Loop 只在已选用且适用时消费，不因 AI 协作补齐整套框架。
 
 | 生命周期阶段 | AI 协作映射 |
 | --- | --- |
@@ -275,7 +275,7 @@ AI 编码审查重点：
 
 ## AI 经验沉淀门禁
 
-- **规划层经验**：只有当同类任务反复出现稳定阶段、依赖顺序、分支条件或停止条件时，才沉淀到 `scenario-routing.md`、`workflow.md`、工程执行 / Harness 门禁或触发 fixture。
+- **规划层经验**：只有当同类任务反复出现稳定阶段、依赖顺序、分支条件或停止条件时，才沉淀到 `scenario-routing.md`、`../../software-developer/references/workflow.md`、工程执行 / Harness 门禁或触发 fixture。
 - **功能层经验**：可复用的子任务流程、模板、Review 清单、诊断路径或交付结构，优先沉淀到对应 reference；不得塞回 `SKILL.md` 入口。
 - **原子层经验**：工具调用约束、脚本参数、输入输出 schema、失败模式、负例和验收断言，优先沉淀为 scripts、fixtures 或验证脚本。
 - 沉淀前过滤探索噪音、回退路径、一次性修补、临时偏好和未经验证的模型猜测；相似经验先合并，过大经验先拆分。
@@ -454,9 +454,9 @@ Plan Grant / Execution Grant 是受控工程执行 Loop 消费的权限边界，
 ## 11. 与现有规范的关系
 
 - 项目本地规范是 Java/Spring 编码行为的首要依据；`wind-coding-conventions` 提供通用 Java 层，Wind 专项按依赖或上下文启用。AI 生成代码必须遵守实际项目规则。
-- `testing.md` 是 TDD、测试分层、测试代码整洁和测试资产治理的主规范；`testing-practices.md` 是具体测试实践参考；AI 编码必须把测试作为安全网。
-- `debugging-diagnosis.md` 是 Bug 修复、复杂异常、测试失败和生产现象诊断的主规范；AI 修复问题必须先建立反馈环、最小复现和证据链。
-- `workflow.md` 是修改前后验证、PR、Git 和交付要求的主规范；AI 编码不得降低验证标准。
+- `../../software-developer/references/testing.md` 是 TDD、测试分层、测试代码整洁和测试资产治理的主规范；`../../software-developer/references/testing-practices.md` 是具体测试实践参考；AI 编码必须把测试作为安全网。
+- `../../software-developer/references/debugging-diagnosis.md` 是 Bug 修复、复杂异常、测试失败和生产现象诊断的主规范；AI 修复问题必须先建立反馈环、最小复现和证据链。
+- `../../software-developer/references/workflow.md` 是修改前后验证、PR、Git 和交付要求的主规范；AI 编码不得降低验证标准。
 - `negative-constraints.md` 是禁止行为和权限边界的主规范；AI 协作不得扩大权限。
 - `scenario-routing.md` 负责判断什么时候加载本文，以及是否需要补充安全、生产、分布式一致性、演进式架构等专项规范。
 

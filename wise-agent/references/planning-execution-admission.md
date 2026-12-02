@@ -18,7 +18,7 @@
 ## 不适用场景
 
 - 只写普通 PRD、产品方案或 Backlog 决策；正文交给 `产品架构专家`。
-- 只做架构设计、代码 Review、Bug 修复、测试或生产变更；工程执行交给 `资深架构师`。
+- 架构设计与生产风险判断交给 `senior-software-architect`；代码 Review、Bug 修复、测试与实现交给 `software-developer`。
 - 已经选定单个原子任务并要求判断是否进入受控工程执行 Loop；详细规则交给 `senior-software-architect/references/cad-mode.md`。
 - 用户要求真实执行 Git、联网、部署、生产数据或不可逆操作；必须另有用户授权和工具层许可，不能进入默认授权。
 
@@ -62,7 +62,7 @@
 
 GSD 的目标是交付生产可用能力，不是让 AI 随机推进一组看上去有进展的模拟模块。所有 GSD Round、Wave、Atomic Task 和工程执行 Loop 候选都必须回答：它服务哪个真实业务目标，落在哪个生产边界或真实入口，如何由验收种子、测试、CR、发布/回滚条件或人工确认来证明可用。回答不了时，只能做 Round 0 补齐或只读侦察。
 
-工程实现层的额外红线：除了缓存能力、测试替身、fixture、沙盒模拟或明确标注的 demo，业务代码不应提供内存版 Service 实现来冒充生产能力。`InMemoryXxxService`、`FakeXxxService`、`MockXxxService`、Map/List 存储型业务实现或只在进程内保留状态的应用服务，如果进入生产源码路径，必须被标记为阻断项并交给 `资深架构师` 做编码/CR 处理。
+工程实现层的额外红线：除了缓存能力、测试替身、fixture、沙盒模拟或明确标注的 demo，业务代码不应提供内存版 Service 实现来冒充生产能力。`InMemoryXxxService`、`FakeXxxService`、`MockXxxService`、Map/List 存储型业务实现或只在进程内保留状态的应用服务，如果进入生产源码路径，必须被标记为阻断项并交给 `software-developer` 做编码/CR 处理。
 
 事实边界红线：GSD / 工程执行候选不得基于无根据猜测、模型脑补、工具总结、外部文章观点或超出用户目标的功能扩张。凡是没有用户目标、来源材料、源码锚点、验收种子或验证证据支撑的内容，只能写入 `推断 / 待确认 / 范围外不做`，不能写成任务、实现、准入结论或授权缺口。
 
@@ -395,7 +395,7 @@ Superpowers 方法门禁:
 
 - 需要工程侧大项目编排：交给 `senior-software-architect/references/ai-large-project-orchestration.md`。
 - 需要单个任务工程执行门禁：交给 `senior-software-architect/references/cad-mode.md`。
-- 需要测试策略、TDD 或补测试：交给 `senior-software-architect/references/testing.md`。
+- 需要测试策略、TDD 或补测试：交给 `software-developer/references/testing.md`。
 - 产品语义仍不足：回到 `产品架构专家` 的产品上下文包或 PRD-Lite。
 
 ### 7A. 三卡到架构师的消费规则
@@ -420,7 +420,7 @@ GSD / 工程执行准入必须同时给出质量门禁位置：
 - OpenSpec 规定测什么业务事实。
 - Superpowers 方法门禁规定怎么高质量地做：TDD 切入、Review 输入、反馈处理和完成前验证证据。
 - 产品专家提供验收种子和不可代码化的人工验收边界。
-- 资深架构师设计测试分层、TDD 切入点、补测试和测试代码 CR。
+- `software-developer` 负责测试分层、TDD 切入点、补测试和测试代码 CR；系统质量属性与公共契约取舍按需读取 `senior-software-architect`。
 - 本技能编排测试矩阵、验证顺序、CR 前置条件、失败回退和残余风险交接。
 
 没有验证矩阵或测试结果交接路径时，不建议进入工程执行 Loop。

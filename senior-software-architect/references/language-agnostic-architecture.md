@@ -12,7 +12,7 @@
 
 - 已明确为 Java/Spring 编码或 Review 时，继续读取项目本地规范、`wind-coding-conventions` 通用层与项目治理 reference；Wind 专项按依赖或上下文启用。
 - 用户要求完整产品语义或 PRD 时，优先交给 `产品架构专家`。
-- 外部 API/SDK/云产品版本问题必须先过 `workflow.md` 的外部知识时效性门禁。
+- 外部 API/SDK/云产品版本问题必须先过 `external-knowledge-verification.md` 的外部知识时效性门禁。
 
 ## 读取后必须产出
 
@@ -22,7 +22,7 @@
 
 ## 需要继续读取的 reference
 
-- 场景路由读 `scenario-routing.md`；交付验证读 `workflow.md`。
+- 场景路由读 `scenario-routing.md`；交付验证读 `../../software-developer/references/workflow.md`。
 - 通用架构原则读 `architecture.md`。
 - 具体安全、生产、测试、一致性或迁移问题读对应专项 reference。
 

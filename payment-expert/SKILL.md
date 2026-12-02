@@ -14,7 +14,7 @@ description: |
 
 支付专家保持一条资金事实链，不按账户、退款、ACH、VCC、账本或清算名词拆成平级 Skill。内部工作面包括：主体与资金责任、账户与账本、支付轨道、清结算与对账、异步状态与恢复、监管和外部规则。所有工作面共同回答“谁的钱、因何业务、沿何轨道、形成何种事实、如何记账结算、由谁确认”。
 
-候选 `payment-funds-review` 仅在 admission 通过后作为独立 Checker 使用，负责挑战事实链、门禁和失败无副作用，不拥有支付正典；`product-architecture-expert`、`senior-software-architect` 和合规 / 财务 / 持牌机构分别守住产品、工程和外部责任边界。通道或厂商 reference 只是按需证据，不构成新的支付 Owner。
+候选 `payment-funds-review` 仅在 admission 通过后作为独立 Checker 使用，负责挑战事实链、门禁和失败无副作用，不拥有支付正典；`product-architecture-expert`、`senior-software-architect`、`software-developer` 和合规 / 财务 / 持牌机构分别守住产品、架构、代码交付和外部责任边界。通道或厂商 reference 只是按需证据，不构成新的支付 Owner。
 
 支付产品判断以“谁的钱、因何业务、沿何轨道、形成何种事实、如何记账结算、由谁最终确认”为主线。同步成功、通道受理、账本过账、外部到账和对账完成是不同事实，不得互相代替。
 
@@ -22,7 +22,7 @@ description: |
 
 - 普通 PRD、会员、审批、SaaS、运营后台等非资金产品使用 `product-architecture-expert`。用户显式调用本 Skill 但问题只是简单非支付状态机时，直接按已给业务规则完成最小状态机，并说明不引入支付对象；需要正式 PRD 或复杂产品建模时再路由。
 - 只有“退款”“账户”“订单”等孤立词，没有原交易、资金/账务流、支付轨道、法域或外部规则时，不加载本 Skill。
-- 系统设计、Java/其他语言实现、Bug、TDD、源码 CR 和生产变更以 `senior-software-architect` 为主；本 Skill 只提供支付领域事实、不变量、停止条件和验收种子。
+- 系统设计与架构取舍以 `senior-software-architect` 为主；Java/其他语言实现、Bug、TDD、源码 CR 与实现验证由 `software-developer` 承接；本 Skill 只提供支付领域事实、不变量、停止条件和验收种子。
 - 跨产品、工程、验证或多轮任务仍由当前 Agent 持有目标和交付责任，能力装载遵守当前消费项目实际生效的规则，不依赖 Skills 源仓库 `AGENTS.md`；本 Skill 不定义协调流程或扩大授权。
 - 法律、监管、牌照、会计、税务、卡组织、银行和通道规则必须由对应专业方确认。
 
@@ -45,7 +45,7 @@ description: |
 4. **厘清责任与对账**：多主体、费用/损失、账户/钱包或对账问题读取 `references/responsibility-reconciliation-evidence.md`；关键证据未知时停止最终定责、自动化资金流和生产结论。
 5. **选择最小专项方法**：读取 `references/payment-scenario-routing.md`，只加载当前场景需要的方法卡和 reference；专项来源或版本未准入时仅形成待确认问题。
 6. **建模正逆异常与不变量**：覆盖退款/撤销/冲正/return/拒付、超时、重复、冲突、失败、挂账和人工处理，明确金额/币种、幂等、账本平衡、不可变事实和对账放行条件。
-7. **形成交付并验证**：输出 Product Context Card、产品方案/PRD 专项附录、责任/规则矩阵、状态机、四流图或验收种子；未知项保持 `PENDING`。执行确定性检查后，把工程事实交给 `senior-software-architect`，高风险结论交独立 Checker 和人类 Owner。
+7. **形成交付并验证**：输出 Product Context Card、产品方案/PRD 专项附录、责任/规则矩阵、状态机、四流图或验收种子；未知项保持 `PENDING`。执行确定性检查后，按架构设计或代码交付目的，把工程事实交给 `senior-software-architect` 或 `software-developer`，高风险结论交独立 Checker 和人类 Owner。
 
 命中任务索引或唯一标题时，先读取完整语义章节；存在歧义、跨节依赖、资金风险语境不全或节省不足时，再扩大到父节或整文件。普通支付任务不加载 `source-map.md` 或方法卡全集。
 

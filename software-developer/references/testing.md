@@ -1,6 +1,6 @@
 # 测试驱动设计与测试资产治理
 
-测试不是编码完成后的补丁，而是架构设计、行为约束和长期演进的安全网。架构师必须把测试视为生产级资产：可读、可改、可运行、可诊断、可持续维护。
+测试不是编码完成后的补丁，而是架构设计、行为约束和长期演进的安全网。开发者必须把测试视为工程交付资产：可读、可改、可运行、可诊断、可持续维护。
 
 本文是测试总纲。Java/Spring 具体实践、复杂业务测试手段、资金域专项和非 Java 适配细节见 `testing-practices.md`。
 
@@ -21,7 +21,7 @@
 
 - 被保护的业务事实、测试层级、真实链路、替身边界和断言事实。
 - 是否需要先写失败测试，以及对应验证命令。
-- 业务驱动验证项对应的可代码化、可观测化和可评审化结论；如果来自产品方案，使用 `product-design.md` 的“业务驱动验证到 TDD 映射矩阵”收口。
+- 业务驱动验证项对应的可代码化、可观测化和可评审化结论；如果来自产品方案，使用 `../../senior-software-architect/references/product-design.md` 的“业务驱动验证到 TDD 映射矩阵”收口。
 - 是否需要继续读取 `testing-practices.md`，并说明原因。
 
 ## 需要继续读取的 reference
@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | 测试层级选择 | `测试红线`、`2. 测试选择速查`、`3. 任务到测试组合` | 不先进入 Java 细节或工具清单 |
 | TDD 或先写失败测试 | `测试红线`、`4. TDD 设计闭环`、`5. 测试用例落地流程` | 不通过改测试、改 fixture 或放宽断言变绿 |
-| 业务驱动验证转测试计划 | `2. 测试选择速查`、`4. TDD 设计闭环`，必要时回读 `product-design.md` 的 3.3 | 不把业务确认、合规确认和运营验收强行写成单元测试 |
+| 业务驱动验证转测试计划 | `2. 测试选择速查`、`4. TDD 设计闭环`，必要时回读 `../../senior-software-architect/references/product-design.md` 的 3.3 | 不把业务确认、合规确认和运营验收强行写成单元测试 |
 | DDD、分层架构或复杂应用服务测试 | `6. DDD/分层架构测试流程`、`7. 真实代码优先与替身边界`，命中条件再读 `testing-practices.md` | 不把内部协作者全部 mock 掉后声称验证流程 |
 | 测试质量 Review | `8. 测试完成定义`、`9. 测试代码整洁`、`11. Review 清单` | 不只看覆盖率或调用次数 |
 | 测试疑似空转或变异结果判读 | `3B. 有限变异与验证结果判读` | 不全仓库变异或追求统一分数 |
@@ -353,8 +353,8 @@ void testPayOrderWithInsufficientBalance() {
 ## 13. 与其他规范的关系
 
 - `testing-practices.md`：承接 Java/Spring 具体实践、复杂测试手段、资金域专项和非 Java 适配。
-- `architecture.md`：定义 TDD 在架构决策中的价值和可测试性质量属性。
+- `../../senior-software-architect/references/architecture.md`：定义 TDD 在架构决策中的价值和可测试性质量属性。
 - `clean-code.md`：定义测试代码整洁原则。
-- `project-governance-standards.md`：定义项目级测试落地规则。
+- `../../senior-software-architect/references/project-governance-standards.md`：定义项目级测试落地规则。
 - `workflow.md`：定义提交前和 PR 前的测试执行要求。
-- `skill-tree.md`：定义架构师应具备的测试能力概览。
+- `../../senior-software-architect/references/skill-tree.md`：定义架构师应具备的测试能力概览。

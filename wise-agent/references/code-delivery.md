@@ -1,6 +1,6 @@
 # 代码交付
 
-本文定义知止者中从意图、Spec、Harness、Agent 执行到最终可交付代码的实现闭环。能力 owner 读取 `capability-routing.md`，Loop 状态读取 `delivery-execution-control.md`，验证准出读取 `verification-review-release.md`；本文不重复定义三者，也不替代 `资深架构师` 的具体编码、测试、代码 Review 或生产变更 reference。
+本文定义知止者中从意图、Spec、Harness、Agent 执行到最终可交付代码的实现闭环。能力 owner 读取 `capability-routing.md`，Loop 状态读取 `delivery-execution-control.md`，验证准出读取 `verification-review-release.md`；本文不重复定义三者，也不替代 `software-developer` 的具体编码、测试、源码 Review，或架构师的生产风险reference。
 
 ## 使用时机
 
@@ -23,7 +23,7 @@
 
 ## 不适用场景
 
-- 只做具体代码实现、Bug 修复、补测试或源码级 CR，优先交给 `资深架构师`。
+- 只做具体代码实现、Bug 修复、补测试或源码级 CR，优先交给 `software-developer`。
 - 只写 PRD、产品方案或 Backlog 决策，优先交给 `产品架构专家`。
 - 只评估某个外部 Harness、CLI、IDE 插件或厂商工具是否可用，应先回到 `code-understanding-tools.md` 和当前会话工具状态。
 - 高风险资金、合规、安全、生产数据、不可逆操作或外部规则变化，必须保留专业确认、dry-run、回滚和审计边界。
@@ -60,7 +60,7 @@
 - Spec / SDD / OpenSpec 模板、AC 编号、测试映射、spec-lint、AC 覆盖、漂移检查和风险自查读 `spec-template-practices.md`。
 - 代码库理解、变更可理解性、CR、发布和复盘读 `verification-review-release.md`。
 - Gemini CLI、AgentRC 或同类工具安装 / 调用准入读 `code-understanding-tools.md`。
-- 具体测试策略、TDD、补测试和源码级 CR 回到 `senior-software-architect`。
+- 具体测试策略、TDD、补测试和源码级 CR 回到 `software-developer`。
 
 ## 按任务读取索引
 
@@ -376,7 +376,7 @@ AI 生成代码常见问题不是“注释太少”，而是用大量注释掩�
 
 处理规则：
 
-- 能通过代码结构表达的，先交给 `资深架构师` 做重命名、抽方法、抽常量/枚举、建类型或补测试。
+- 能通过代码结构表达的，先交给 `software-developer` 做重命名、抽方法、抽常量/枚举、建类型或补测试。
 - 必须保留的注释只解释原因、边界、风险和替代方案，不复述代码表面行为。
 - 如果代码必须依赖大段注释才能理解，应回到产品上下文、OpenSpec 或架构设计补语义，而不是继续让 Agent 扩写注释。
 - 测试名、测试数据和关键断言可以作为可执行文档；边界行为和业务不变量优先进入测试资产。

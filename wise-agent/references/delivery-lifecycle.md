@@ -8,7 +8,7 @@
 
 - 用户要求把 AI 工作流从意图 / 需求收集推进到生产交付闭环。
 - 用户要求区分产品专家、UED、架构师、AI Agent、测试 / 质量门禁、发布 owner 等角色分工。
-- 用户要求 AI 工作流控制不同 Skill 完成任务，例如产品专家做需求和验收、架构师做系分和编码、Java 代码生成器做基础服务和模型、Wind 约规配合 CR、代码阅读工具和画图工具辅助理解。
+- 用户要求 AI 工作流控制不同 Skill 完成任务，例如产品专家做需求和验收、架构师做系分、软件开发者做实现和测试、Java 代码生成器做基础服务和模型、Wind 约规配合 CR、代码阅读工具和画图工具辅助理解。
 - 用户要求输出分角色 Loop、Skill、工具、框架的协作判断矩阵。
 - 用户要求参考 Andrew Ng / 吴恩达对 Loop Engineering 的理解，区分 AI 编码、开发者方向修正、真实用户 / 市场反馈三种不同时间尺度的 Loop。
 - 用户要求把 Superpowers、GSD、GStack、Trellis、SDD / Harness、`grill-me`、Ponytail、Open Code Review、Gemini、WorkBuddy 等外部框架或工具纳入分角色 Loop，并希望 AI 根据上下文选择最合适策略。
@@ -22,7 +22,7 @@
 ## 不适用场景
 
 - 只写普通 PRD、产品方案、Backlog 决策或原型说明时，回到 `product-architecture-expert`。
-- 只做系统设计、编码、测试、代码 Review、Bug 修复或生产变更时，回到 `senior-software-architect`。
+- 只做系统设计或架构取舍时用 `senior-software-architect`；编码、测试、源码 Review、Bug 修复与实现验证用 `software-developer`。
 - 只评估 Loop 运行机制、状态、Maker / Checker、自动化心跳、Worktree、连接器或理解债时，读 `delivery-execution-control.md`。
 
 ## 读取后必须产出
@@ -39,10 +39,10 @@
 - 能力 owner、专业 Skill、Worker / Checker 和最小装载规则统一读取 `capability-routing.md`；本文只消费其结果。
 - 产品上下文、需求分析、PRD-Lite、产品 / 系统 DNA 和三卡交接读 `product-to-engineering-lifecycle.md`。
 - 产品语义、PRD、验收种子和产品合议由 `product-architecture-expert` 负责；按场景读取 `product-architecture-expert/references/product-scenario-routing.md`、`product-architecture-expert/references/product-design-and-prd.md`、`product-architecture-expert/references/product-prd-quality-gates.md`、`product-architecture-expert/references/product-deliberation-workflow.md` 或 `product-architecture-expert/references/ai-native-product-context.md`。
-- Web UI、交互状态、可操作原型和可用性由 `ui-design-expert` 负责；需要浏览器实现时把稳定的设计契约交给 `senior-software-architect`，Figma 只作执行工具。
-- 系分、TDD、代码实现和工程验证由 `senior-software-architect` 负责；按场景读取 `senior-software-architect/references/system-analysis-design.md`、`senior-software-architect/references/testing.md`、`senior-software-architect/references/workflow.md`、`senior-software-architect/references/coding-review-deep-dive.md`、`senior-software-architect/references/security-architecture.md` 或 `senior-software-architect/references/production-readiness.md`。具体编码先服从项目本地规范；Java 项目读取 `wind-coding-conventions` 的通用层，Wind 专项按依赖或上下文启用。
-- 结构化 Java Service 基础服务、DTO / Request / Query / Entity / Mapper / Converter / Service / ServiceImpl 骨架生成由 `java-service-code-generator` 执行；生成后回 `wind-coding-conventions` 检查通用 Java 约规并按依赖/上下文叠加 Wind 专项，再回 `资深架构师` 做源码级设计 / TDD / CR。
-- Java 项目编码指导和规则由 `wind-coding-conventions` 执行；它提供通用 Java 约规，并在命中 Wind 信号后提供专项规则和模板样例，架构裁决、测试策略、源码级 Review 和生产风险仍回 `资深架构师`。
+- Web UI、交互状态、可操作原型和可用性由 `ui-design-expert` 负责；需要浏览器实现时把稳定的设计契约交给 `software-developer`，Figma 只作执行工具。
+- 系分和架构判断由 `senior-software-architect` 负责；TDD、代码实现和工程验证由 `software-developer` 负责；按场景读取 `senior-software-architect/references/system-analysis-design.md`、`software-developer/references/testing.md`、`software-developer/references/workflow.md`、`software-developer/references/coding-review-deep-dive.md`、`senior-software-architect/references/security-architecture.md` 或 `senior-software-architect/references/production-readiness.md`。具体编码先服从项目本地规范；Java 项目读取 `wind-coding-conventions` 的通用层，Wind 专项按依赖或上下文启用。
+- 结构化 Java Service 基础服务、DTO / Request / Query / Entity / Mapper / Converter / Service / ServiceImpl 骨架生成由 `java-service-code-generator` 执行；生成后回 `wind-coding-conventions` 检查通用 Java 约规并按依赖/上下文叠加 Wind 专项，再回 `software-developer` 做局部设计 / TDD / 源码 CR。
+- Java 项目编码指导和规则由 `wind-coding-conventions` 执行；它提供通用 Java 约规，并在命中 Wind 信号后提供专项规则和模板样例，架构裁决与生产风险设计回 `senior-software-architect`，测试策略和源码级 Review 回 `software-developer`。
 - 代码阅读理解、设计-代码对齐和外部理解工具准入读 `code-understanding-tools.md`；工具输出只是只读证据，不替代源码锚点、测试、CR 或 owner 判断。
 - 产品图和工程图分别回 `产品架构专家` / `资深架构师` 的 `diagram-output.md`；Archify 或 `$fireworks-tech-graph` 只在语义 brief 已确认、能力已安装可用或获得明确授权后作为可选生成后端。
 - 外部框架或工具只按当前角色节点补强：Superpowers / SDD / Harness 补工程纪律和独立验证，GStack 补角色链审查，`grill-me` 补轻量问询，Ponytail 补最小正确实现，Open Code Review 补外部 Checker，Gemini / AgentRC / WorkBuddy 补只读理解或本地执行准入；来源与边界读 `superpowers-skill-library.md`、`code-understanding-tools.md`、`source-map.md`。
@@ -80,7 +80,7 @@
 -> 设计评审 / PRD-系分合议预审
 -> TDD / 测试设计
 -> 编码实现 / AI Maker 执行
--> 编码评审 / AI Checker / 架构师 CR
+-> 编码评审 / AI Checker / 独立源码 CR
 -> 可用性 / 安全性 / 可靠性评估
 -> 验证发布 / 监控 / 回滚准备
 -> 运行支持 / 维护演进 / 能力退役
@@ -115,7 +115,7 @@ Loop 推进中适时装载 `grill-me`；盘问、问题去重、shared understan
 
 | 层 | 时间尺度 | 主责 | 修正对象 | 准出证据 | 不替代 |
 | --- | --- | --- | --- | --- | --- |
-| Agentic Coding Loop | 分钟到小时 | AI Maker + 架构师 | 代码、测试、实现细节 | Spec、Evals、失败测试、独立验证 | 不决定要做什么 |
+| Agentic Coding Loop | 分钟到小时 | AI Maker + 软件开发能力 | 代码、测试、实现细节 | Spec、Evals、失败测试、独立验证 | 不决定要做什么 |
 | Developer Feedback Loop | 小时到天 | 产品 / 架构 owner | Vision、范围、交互、Spec | 产品上下文、验收种子、设计评审、系分评审 | 不替代真实用户反馈 |
 | External Feedback Loop | 天到周 | 业务 / 产品 / 发布 owner | 用户价值、市场判断、生产风险 | 试用反馈、A/B、数据、工单、监控、复盘 | 不直接改代码，也不被内层测试通过替代 |
 
@@ -129,9 +129,9 @@ Loop 推进中适时装载 `grill-me`；盘问、问题去重、shared understan
 | 自我挖掘与确认边界 | 知止者编排，业务 / 产品 / 架构 owner 确认关键判断 | 读取现有材料、代码、测试、历史反馈和约规，形成候选需求与边界 | 自主交付控制卡、事实/推断/待确认、人工确认点 | 无来源、冲突事实、目标取舍、范围扩张或高风险动作时停止转人工 |
 | 产品 / 交互设计 | 产品专家 / UED | 产品事实走 `product-architecture-expert`，Web UI、交互与原型走 `ui-design-expert` | 产品上下文卡、流程 / 用例 / 页面状态、验收种子、原型证据 | 产品语义未稳定，或原型证据等级不足却要求宣称可用时停止 |
 | 设计评审 | 知止者编排，产品 / 架构 owner 决策 | Design Reviewer / MAGI / Checker 提出挑战与风险 | ACCEPT/REJECT/PENDING、风险清单、owner | AI 预审不能替代 owner 决策 |
-| TDD / 测试设计 | 资深架构师 / 质量门禁 | 辅助把验收种子转成失败测试候选和验证矩阵 | 测试策略、失败测试候选、验证命令 | 缺业务规则、不变量或验收样例时停止 |
-| 编码实现 | 资深架构师 / 工程 owner | AI Maker 在授权范围内实现，按 TDD 推进 | 失败测试、实现、提交切片、状态回写 | 不允许模拟模块、内存版业务 Service 或无业务入口 demo |
-| 编码评审 | AI Checker + 架构师 | 对照 Spec、测试和源码锚点找问题 | CR 发现、测试结果、残余风险 | 写代码的 Agent 不能自证通过 |
+| TDD / 测试设计 | 软件开发 / 质量门禁 | 辅助把验收种子转成失败测试候选和验证矩阵 | 测试策略、失败测试候选、验证命令 | 缺业务规则、不变量或验收样例时停止 |
+| 编码实现 | 软件开发 / 工程 owner | AI Maker 在授权范围内实现，按 TDD 推进 | 失败测试、实现、提交切片、状态回写 | 不允许模拟模块、内存版业务 Service 或无业务入口 demo |
+| 编码评审 | 独立 Checker 装载软件开发能力 | 对照 Spec、测试和源码锚点找问题 | CR 发现、测试结果、残余风险 | 写代码的 Agent 不能自证通过 |
 | 可用性 / 安全性 / 可靠性评估 | UED / 架构师 / 安全或发布 owner | 辅助检查交互恢复、权限、敏感数据、监控和回滚 | 可用性风险、安全风险、可靠性风险、人工确认方 | 高风险项无 owner 或证据时停止 |
 | 验证发布 | 发布 owner / 架构师 / 运维 owner | 汇总测试、CR、版本回读、配置回读、冒烟、观测、回滚和交接 | 发布计划、生产生效验证卡、监控指标、回滚方案、Runbook | 没有版本 / 配置回读、冒烟、观测、回滚、人工接管或审批时停止 |
 | 反馈回流 | 知止者 + 对应 owner | 整理复盘、知识归位和 fixture 缺口 | Decision Log、项目执行规范、Skill / fixture / 脚本更新建议 | 不把未经验证经验沉淀为规则 |
@@ -156,9 +156,9 @@ Loop 推进中适时装载 `grill-me`；盘问、问题去重、shared understan
 | 需求模糊、范围发散 | 产品优先 | `grill-me` 的一次一个问题；GStack `/office-hours` forcing questions | 不把问询过程写进正式 PRD，不替代产品 owner |
 | 工程方案不稳、任务较大 | 架构优先 | Superpowers 方法纪律、GSD 上下文 / Spec / 状态、渐进式 SDD / Harness 规范化 | 不新增并列流程，不默认运行外部脚本 |
 | 同一方案需要多视角挑战 | 角色链审查 | GStack 角色链模板：CEO / Eng / Design / Review / QA / Ship | 命令名只作触发别名，不生成外部命令菜单 |
-| 已有结构化 Java 输入 | 代码生成链 | `java-service-code-generator` 生成骨架，Wind 约规审查，架构师 TDD / CR | 代码生成不替代业务设计、测试或源码级 CR |
+| 已有结构化 Java 输入 | 代码生成链 | `java-service-code-generator` 生成骨架，Wind 约规审查，`software-developer` TDD / CR | 代码生成不替代业务设计、测试或源码级 CR |
 | 需要理解代码或对齐设计 | 只读理解 | Gemini / AgentRC / WorkBuddy / Understand Anything 作为候选只读工具 | 工具摘要不替代源码锚点、测试、CR 或 owner 确认 |
-| 需要代码质量补扫 | 质量门禁 | Ponytail 查过度设计，Open Code Review 做外部 Checker，Wisdom Lens 做取舍校准 | 外部工具不自证通过，不替代资深架构师 |
+| 需要代码质量补扫 | 质量门禁 | Ponytail 查过度设计，Open Code Review 做外部 Checker，Wisdom Lens 做取舍校准 | 外部工具不自证通过，不替代软件开发的源码判断与必要架构判断 |
 | 要沉淀上下文或经验 | 知识回流 | Trellis 仓库级记忆思想、Context System、source-map、fixture | 不默认建设外部知识库，不沉淀未验证经验 |
 
 策略选择规则：没有明确用户指令时，按“当前最大不确定性”选择一个策略；如果缺口同时存在，先产品事实，再架构边界，再生成 / 编码，再验证发布，最后知识回流。
@@ -189,9 +189,9 @@ GStack 的价值不是命令名，而是连续逼问：先问为什么做，再�
 | `/plan-ceo-review` 范围收敛 | 产品方案 / 目标层 Review | 知止者编排 + 产品 owner | 是否过大、是否可逆、MVP 是否足够、非目标和成功指标是否清楚？ | 业务取舍或优先级不明时回 owner。 |
 | `/plan-eng-review` 工程评审 | 设计评审 / 系分前置 | 资深架构师，读系分、测试、编码约规 | 数据流、接口、边界、edge case、测试入口、发布风险是否成立？ | 无真实业务入口、契约或验证方式时停止。 |
 | `/plan-design-review` 交互评审 | 产品 / UED 评审 | 产品专家 / UED | 页面状态、loading、错误恢复、空态、权限和可用性是否完整？ | 用户路径或关键状态缺失时回产品 / UED。 |
-| 开发实现 | TDD / 编码实现 | 资深架构师 / AI Maker | 是否有失败测试候选、写入范围、项目约规、回写状态和停止条件？ | 未获 Grant、测试不可设计或范围外改动时停止。 |
-| `/review` 源码 CR | 编码评审 / AI Checker | 资深架构师，读 coding-review-deep-dive 与项目约规 | 是否对齐 Spec、测试、源码锚点、架构原则和红线？ | Maker 不自证通过；高风险问题必须修复或交 owner。 |
-| `/qa` QA 验证 | 质量 / 测试门禁 | 知止者质量门禁 + 资深架构师 testing 能力 | 正常、边界、失败、回归、安全、可靠性验证是否足够？ | 失败用例、残余风险或不可复现结果必须回写。 |
+| 开发实现 | TDD / 编码实现 | 软件开发 / AI Maker | 是否有失败测试候选、写入范围、项目约规、回写状态和停止条件？ | 未获 Grant、测试不可设计或范围外改动时停止。 |
+| `/review` 源码 CR | 编码评审 / AI Checker | 软件开发，读 coding-review-deep-dive 与项目约规 | 是否对齐 Spec、测试、源码锚点、架构原则和红线？ | Maker 不自证通过；高风险问题必须修复或交 owner。 |
+| `/qa` QA 验证 | 质量 / 测试门禁 | 知止者质量门禁 + 软件开发 testing 能力 | 正常、边界、失败、回归、安全、可靠性验证是否足够？ | 失败用例、残余风险或不可复现结果必须回写。 |
 | `/ship` 发布准出 | 验证发布 / 交接 | 发布 owner / 资深架构师 | 测试、CR、版本回读、配置回读、冒烟、监控、回滚、变更说明、生产交付审查卡、生产生效验证卡和人工接管是否就绪？ | 缺生产生效证据、生产交付审查卡、观测、回滚或人工接管时停止；Git、PR、merge、部署和生产操作仍需显式授权。 |
 
 使用规则：命令名只作触发别名；若用户只给一个阶段，就只输出该阶段的 owner、交接物、验证与停止条件。若用户给完整 GStack 模板，按知止者输出阶段链路和下一 owner，不复制外部命令体系。
@@ -253,13 +253,14 @@ GStack 的价值不是命令名，而是连续逼问：先问为什么做，再�
 - **知止者**：需要跨阶段协同时持续持有目标与状态，决定当前阶段、交接物、验证门禁和停止条件；能力 owner 直接引用 `capability-routing.md`，不替代 PRD、系分、代码、测试、CR 或发布审批。
 - **产品专家**：理解业务、识别真正问题、提供解决方案、定义对象 / 规则 / 边界 / 验收种子；不是被动传话筒。
 - **UED / 交互设计**：属于产品岗，负责用户路径、信息架构、交互状态、错误恢复和可用性证据；不替代产品决策或工程设计。
-- **资深架构师**：把已确认产品事实转为系统边界、模块、接口、数据、测试、TDD、CR、发布风险和生产兜底。
+- **资深架构师**：把已确认产品事实转为系统边界、模块、公共契约、数据、质量属性与生产风险设计。
+- **软件开发**：依据有效目标、契约与现有代码完成局部实现、TDD、源码CR和工程验证，发现新的架构取舍时按需协同。
 - **AI Maker**：在 Grant 范围内执行只读分析、测试、实现、文档或脚本任务；不自行扩大目标、写生产审批或修改高风险边界。
 - **AI Checker**：独立检查 Spec 对齐、测试证据、源码锚点、回归风险、理解债和残余不确定性；不与 Maker 合并为同一自证角色。
 - **Design Reviewer**：只做设计挑战和准出判断，不直接代写最终 PRD 或系分，不把 AI 共识当 owner 决策。
 - **Code Reviewer**：只做实现挑战和风险判断，不替代测试通过、发布审批或生产 owner。
 - **Usability / Safety / Security Reviewer**：从用户路径、错误恢复、权限、敏感数据、审计、监控、回滚和人工接管检查风险；不替代 UED、法务、合规、安全或 SRE 正式确认。
-- **质量 / 测试门禁**：编排测试矩阵、验证顺序、CR 前置条件、失败回退和证据交接；测试设计与实现继续调用资深架构师的测试能力。
+- **质量 / 测试门禁**：编排测试矩阵、验证顺序、CR 前置条件、失败回退和证据交接；测试设计与实现继续调用软件开发的测试能力。
 - **发布 owner**：决定发布、灰度、监控、回滚、人工接管和生产交接；AI 只能整理证据和缺口。
 
 ## 3. 阶段交接门禁

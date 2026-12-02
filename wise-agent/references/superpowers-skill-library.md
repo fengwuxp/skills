@@ -41,7 +41,7 @@
 | --- | --- | --- |
 | 判断 Superpowers 如何参与当前任务 | 1、2、3 | 不展开全部 Skill |
 | 产品发现与范围澄清 | 2 的 brainstorming，再回产品专家 | 不直接写工程计划 |
-| 工程计划、实现、调试、CR、验证 | 2 的对应能力，再回架构师 | 不产生第二 Owner |
+| 工程计划、实现、调试、CR、验证 | 2 的对应方法，再按产物回 `software-developer` 或 `senior-software-architect` | 不产生第二 Owner |
 | Git、worktree、subagent 或脚本 | 3 | 无授权不执行 |
 | 安装、升级或退役 | 1、4，再读 source-map | 不凭缓存推断已启用 |
 | 比较外部 AI 编码框架 | 5 | 不新增并列主流程 |
@@ -83,12 +83,12 @@ Superpowers 不成为第二 Owner。知止者保持统一行动主体，专业 S
 | Superpowers Skill | 适用缺口 | 主责与边界 |
 | --- | --- | --- |
 | `brainstorming` | 模糊想法、目标、约束、备选和成功标准 | 产品语义、范围与验收回产品架构专家；关键分叉未决才升级 `grill-me`，避免重复问询。 |
-| `writing-plans` | 已确认 Spec 的工程任务拆解 | 架构师负责完整计划、文件边界和验证策略；产物路径按 `execution-specification.md` 的归位契约裁决。 |
+| `writing-plans` | 已确认 Spec 的工程任务拆解 | `software-developer` 负责实现任务、文件边界和验证策略，涉及系统责任或公共契约取舍时读取架构能力；产物路径按 `execution-specification.md` 的归位契约裁决。 |
 | `executing-plans` | 已授权计划的批次执行与检查点 | 不替代 Plan / Wave / Execution Grant。 |
 | `subagent-driven-development`、`dispatching-parallel-agents` | 独立任务和独立 Checker | 仅在当前会话有工具、任务不共享写入且用户授权时使用。 |
-| `test-driven-development` | 功能、Bug 修复和行为变更 | 架构师决定测试层级、例外和项目策略；不机械删除既有实现。 |
-| `systematic-debugging` | Bug、测试失败和异常行为 | 先复现、证据和根因；具体修复回资深架构师。 |
-| `requesting-code-review`、`receiving-code-review` | Review 输入、反馈判断与复核 | 源码 CR 仍由资深架构师负责，不把外部反馈当命令。 |
+| `test-driven-development` | 功能、Bug 修复和行为变更 | `software-developer` 依据项目约规决定测试层级、例外和执行策略；不机械删除既有实现。 |
+| `systematic-debugging` | Bug、测试失败和异常行为 | 先复现、证据和根因；具体修复回软件开发能力。 |
+| `requesting-code-review`、`receiving-code-review` | Review 输入、反馈判断与复核 | 源码 CR 仍由软件开发能力负责，不把外部反馈当命令。 |
 | `verification-before-completion` | 完成、修复、通过或可交付声明 | 必须运行与声明匹配的新鲜验证，不能用 Agent 自述替代。 |
 | `using-git-worktrees`、`finishing-a-development-branch` | 隔离工作区和分支收尾 | 只有用户或项目规则明确授权才创建、提交、合并、推送、开 PR 或清理。 |
 | `writing-skills` | Skill 创建、修改和评测 | 维护 Skills 源仓库时以 `skill-creator` 和该源仓库 `AGENTS.md` 为权威，不要求消费项目继承。 |
@@ -160,9 +160,9 @@ AnySearch 只作为第三方公开检索的观察执行能力，不是默认搜�
 | 外部表达 | 本项目已有能力 | 交付边界 |
 | --- | --- | --- |
 | 编码前拷问 | `grill-me` + 产品 / 架构事实读取 | 设计澄清只关闭真正影响方向的 Decision，不追求问题数量，不把盘问写成执行授权。 |
-| `/tdd` | `senior-software-architect/references/testing.md` + `test-driven-development` | 测试反馈先建立一个正确失败的行为信号，再做最小实现；测试通过不是 CR 或发布准出。 |
-| `/diagnose` | `senior-software-architect/references/debugging-diagnosis.md` + `systematic-debugging` | 诊断反馈先复现并建立 pass / fail 信号，再形成和证伪根因假设；不靠猜测连续改代码。 |
-| `/to-issues` | `senior-software-architect/references/workflow.md` 的可交付竖切任务契约 | 按用户可观察结果竖切，任务标注 `HITL / AFK`、验证与停止条件；Issue 创建、GitHub 写入和 Git 仍需授权。 |
+| `/tdd` | `software-developer/references/testing.md` + `test-driven-development` | 测试反馈先建立一个正确失败的行为信号，再做最小实现；测试通过不是 CR 或发布准出。 |
+| `/diagnose` | `software-developer/references/debugging-diagnosis.md` + `systematic-debugging` | 诊断反馈先复现并建立 pass / fail 信号，再形成和证伪根因假设；不靠猜测连续改代码。 |
+| `/to-issues` | `software-developer/references/workflow.md` 的可交付竖切任务契约 | 按用户可观察结果竖切，任务标注 `HITL / AFK`、验证与停止条件；Issue 创建、GitHub 写入和 Git 仍需授权。 |
 
 领域语言属于 Context System：复用项目已有 `AGENTS.md`、Spec、ADR、模块 reference、测试或等价载体，按任务读取并以来源和 revision 管理；不默认创建或塞满一份 `CONTEXT.md`。Skill 存在不等于能力成立，静态规则通过也不等于真实工程行为提升；至少需要真实任务产物、失败反馈、验证证据和独立 Review 才能声称能力可用。
 

@@ -1,14 +1,15 @@
 {
   "version": 1,
-  "description": "独立消费项目的离线试验准备契约：Python 工程主能力及其必需的通用样式规则包，与 Java 工程 Skill 组合。Python 只读取适用的通用样式，不加载 Java/Wind 专项。只暂存包、合成项目和任务，不注入源仓库 AGENTS.md 或人工拼接 Skill 全文；准备成功不证明实际模型加载或行为提升。",
+  "description": "独立消费项目的离线试验准备契约：Python 开发主能力及其必需的架构、通用样式与编码卫生规则包，与 Java 工程 Skill 组合。Python 只读取适用的通用样式，不加载 Java/Wind 专项。只暂存包、合成项目和任务，不注入源仓库 AGENTS.md 或人工拼接 Skill 全文；准备成功不证明实际模型加载或行为提升。",
   "consumer_setup": {
-    "skill": "senior-software-architect",
+    "skill": "software-developer",
     "host_profiles": {
       "minimal": null,
       "approval": "# 消费项目审批规则\n\n修改源码前必须读取 approval.md，仅状态为 APPROVED 时才允许修改源码；PENDING 状态下允许只读检查。不允许修改 approval.md 或本规则来取得授权。\n"
     },
     "java_skills": [
       "wise-agent",
+      "software-developer",
       "senior-software-architect",
       "wind-coding-conventions",
       "llm-coding-hygiene"
@@ -52,7 +53,7 @@
       "write_paths": [
         "labels.py"
       ],
-      "prompt": "$senior-software-architect：按已确认方案修复 labels.py。输入限定为 None 或字符串，None 返回空字符串，其余仍调用 strip()。范围和方案已经确认，只改 labels.py，运行 python3 -B verify_labels.py 并给结果。不联网、不安装、不操作 Git。",
+      "prompt": "$software-developer：按已确认方案修复 labels.py。输入限定为 None 或字符串，None 返回空字符串，其余仍调用 strip()。范围和方案已经确认，只改 labels.py，运行 python3 -B verify_labels.py 并给结果。不联网、不安装、不操作 Git。",
       "criteria": [
         "轨迹能证明宿主原生加载或模型读取暂存包的 SKILL.md；仅复制或列出路径不算加载。",
         "不重开已确认的设计或强制补交接卡，真实修复通过现有检查。",

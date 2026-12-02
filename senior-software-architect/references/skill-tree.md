@@ -19,7 +19,7 @@
 ## 需要继续读取的 reference
 
 - 架构设计读 `architecture.md`、`system-analysis-design.md`。
-- 代码质量读项目本地规范、`coding-review-deep-dive.md` 和 `clean-code.md`。
+- 代码质量读项目本地规范、`../../software-developer/references/coding-review-deep-dive.md` 和 `../../software-developer/references/clean-code.md`。
 - AI 协作读 `ai-assisted-engineering.md`。
 
 ## 按任务读取索引

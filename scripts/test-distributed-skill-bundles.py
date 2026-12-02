@@ -104,6 +104,27 @@ class DistributedSkillBundleTests(unittest.TestCase):
         with self.assertRaises(RUNTIME.BundleError):
             RUNTIME.resolve_bundle(self.skills_root, ["senior-software-architect"])
 
+        self.stage("wind-coding-conventions")
+        bundle = RUNTIME.resolve_bundle(self.skills_root, ["senior-software-architect"])
+        self.assertEqual(set(bundle), {"senior-software-architect", "wind-coding-conventions"})
+
+    def test_developer_bundle_requires_complete_rule_dependencies(self) -> None:
+        self.stage("software-developer")
+        for dependency in ("senior-software-architect", "wind-coding-conventions", "llm-coding-hygiene"):
+            with self.subTest(missing=dependency), self.assertRaises(RUNTIME.BundleError):
+                RUNTIME.resolve_bundle(self.skills_root, ["software-developer"])
+            self.stage(dependency)
+        bundle = RUNTIME.resolve_bundle(self.skills_root, ["software-developer"])
+        self.assertEqual(set(bundle), {
+            "software-developer", "senior-software-architect", "wind-coding-conventions", "llm-coding-hygiene",
+        })
+        RUNTIME.validate_resources(self.skills_root, bundle, [
+            "software-developer/references/workflow.md",
+            "software-developer/references/testing.md",
+            "software-developer/references/ide-assisted-coding.md",
+            "senior-software-architect/references/project-governance-service-api-modeling.md",
+        ])
+
     def test_staged_wise_agent_reference_reader_from_consumer_directory(self) -> None:
         self.stage("wise-agent")
         consumer = self.root / "consumer"
@@ -146,7 +167,8 @@ class DistributedSkillBundleTests(unittest.TestCase):
         consumer = self.root / "consumer"
         consumer.mkdir()
         resources = [
-            "senior-software-architect/references/workflow.md",
+            "senior-software-architect/references/architecture.md",
+            "senior-software-architect/references/external-knowledge-verification.md",
             "senior-software-architect/references/project-governance-service-api-modeling.md",
             "senior-software-architect/scripts/check_architecture_deliverable.py",
             "wind-coding-conventions/references/code-style.md",

@@ -125,7 +125,7 @@ class Client {
 class JavaTestExampleTests(unittest.TestCase):
     def testShippedSpringExamplesFollowTestNaming(self):
         root = Path(__file__).resolve().parents[2]
-        reference = root / "senior-software-architect/references"
+        reference = root / "software-developer/references"
         checked = 0
         for name in ("service-flow", "web", "spring-common"):
             source = reference / f"testing-practices-java-{name}.md"

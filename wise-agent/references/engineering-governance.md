@@ -86,7 +86,7 @@
 
 Loop 是运行循环契约，不替代三层责任和 项目执行规范：它只回答每一轮如何读取状态、选择动作、吸收反馈、验证结果、判断继续或停止。Loop 必须依附 项目执行规范、Harness 和授权策略；没有反馈源、验证者、预算 / 最大轮次、无进展检测和停止条件时，不应进入自动循环。
 
-Superpowers 通过官方 Codex 插件独立提供，调度入口读 `superpowers-skill-library.md`。知止者保持统一行动主体，产品判断回产品架构专家，工程判断回资深架构师；Superpowers 只补 brainstorming、计划、TDD、调试、CR 和完成前验证等方法纪律。用户授权、项目 `AGENTS.md`、知止者和专业 Skill 的约束优先于插件默认流程；插件已安装也不能自动获得脚本、worktree、Git、subagent、联网或项目写入授权。
+Superpowers 通过官方 Codex 插件独立提供，调度入口读 `superpowers-skill-library.md`。知止者保持统一行动主体，产品判断回产品架构专家，架构判断回资深架构师，代码交付回软件开发能力；Superpowers 只补 brainstorming、计划、TDD、调试、CR 和完成前验证等方法纪律。用户授权、项目 `AGENTS.md`、知止者和专业 Skill 的约束优先于插件默认流程；插件已安装也不能自动获得脚本、worktree、Git、subagent、联网或项目写入授权。
 
 ## 2A. 交付执行契约 v3
 

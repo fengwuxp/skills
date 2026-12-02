@@ -14,7 +14,7 @@
 
 - 只写一份普通 PRD 或产品方案：优先交给 `产品架构专家`。
 - 只写或评审完整系统设计正文：优先交给 `资深架构师` 的系统分析设计 reference。
-- 只做源码级 CR、Bug 修复、测试实现或生产变更：优先交给 `资深架构师`。
+- 源码级 CR、Bug 修复和测试实现交给 `software-developer`；生产变更的风险与架构取舍交给 `senior-software-architect`。
 - 不把虚拟评审当作正式 IPD、真实客户证据、商业取舍、合规责任或上线批准。
 - 不能替代产品 owner、架构 owner、正式评审、测试通过或 Execution Grant。
 - 不复制外部多 Agent 平台、CrewAI/Codex/Claude 互调方式、Computer Use 做法、长 prompt、示例正文或作者表达。
@@ -34,7 +34,7 @@
 - OpenSpec、Harness、GSD / 工程执行 和 Agent 权限边界读 `engineering-governance.md`。
 - 验证矩阵、CR、发布和复盘读 `verification-review-release.md`。
 - PRD 正文、产品合议细节和产品质量门禁回到 `product-architecture-expert`；评审会前 AI 预扫描读取其 `product-prd-quality-gates.md` 的“AI 预扫描四维度”。
-- 系统设计正文、架构质量、测试和生产风险回到 `senior-software-architect`。
+- 系统设计正文、架构质量与生产风险回到 `senior-software-architect`；测试与实现证据回到 `software-developer`。
 
 ## 按任务读取索引
 

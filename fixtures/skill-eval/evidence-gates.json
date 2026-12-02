@@ -14,9 +14,6 @@
         "cases": "fixtures/skill-eval/senior-architecture-governance-behavior-cases.json"
       },
       {
-        "cases": "fixtures/skill-eval/senior-progressive-loading-behavior-cases.json"
-      },
-      {
         "cases": "fixtures/skill-eval/planning-execution-proportionality-behavior-cases.json"
       },
       {
@@ -47,9 +44,6 @@
         "cases": "fixtures/skill-eval/senior-model-validation-behavior-cases.json"
       },
       {
-        "cases": "fixtures/skill-eval/senior-code-style-behavior-cases.json"
-      },
-      {
         "cases": "fixtures/skill-eval/senior-system-intervention-behavior-cases.json"
       },
       {
@@ -57,12 +51,6 @@
       },
       {
         "cases": "fixtures/skill-eval/senior-adr-governance-behavior-cases.json"
-      },
-      {
-        "cases": "fixtures/skill-eval/instruction-boundaries-behavior-cases.json"
-      },
-      {
-        "cases": "fixtures/skill-eval/skill-consumer-behavior-cases.json"
       },
       {
         "cases": "fixtures/skill-eval/product-design-lifecycle-alignment-behavior-cases.json"
@@ -388,6 +376,23 @@
       },
       {
         "cases": "fixtures/skill-eval/deliberation-role-configuration-behavior-cases.json"
+      }
+    ],
+    "software-developer": [
+      {
+        "cases": "fixtures/skill-eval/senior-ide-coding-behavior-cases.json"
+      },
+      {
+        "cases": "fixtures/skill-eval/senior-progressive-loading-behavior-cases.json"
+      },
+      {
+        "cases": "fixtures/skill-eval/senior-code-style-behavior-cases.json"
+      },
+      {
+        "cases": "fixtures/skill-eval/instruction-boundaries-behavior-cases.json"
+      },
+      {
+        "cases": "fixtures/skill-eval/skill-consumer-behavior-cases.json"
       }
     ]
   }

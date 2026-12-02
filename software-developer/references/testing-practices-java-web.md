@@ -18,7 +18,7 @@
 ## 需要继续读取的 reference
 
 - Java/Spring 测试底座、最小上下文和外部依赖替身读 `testing-practices-java-spring-common.md`。
-- 安全设计读 `security-architecture.md`。
+- 安全设计读 `../../senior-software-architect/references/security-architecture.md`。
 - 测试总纲读 `testing.md`。
 
 ## 按任务读取索引

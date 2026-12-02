@@ -10,7 +10,7 @@
 ## 不适用场景
 
 - 纯 Java/Wind 约规检查交给 `wind-coding-conventions`。
-- 单点源码 CR 先读 `coding-review-deep-dive.md`；这里只在发现模块或依赖边界问题时补充读取。
+- 单点源码 CR 先读 `../../software-developer/references/coding-review-deep-dive.md`；这里只在发现模块或依赖边界问题时补充读取。
 
 ## 读取后必须产出
 

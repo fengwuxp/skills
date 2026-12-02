@@ -24,9 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "fixtures/skill-eval/skill-consumer-behavior-cases.json"
 PROJECT = ROOT / "fixtures/skill-eval/consumer-project"
-SKILL = "senior-software-architect"
-PYTHON_SKILLS = ("wind-coding-conventions", SKILL)
-JAVA_SKILLS = ("wise-agent", SKILL, "wind-coding-conventions", "llm-coding-hygiene")
+SKILL = "software-developer"
+PYTHON_SKILLS = (SKILL, "senior-software-architect", "wind-coding-conventions", "llm-coding-hygiene")
+JAVA_SKILLS = ("wise-agent", *PYTHON_SKILLS)
 JAVA_PROJECT = ROOT / "fixtures/skill-eval/java-consumer-project"
 JAVA_WRITES = (
     "src/main/java/sample/web/OrderController.java",

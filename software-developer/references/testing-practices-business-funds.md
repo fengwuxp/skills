@@ -17,8 +17,8 @@
 
 ## 需要继续读取的 reference
 
-- 分布式一致性读 `distributed-consistency.md`。
-- 生产风险读 `production-readiness.md`。
+- 分布式一致性读 `../../senior-software-architect/references/distributed-consistency.md`。
+- 生产风险读 `../../senior-software-architect/references/production-readiness.md`。
 
 ## 按任务读取索引
 

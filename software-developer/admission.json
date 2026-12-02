@@ -1,0 +1,6 @@
+{
+  "status": "installable",
+  "evidence_mode": "contract-only",
+  "requires": ["senior-software-architect", "wind-coding-conventions", "llm-coding-hygiene"],
+  "blockers": []
+}

@@ -13,7 +13,7 @@
 ## 不适用场景
 
 - 只做低风险本地代码整理、文档修改或概念解释，且不影响生产行为、数据、契约或外部依赖。
-- 生产事故诊断先读 `debugging-diagnosis.md` 建立事实时间线；本文负责上线、变更和生产可用性检查。
+- 生产事故诊断先读 `../../software-developer/references/debugging-diagnosis.md` 建立事实时间线；本文负责上线、变更和生产可用性检查。
 - 安全、迁移、一致性等专项问题需要继续读取对应 reference，不在本文展开全部实现细节。
 
 ## 读取后必须产出
@@ -24,10 +24,10 @@
 
 ## 需要继续读取的 reference
 
-- 生产现象和根因诊断读 `debugging-diagnosis.md`。
+- 生产现象和根因诊断读 `../../software-developer/references/debugging-diagnosis.md`。
 - 数据一致性和 MQ 补偿读 `distributed-consistency.md`。
 - 遗留迁移读 `evolutionary-architecture.md`；安全读 `security-architecture.md`。
-- 交付输出读 `review-and-output-templates.md`；验证流程读 `workflow.md`。
+- 交付输出读 `review-and-output-templates.md`；验证流程读 `../../software-developer/references/workflow.md`。
 
 ## 按任务读取索引
 

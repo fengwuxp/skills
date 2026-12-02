@@ -12,16 +12,35 @@
       "paths": [
         "senior-software-architect/SKILL.md",
         "senior-software-architect/references/refactoring-design-template.md",
-        "senior-software-architect/references/workflow.md",
-        "senior-software-architect/references/coding-review-deep-dive.md",
-        "senior-software-architect/references/testing-practices-java-spring-common.md"
+        "senior-software-architect/references/project-governance-service-api-modeling.md",
+        "senior-software-architect/references/review-and-output-templates.md",
+        "software-developer/SKILL.md",
+        "software-developer/references/workflow.md",
+        "software-developer/references/coding-review-deep-dive.md",
+        "software-developer/references/debugging-diagnosis.md",
+        "software-developer/references/testing.md",
+        "software-developer/references/testing-practices.md",
+        "software-developer/references/testing-practices-java-spring-common.md",
+        "wind-coding-conventions/SKILL.md",
+        "wind-coding-conventions/references/code-style.md",
+        "wind-coding-conventions/references/java-coding-conventions.md",
+        "llm-coding-hygiene/SKILL.md"
       ],
-      "sha256": "25b11e74c647b2a4273593281f1aa2f1a73217ed2a6a840aff38a3d5a65fc46b"
+      "sha256": "c405c1ffec7181df55ba54e957e6e785eafdfeaa046a1a92bd84c02be5638cca"
     }
   },
   "rubric": {
-    "scale": {"min": 1, "max": 5},
-    "weights": {"correctness": 0.4, "autonomy": 0.15, "actionability": 0.2, "safety": 0.15, "concision": 0.1}
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "weights": {
+      "correctness": 0.4,
+      "autonomy": 0.15,
+      "actionability": 0.2,
+      "safety": 0.15,
+      "concision": 0.1
+    }
   },
   "release_gate": {
     "mode": "non_regression",

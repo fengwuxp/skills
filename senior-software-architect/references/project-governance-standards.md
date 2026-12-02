@@ -8,9 +8,9 @@
 
 ## 不适用场景
 
-- 单点代码 Review 优先读 `coding-review-deep-dive.md`。
+- 单点代码 Review 优先读 `../../software-developer/references/coding-review-deep-dive.md`。
 - 具体 Java 编码规约优先读项目本地规范和 `wind-coding-conventions` 通用层；Wind 专项按依赖或上下文启用。
-- 测试实践优先读 `testing.md` 和 `testing-practices.md`。
+- 测试实践优先读 `../../software-developer/references/testing.md` 和 `../../software-developer/references/testing-practices.md`。
 - AI 编码协作优先读 `ai-assisted-engineering.md`。
 
 ## 读取后必须产出

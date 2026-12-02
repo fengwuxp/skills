@@ -3,7 +3,7 @@
   "evidence_mode": "structural-only",
   "requires": [
     "wind-coding-conventions",
-    "senior-software-architect"
+    "software-developer"
   ],
   "blockers": []
 }

@@ -25,7 +25,7 @@ PAYMENT_METHOD_CARDS = ROOT / "payment-expert" / "references" / "payment-method-
 PAYMENT_REFERENCES = ROOT / "payment-expert" / "references"
 SENIOR_SOURCE_MAP = ROOT / "senior-software-architect" / "references" / "source-map.md"
 SENIOR_SKILL_MD = ROOT / "senior-software-architect" / "SKILL.md"
-SENIOR_WORKFLOW = ROOT / "senior-software-architect" / "references" / "workflow.md"
+SENIOR_WORKFLOW = ROOT / "senior-software-architect" / "references" / "external-knowledge-verification.md"
 RESOURCE_DISTILLER_SOURCE_MAP = ROOT / "resource-capability-distiller" / "references" / "source-map.md"
 
 RESOURCE_DISTILLER_SECTION_HEADING = "### Skill 蒸馏与压缩保真"

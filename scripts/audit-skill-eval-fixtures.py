@@ -41,6 +41,7 @@ SKILLS = {
     "resource-capability-distiller",
     "security-engineering-expert",
     "senior-software-architect",
+    "software-developer",
     "ui-design-expert",
     "wind-coding-conventions",
     "yuque-document-publisher",
@@ -85,6 +86,7 @@ SKILL_MENTIONS = {
     ],
     "security-engineering-expert": ["security-engineering-expert", "安全工程专家"],
     "senior-software-architect": ["资深架构师", "senior-software-architect"],
+    "software-developer": ["软件开发者", "software-developer"],
     "ui-design-expert": ["ui-design-expert", "UI 设计专家"],
     "wind-coding-conventions": ["wind-coding-conventions", "Wind 编码约规"],
     "yuque-document-publisher": [
@@ -289,10 +291,10 @@ REQUIRED_COMPETITION_GROUPS = {
     "spring-fix-owner": {
         "skills": {
             "java-service-code-generator",
-            "senior-software-architect",
+            "software-developer",
             "wind-coding-conventions",
         },
-        "expected_skill": "senior-software-architect",
+        "expected_skill": "software-developer",
     },
 }
 

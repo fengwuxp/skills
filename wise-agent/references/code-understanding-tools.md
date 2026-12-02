@@ -2,6 +2,8 @@
 
 本文定义 Gemini CLI、AgentRC、Understand Anything、Ponytail、Open Code Review、WorkBuddy 或同类 AI 原生代码理解 / 上下文工程 / 知识图谱 / 最小正确实现工具 / 外部代码评审工具 / 本地执行型 Coding Agent 工具在知止者研发流程中的触发入口、安装准入、调用边界和交接要求。它只用于判断何时可引入工具辅助阅读代码、对齐设计和代码、生成上下文结论、做过度设计门禁、提供外部 Review 证据或生成候选 diff；不把任何工具写成默认依赖，也不替代 Context System、源码阅读、测试、CR、项目编码约规或用户授权。
 
+当前任务已连接的 IDE 语义导航、重构、检查和运行工具属于工程执行手段，直接按 `../../software-developer/references/ide-assisted-coding.md` 选择，不因工具经 MCP 暴露而重复走本篇安装准入。仍核对项目、版本、实际能力及任务权限；新增连接、安装、外发或权限变化才处理相应准入。
+
 ## 使用时机
 
 - 用户直接点名 Gemini CLI、AgentRC、Understand Anything、Ponytail、Open Code Review、OCR、WorkBuddy、本地执行型 Coding Agent、AI 快速阅读代码、上下文工程工具、代码库理解工具、知识图谱工具、AI 代码评审工具、最小正确实现、过度设计 CR 或“安装/调用某个工具分析代码 / 审查代码”。
@@ -12,7 +14,7 @@
 
 ## 不适用场景
 
-- 普通代码 Review、Bug 修复、补测试或生产排障，优先交给 `资深架构师`。
+- 普通代码 Review、Bug 修复、补测试或源码排障，优先交给 `software-developer`。
 - 只写 PRD、产品方案、Backlog 或验收标准，优先交给 `产品架构专家`。
 - 项目禁止联网、禁止安装依赖、禁止外部模型读取仓库内容，或用户未授权安装/调用工具。
 - 代码含客户敏感数据、密钥、生产配置、内部合同或不可外传材料，且无法做本地只读、安全隔离和脱敏。
@@ -23,7 +25,7 @@
 - 安装 / 调用准入：来源、安装方式、认证要求、联网需求、写入范围、隐私边界、是否 dry-run、用户授权缺口。
 - 代码库理解任务包：目标、输入材料、只读范围、禁止事项、期望输出、源码锚点、验证证据和残余风险。
 - 设计-代码对齐结论：设计条款、代码入口、实现状态、偏差、测试证据、需架构师确认的问题。
-- 本地执行型 Coding Agent 准入：项目上下文扫描、项目编码约规来源、写入范围、依赖 / 配置变更、候选 diff、验证命令、冲突决策澄清门禁、架构师 CR 和回写位置。
+- 本地执行型 Coding Agent 准入：项目上下文扫描、项目编码约规来源、写入范围、依赖 / 配置变更、候选 diff、验证命令、冲突决策澄清门禁、独立源码 CR 和回写位置。
 - 工具输出交接：事实 / 推断、置信度、文件路径、函数/类型/配置锚点、命令证据、上下文漂移检查和下一步 owner。
 - 知识库工具判断：先确认 L0/L1/L2 权威上下文、隐私边界、读取范围和回链证据，再判断是否需要知识图谱、向量库或外部知识库；工具摘要不得替代源码、测试、CR 或 owner 结论。
 
@@ -32,7 +34,7 @@
 - 代码库理解、影响可视化、CR 和发布门禁读 `verification-review-release.md`。
 - OpenSpec、Harness、权限和 Agent 工具治理读 `engineering-governance.md`。
 - GSD / 工程执行编排准入读 `planning-execution-admission.md`。
-- 具体源码级判断、测试和 CR 交给 `senior-software-architect` 对应 reference。
+- 具体源码级判断、测试和 CR 交给 `software-developer` 对应 reference。
 - 工具来源状态和时效性边界读 `source-map.md`。
 
 ## 按任务读取索引
@@ -46,9 +48,9 @@
 | Gemini CLI 代码理解 | 3、8 | 不默认联网或授权写文件 |
 | Understand Anything 代码库知识图谱 | 3、9 | 不默认安装插件、写 `.understand-anything/`、启用 hook 或提交图谱 |
 | Context / 知识库工具治理 | 3、9 | 不把外部知识库、向量库或图谱摘要当权威事实 |
-| Ponytail 最小正确实现 / 过度设计 CR | 3、10 | 不替代 correctness/security review、TDD 或架构师源码级判断 |
-| Open Code Review 代码评审 Checker | 3、10A | 不替代项目编码约规、Wind 编码约规、TDD 或架构师 CR |
-| WorkBuddy 类本地执行型 Agent | 3、6A、11 | 不替代项目编码约规、Wind 编码约规、TDD 或架构师 CR |
+| Ponytail 最小正确实现 / 过度设计 CR | 3、10 | 不替代 correctness/security review、TDD 或软件开发源码级判断 |
+| Open Code Review 代码评审 Checker | 3、10A | 不替代项目编码约规、Wind 编码约规、TDD 或独立源码 CR |
+| WorkBuddy 类本地执行型 Agent | 3、6A、11 | 不替代项目编码约规、Wind 编码约规、TDD 或独立源码 CR |
 | 工具输出进入 CR | 6、11 | 不把总结当验证结果 |
 
 ## 1. 触发分级
@@ -63,9 +65,9 @@
 | “安装 AgentRC / 生成 agent instructions / readiness” | 先做写入范围和生成物治理检查。 |
 | “安装 Understand Anything / 生成知识图谱 / 打开 dashboard” | 先做插件安装、写入目录、hook、图谱提交和隐私边界检查。 |
 | “安装 Ponytail / 用 Ponytail review / 做最小正确实现检查” | 先做 Codex 插件、lifecycle hook、Node 依赖、写入配置和 CR 范围检查。 |
-| “安装 Open Code Review / 用 OCR review / 接入 AI 代码评审工具” | 先做 CLI、Codex plugin、LLM provider、联网 / token、读取范围、写入会话目录、项目规则来源和架构师裁决边界检查。 |
+| “安装 Open Code Review / 用 OCR review / 接入 AI 代码评审工具” | 先做 CLI、Codex plugin、LLM provider、联网 / token、读取范围、写入会话目录、项目规则来源和源码评审裁决边界检查。 |
 | “参考 WorkBuddy / 让本地 Agent 读项目、改代码、跑验证” | 先做本地执行型 Coding Agent 准入；只允许生成候选 diff，必须读取项目上下文、写入范围、验证命令和冲突决策澄清门禁。 |
-| “让工具直接改代码/跑测试/提交” | 回到 Harness、Execution Grant 和 `资深架构师`；本技能不授权执行。 |
+| “让工具直接改代码/跑测试/提交” | 回到当前任务授权与 `software-developer` 的执行路径；本技能不授权执行。 |
 
 ## 2. 安装 / 调用准入
 
@@ -100,8 +102,8 @@
 | AgentRC | 评估仓库 AI-readiness、生成/评估 agent instructions、eval、开发配置、监控上下文漂移。 | 默认写入 `.github/copilot-instructions.md`、`.vscode/mcp.json`、`.vscode/settings.json`、`agentrc.eval.json`、CI 配置或组织级策略。 |
 | Understand Anything | 把大型代码库、文档库或知识库转成可搜索、可点击、可提问的知识图谱；适合新人 onboarding、团队共享结构视图、diff impact、domain view 和代码库理解 dashboard。 | 默认安装插件、运行远端安装脚本、写 `.understand-anything/`、启用 post-commit hook、提交 graph、把图谱当架构事实或替代 CR。 |
 | Ponytail | 编码实现前做最小正确实现门禁，编码评审时做过度设计专项检查，识别可复用现有代码、标准库、平台原生能力、已安装依赖、单实现抽象、无用配置和可删除复杂度。 | 作为新主流程、替代 TDD / correctness / security / 架构 CR，或以“少写”为理由删除边界校验、错误处理、资金/权限/安全兜底和必要测试。 |
-| Open Code Review | 对 Git diff、commit 或分支差异做结构化 AI 代码评审；适合在架构师 CR 前提供文件覆盖、行级问题和外部 Checker 证据，也可用 `.opencodereview/rule.json` 承载项目规则。 | 替代架构师源码级判断、项目编码约规、Wind 约规、TDD、测试结果、发布审批、自动修复授权，或在 LLM provider 未配置时写成可用 CR 结论。 |
-| WorkBuddy / 本地执行型 Coding Agent | 在已授权本地仓库中先读项目上下文，再按项目规则生成候选 diff、依赖 / 配置变更建议、验证结果和修复建议。 | 默认安装、联网、写文件、覆盖配置、替代 `AGENTS.md`、`wind-coding-conventions`、`资深架构师` 源码级 CR/TDD 或生产授权。 |
+| Open Code Review | 对 Git diff、commit 或分支差异做结构化 AI 代码评审；适合在独立源码 CR 前提供文件覆盖、行级问题和外部 Checker 证据，也可用 `.opencodereview/rule.json` 承载项目规则。 | 替代软件开发源码级判断、项目编码约规、Wind 约规、TDD、测试结果、发布审批、自动修复授权，或在 LLM provider 未配置时写成可用 CR 结论。 |
+| WorkBuddy / 本地执行型 Coding Agent | 在已授权本地仓库中先读项目上下文，再按项目规则生成候选 diff、依赖 / 配置变更建议、验证结果和修复建议。 | 默认安装、联网、写文件、覆盖配置、替代 `AGENTS.md`、`wind-coding-conventions`、`software-developer` 源码级 CR/TDD 或生产授权。 |
 | 人工 / Codex 内置工具 | 只读查看源码、运行本地验证、生成可审查结论。 | 大规模跨仓库上下文治理或外部工具专有能力。 |
 
 环境可用性记录规则：
@@ -166,7 +168,7 @@
 验证命令 / 证据:
 不确定性:
 下一步 owner:
-是否可进入架构师 CR:
+是否可进入独立源码 CR:
 ```
 
 没有源码锚点、没有验证证据、不能区分事实和推断的工具输出，不进入合并、发布或 CAD 判断。
@@ -176,13 +178,13 @@
 WorkBuddy 类工具的可取之处是本地 IDE / 文件系统上下文扫描和生成-验证-修复闭环，不是代码风格来源。进入 AI Maker 前使用最小顺序：
 
 ```text
-读项目上下文 -> 对齐项目 / 架构 / Wind 约规 -> 明确写入范围 -> 生成候选 diff -> 依赖 / 配置冲突决策澄清门禁 -> 运行验证 -> 架构师 CR -> 回写经验
+读项目上下文 -> 对齐项目 / 架构 / Wind 约规 -> 明确写入范围 -> 生成候选 diff -> 依赖 / 配置冲突决策澄清门禁 -> 运行验证 -> 独立源码 CR -> 回写经验
 ```
 
 准入规则：
 
 - 先读取 `AGENTS.md`、现有包名 / 分层 / 命名 / 测试 / 构建脚本；Java 项目以 `wind-coding-conventions` 的通用层为规则来源，Wind 专项按声明、依赖、包名、类型或模块上下文启用。
-- 生成物只能作为候选 diff；系统设计、TDD、源码级 CR、安全可靠性、生产风险和受控工程执行仍回 `资深架构师`。
+- 生成物只能作为候选 diff；系统设计与生产风险回架构师，TDD、源码CR和代码执行回软件开发能力。
 - 新增依赖、配置、公共 API、消息 / 状态 / 权限 / 安全、数据库迁移、覆盖同名配置或写入外部目录时，必须显式确认。
 - 冲突时走决策澄清门禁：能根据源码和项目规则自答则记录依据；仍涉及 owner 选择、兼容性或风险责任时只问关键问题。
 - 验证必须给出命令、范围和结果；无法验证时只能交接为“候选修改”，不能写成完成、测试通过或可上线。
@@ -297,7 +299,7 @@ Open Code Review 适合做“外部代码评审 Checker”，不是新的编码�
 
 - 对当前 staged / unstaged / untracked diff 做结构化 Review，选择模式后先用对应模式的 preview 看覆盖范围。
 - 对单个 commit 或分支差异做 Review，使用 `--commit` 或 `--from` / `--to`。
-- 用 `--background` 注入业务目标、OpenSpec、验收种子、Wind 约规或架构师 CR 重点，降低泛泛而谈。
+- 用 `--background` 注入业务目标、OpenSpec、验收种子、Wind 约规或独立源码 CR 重点，降低泛泛而谈。
 - 用项目级 `.opencodereview/rule.json` 或 `--rule` 引用项目规则；Java 项目可注入通用约规，命中 Wind 信号后再加入 Wind 专项摘要，权威仍是 `wind-coding-conventions` 和项目 `AGENTS.md`。
 
 准入检查：
@@ -312,13 +314,13 @@ LLM provider 是否配置并通过 ocr llm test（仅外部 LLM Mode）:
 读取范围: workspace / commit / from-to / scan path
 文件覆盖: preview 的 Will review / Excluded 清单是否覆盖本次关键文件
 写入范围: ~/.opencodereview session / 项目 rule.json / 无
-规则来源: 项目 AGENTS.md / 架构师通用工程红线 / Wind 约规 / 自定义 rule
+规则来源: 项目 AGENTS.md / 软件开发与架构专题约规 / Wind 约规 / 自定义 rule
 是否只预览:
 是否允许自动修复:
-架构师 CR owner:
+源码 CR owner:
 ```
 
-先选择模式，再执行对应且互斥的调用链。两种模式共用 review target、规则来源和文件覆盖检查；任何 preview / review 可能写入 `~/.opencodereview` 会话前，必须先确认会话写入边界。未获写入授权或目录不可写时不调用 OCR，回退到本地 diff 检查与资深架构师源码 CR。
+先选择模式，再执行对应且互斥的调用链。两种模式共用 review target、规则来源和文件覆盖检查；任何 preview / review 可能写入 `~/.opencodereview` 会话前，必须先确认会话写入边界。未获写入授权或目录不可写时不调用 OCR，回退到本地 diff 检查与软件开发源码 CR。
 
 Delegation Mode：
 
@@ -345,15 +347,15 @@ Codex Skill 模式选择：
 1. 先核验 Codex plugin、`ocr` CLI、review target 和会话写入边界；调用 Skill 不自动授权安装、升级、联网、读取 token、外发代码或写会话目录。
 2. `ocr delegate --help` 成功且命令契约匹配当前 Skill 时，可由独立 Checker 上下文调用 `open-code-review-delegate`，让 OCR 只负责文件选择和规则解析；同一 Maker 在原上下文执行它只能形成补充工具证据，不能自证独立 CR。
 3. Delegation Mode 不可用时，只有联网与模型外发已授权、`ocr review --preview` 覆盖关键文件且 `ocr llm test` 通过，才调用 `open-code-review` 执行外部 AI Review。
-4. 两种模式任一前置不成立时，不尝试猜测命令、静默升级或降级权限，直接回退到资深架构师源码 CR，并报告未获得的覆盖证据。
+4. 两种模式任一前置不成立时，不尝试猜测命令、静默升级或降级权限，直接回退到软件开发源码 CR，并报告未获得的覆盖证据。
 
 边界：
 
 - 对应模式的 preview 只证明文件选择可预览，不证明 Review 有效或代码通过；外部 LLM Mode 的 preview 也不证明 LLM 连通。
-- 先检查 `ocr delegate preview` 或 `ocr review --preview` 的 Will review / Excluded 清单；被 `unsupported_ext` 或规则过滤排除的 Markdown、Skill 文档、配置、SQL、脚本等关键文件，不能算入 OCR 覆盖证据，必须由架构师或对应 Skill 继续人工 / 脚本 CR。
+- 先检查 `ocr delegate preview` 或 `ocr review --preview` 的 Will review / Excluded 清单；被 `unsupported_ext` 或规则过滤排除的 Markdown、Skill 文档、配置、SQL、脚本等关键文件，不能算入 OCR 覆盖证据，必须由源码评审主能力或对应 Skill 继续人工 / 脚本 CR。
 - 外部 LLM Mode 的 `ocr llm test` 未通过时，不进入外部 AI Review；只能报告配置缺口和人工替代路径。Delegation Mode 不使用该门禁。
-- OCR 输出必须按严重级别、源码锚点、真实性、是否符合项目 / Wind / 架构师约规重新判读；低置信度、定位失败或无上下文建议不得直接采纳。
-- 自动修复必须单独授权，且修复后仍需 TDD / 测试 / 静态检查 / 架构师 CR；不能把 OCR 的 fix 建议当 Execution Grant、Git 授权或合并准出。
+- OCR 输出必须按严重级别、源码锚点、真实性、是否符合项目 / Wind / 软件开发与架构专题约规重新判读；低置信度、定位失败或无上下文建议不得直接采纳。
+- 自动修复必须单独授权，且修复后仍需 TDD / 测试 / 静态检查 / 独立源码 CR；不能把 OCR 的 fix 建议当 Execution Grant、Git 授权或合并准出。
 - 对敏感代码、生产配置、密钥、客户数据或禁止外发仓库，必须确认模型端、网关和脱敏边界；不清楚时不调用 OCR。
 
 ## 11. 红线
@@ -365,9 +367,9 @@ Codex Skill 模式选择：
 - 不默认写入、提交或同步 `.understand-anything/`、`knowledge-graph.json`、图谱中间产物、dashboard 产物或 hook。
 - 不在未授权时安装 npm 包、运行 `npx`、登录 OAuth、读取 token、写配置、修改代码或启动 CI。
 - 不把工具生成的说明文件、eval 或 MCP 配置直接当团队规范；必须进入 CR。
-- 不把 WorkBuddy 类工具输出当成项目编码约规；默认先服从项目 `AGENTS.md`、项目已有代码风格、`wind-coding-conventions` 的通用 Java 规则、按上下文启用的 Wind 专项和 `资深架构师` 源码级判断。
+- 不把 WorkBuddy 类工具输出当成项目编码约规；默认先服从项目 `AGENTS.md`、项目已有代码风格、`wind-coding-conventions` 的通用 Java 规则、按上下文启用的 Wind 专项和 `software-developer` 源码级判断。
 - 不把工具总结当作源码事实；关键结论必须回链文件路径、函数、类型、配置或验证命令。
 - 不把 Ponytail 的“少写”当作删除输入校验、错误处理、安全、可访问性、资金/权限/生产兜底或必要测试的理由。
-- 不把 Open Code Review 输出当作项目规范、架构师 CR 结论、测试通过、发布准出或自动修复授权；它只是外部 Checker 证据源。
+- 不把 Open Code Review 输出当作项目规范、独立源码 CR 结论、测试通过、发布准出或自动修复授权；它只是外部 Checker 证据源。
 - 不把外部 benchmark、star 数或插件生态热度写成当前项目收益、工程质量、测试通过、CR 结论或上线依据。
 - 不把工具输出当作 Execution Grant、CAD 授权、测试通过、发布批准或合规结论。

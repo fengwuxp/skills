@@ -20,7 +20,7 @@
 
 ## 需要继续读取的 reference
 
-- 代码 Review 定级读 `coding-review-deep-dive.md`。
+- 代码 Review 定级读 `../../software-developer/references/coding-review-deep-dive.md`。
 - 数据与安全边界读 `project-governance-data-security-quality.md`。
 - Java/Wind 具体条目读取 `wind-coding-conventions` 的通用层与按证据启用的专项层。
 
@@ -148,7 +148,7 @@
 - **变化中的事实由承责处判断**：格式与构造合法不代表当前权限、余额、库存、版本或状态仍有效。这些条件在执行或更新边界按现有事务与并发契约核对，不把早先的校验结果当成永久许可，也不让每层重复承担同一责任。
 - **表达收益决定模型成本**：优先调整已有模型或构造方式；确能减少矛盾状态、重复分支或调用者误用时，再引入局部类型。现有表示已清楚可靠就保留，不为每个原始值造包装类、接口、工厂或新框架；公开表示变更仍遵守兼容契约。
 
-验证合法输入、非法组合和实际状态变化后的外显结果；校验前移涉及 Java/Spring 分层防御测试时，复用 `testing-practices-java-spring-common.md` 的“校验边界前移后的分层防御”，不为构造非法测试数据给生产模型新增旁路。
+验证合法输入、非法组合和实际状态变化后的外显结果；校验前移涉及 Java/Spring 分层防御测试时，复用 `../../software-developer/references/testing-practices-java-spring-common.md` 的“校验边界前移后的分层防御”，不为构造非法测试数据给生产模型新增旁路。
 
 ### 契约与实现对齐
 

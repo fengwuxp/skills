@@ -3,7 +3,7 @@
 ## 使用时机
 - 需要核对架构师 Skill 吸收过哪些公开来源、来源许可证、读取日期和应用位置。
 - 用户要求继续从外部工程实践仓库、文章或指南中提炼可迁移规则。
-- 修改 `README.md` 外部参考来源、`coding-review-deep-dive.md`、`workflow.md`、`production-readiness.md` 或相关验证脚本前，需要确认既有归因边界。
+- 修改 `README.md` 外部参考来源、`../../software-developer/references/coding-review-deep-dive.md`、`../../software-developer/references/workflow.md`、`production-readiness.md` 或相关验证脚本前，需要确认既有归因边界。
 ## 不适用场景
 - 不用于直接回答代码 Review、架构方案、生产变更或测试设计；这些任务应回到对应 reference。
 - 不把外部资料当作当前项目事实、组织制度或生产审批结论。
@@ -13,10 +13,10 @@
 - 应用记录：迁移成了哪些规则，落到哪些仓库文件。
 - 不吸收边界：哪些内容不适合进入本 Skill，原因是什么。
 ## 需要继续读取的 reference
-- 代码 Review 方法读 `coding-review-deep-dive.md`。
-- PR、提交、验证和 Git 边界读 `workflow.md`。
+- 代码 Review 方法读 `../../software-developer/references/coding-review-deep-dive.md`。
+- PR、提交、验证和 Git 边界读 `../../software-developer/references/workflow.md`。
 - 生产、紧急变更和上线边界读 `production-readiness.md`。
-- 运行时外部来源读取与核验读 `workflow.md` 的“外部知识时效性门禁”；只有维护 Skills 源仓库时才额外遵守该源仓库根目录 `AGENTS.md`。
+- 运行时外部来源读取与核验读 `external-knowledge-verification.md` 的“外部知识时效性门禁”；只有维护 Skills 源仓库时才额外遵守该源仓库根目录 `AGENTS.md`。
 ## 按任务读取索引
 | 任务 | 优先读取 | 跳过 |
 | --- | --- | --- |
@@ -47,7 +47,7 @@
 | 核对能力提供者、行为替代与资源生命周期 | `能力提供者：Linux 与面向对象对照` | 不将系统调用、内核对象或特权机制直接搬入业务模型 |
 | 新增外部来源 | `读取与归因规则`、`提炼边界` | 不把未读正文的来源标为已吸收 |
 | 审查来源是否可继续使用 | `读取与归因规则`、`已参考的公开来源` | 不用历史记录替代最新核验 |
-| 需要最新外部 API、SDK、云产品、法规或安全基线结论 | 本文确认来源历史，再回 `workflow.md` 的外部知识时效性门禁 | 不把读取日期当成当前核验日期 |
+| 需要最新外部 API、SDK、云产品、法规或安全基线结论 | 本文确认来源历史，再回 `external-knowledge-verification.md` 的外部知识时效性门禁 | 不把读取日期当成当前核验日期 |
 ## 命名与抽象：SICP 对照核验
 
 - 发现来源：[《架构：命名》](https://mp.weixin.qq.com/s/4L6SGQtotRvOHPb6x13trg)、[《架构：抽象》](https://mp.weixin.qq.com/s/95SCMTWziSUIThPiUQeEtg)，账号“思想工匠”，页面分别显示 2026-09-05 11:48、2026-09-06 09:37，北京；页面未显示独立作者字段。2026-10-10 常规网页读取失败后，通过 Codex in-app Browser 实际读取标题、账号、时间和正文文字；未以图片单独支持结论。
@@ -80,7 +80,7 @@
 - 进入 Skill 的内容只保留可迁移的方法、检查项、路由和边界；不复制原文、示例、图像、品牌表达或组织内部流程。
 - 从文章吸收的内容只作为工程判断问题、检查项、路由和边界，不作为生产、资金、安全、合规、外部 API、SDK、云产品、法规规则或上线结论。
 - 涉及许可证、归因或派生要求时，README 或本文必须记录来源和边界；需要复用具体文本、脚本或资产时必须另做许可证确认和供应链安全审查。
-- 本文只记录历史读取状态和应用位置，不代表来源仍然最新可用；具体任务涉及外部 API、SDK、云产品、法规、安全基线或支付清算网络时，必须回到 `workflow.md` 的外部知识时效性门禁，重新记录来源、版本或发布日期、适用范围、核验日期和确认方。
+- 本文只记录历史读取状态和应用位置，不代表来源仍然最新可用；具体任务涉及外部 API、SDK、云产品、法规、安全基线或支付清算网络时，必须回到 `external-knowledge-verification.md` 的外部知识时效性门禁，重新记录来源、版本或发布日期、适用范围、核验日期和确认方。
 ## 外部请求幂等与结果未知
 
 - 来源：[Stripe Idempotent requests](https://docs.stripe.com/api/idempotent_requests)、[Adyen API idempotency](https://docs.adyen.com/development-resources/api-idempotency)；2026-10-06 实际读取官方正文，页面未声明固定文档版本，具体集成须重新核验账户、端点与契约。
@@ -97,7 +97,7 @@
 - 适配反例：MongoDB 官方案例 `https://www.mongodb.com/resources/solutions/use-cases/mongodb-case-study-craigslist`；2026-09-15 已读正文，叙述 2011 年历史归档迁移，不能证明 Craigslist 当前在线主链路选型；厂商自述不等于独立性能审计。
 - 许可证与时效：微信文章未见明确复用许可；上述来源均只保留链接、日期、方法转述和适用边界，不复制正文、图片、代码或宣传表达。涉及当前产品能力或工程选型时重新核验版本与本地条件。
 
-应用记录：`architecture.md` 第 2.1 节维护类似系统调研与适配；`coding-review-deep-dive.md` 按条件路由到该节。新增架构调研行为题集覆盖场景错配、未知来源、重复抽象、简单任务、CR 与验证停止边界；题集结构通过不代表行为收益。
+应用记录：`architecture.md` 第 2.1 节维护类似系统调研与适配；`../../software-developer/references/coding-review-deep-dive.md` 按条件路由到该节。新增架构调研行为题集覆盖场景错配、未知来源、重复抽象、简单任务、CR 与验证停止边界；题集结构通过不代表行为收益。
 
 不吸收边界：不把 AI 回答当作来源事实，不照搬案例技术栈、规模或服务数量，不把“每步 Spec 化”变成多套文档；不认为 AI 不能辅助分析瓶颈，也不允许它在没有数据时编造测量结论。既有证据足够时直接决定，不强制行业调研、额外审批或新增 Skill。
 
@@ -119,7 +119,7 @@
 
 同日专题补读（沿用上表固定修订）：`api-design-principles/references/rest-best-practices.md` 的分页、批量、版本、错误与幂等；`architecture-patterns/references/advanced-patterns.md` 的跨域转换与上下文映射；`auth-implementation-patterns/references/details.md` 的刷新、撤销与资源归属；`observability-designer/references/dashboard_best_practices.md` 的受众与视图；`cloud-architect/references/cost.md` 的业务单位成本、归属与测量；`architecture-designer/references/nfr-checklist.md` 的质量与成本问题。不宣称完整审查六份专题的所有代码。
 
-补充应用：完整 API 使用与跨域保真归 `project-governance-service-api-modeling.md`，按有效结果核成本和受众观测归 `production-readiness.md`，授权变化的时点验证归 `security-architecture.md`；这些是结合现有规则的工程化提炼，不声称上游已完整实现。`clean-code.md` 收敛为职责与语义判断，能力索引只回指该权威，避免把少参数、异常或非空形式当成跨语言禁令。既有三份行为题集增加合法契约、批量恢复、模型转换、成本与权限时效正反例。
+补充应用：完整 API 使用与跨域保真归 `project-governance-service-api-modeling.md`，按有效结果核成本和受众观测归 `production-readiness.md`，授权变化的时点验证归 `security-architecture.md`；这些是结合现有规则的工程化提炼，不声称上游已完整实现。`../../software-developer/references/clean-code.md` 收敛为职责与语义判断，能力索引只回指该权威，避免把少参数、异常或非空形式当成跨语言禁令。既有三份行为题集增加合法契约、批量恢复、模型转换、成本与权限时效正反例。
 
 专题不吸收项：不照抄云价格、固定利用率/折扣目标、面板数量和刷新频率；不把每个限界上下文固定部署成独立服务，不将目录“当前可售”推定为库存预留成功，不用字段改名证明语义等价，也不把凭证撤销一律解释为全部既有任务立即终止。代码示例、替身与一次隔离实作仅支持其明确验证范围，不证明生产效果或稳定能力提升。
 
@@ -134,18 +134,18 @@
 - 来源/读取/应用：`https://mp.weixin.qq.com/s/TNz_MRfuAM0tAVlWBOk3yA`；标题：`屎山代码的本质`；作者字段：`井文严`；账号字段：`c++工程应用经验`；页面 `ct` 字段换算为 2026-06-06 09:50:47 Asia/Shanghai；读取日期：2026-07-02。`web.open` 未取得正文，随后通过移动端微信 UA `curl` 公开 HTML 读取标题、作者、账号、页面时间字段和正文。应用到 `SKILL.md` 和 `wind-coding-conventions/references/java-coding-conventions.md` 的体用不混 / 业务与控制分离原则，要求先定业务不变量、状态、规则和决策，再把遍历、查找、异步、回调、线程、IO、协议解析等控制机制收进 helper、适配层、状态机或基础设施。
 - 未吸收内容：不复制原文、故事、图片、作者表达、代码示例或标题传播话术；不把外部文章观点写成组织制度、岗位评价、项目事实、执行授权、测试通过、CR 结论或生产审批；不把“回到本质”解释为跳过产品确认、系分、OpenSpec、Harness、测试、发布和回滚；不把业务与控制分离写成固定分层模板、框架选择结论或一律新增抽象，只有控制机制影响业务主线理解或形成稳定复用时才收口。
 ## 已参考的公开来源：AI Coding 反馈闭环与验证簇
-- 来源/读取/应用：`https://mp.weixin.qq.com/s/FwCCJUdAZ2T4RGZMDo_5Fw`；标题：`AI Coding 的反馈闭环：从测试、生产证据到自举验证系统`；作者字段：`证明与计算`；页面 `ct` 字段：`1778945451`；读取日期：2026-06-15。已通过移动端微信 UA 公开 HTML 读取标题、作者、页面时间字段和正文。应用到 `testing.md` 的不变量支撑验证簇，要求把支付、账务、权限、幂等和状态机等高风险事实落到场景测试、属性 / 变形测试、历史回归入口、生产重放样本、有限变异 / 对抗检查、置信度、来源和 CI 分层。
+- 来源/读取/应用：`https://mp.weixin.qq.com/s/FwCCJUdAZ2T4RGZMDo_5Fw`；标题：`AI Coding 的反馈闭环：从测试、生产证据到自举验证系统`；作者字段：`证明与计算`；页面 `ct` 字段：`1778945451`；读取日期：2026-06-15。已通过移动端微信 UA 公开 HTML 读取标题、作者、页面时间字段和正文。应用到 `../../software-developer/references/testing.md` 的不变量支撑验证簇，要求把支付、账务、权限、幂等和状态机等高风险事实落到场景测试、属性 / 变形测试、历史回归入口、生产重放样本、有限变异 / 对抗检查、置信度、来源和 CI 分层。
 - 未吸收内容：不复制原文、图片、作者表达或标题传播话术；不把测试通过、覆盖率提高、bug 下降、AI 生成测试数量、生产重放、变异测试或对抗测试写成业务正确性事实、项目默认能力、执行授权、CR 结论或生产审批；L5 只作为目标架构，不写成当前已具备能力。
 ## 已参考的公开来源：架构腐朽与排熵 Loop
-- 来源/读取/应用/边界：`https://mp.weixin.qq.com/s/wINKSDQCroWBvf29h567zA`；标题：`深度思考：架构腐朽 & Loop Engineering`；作者字段：`lencx`；账号字段：`浮之静`；读取日期：2026-06-17，2026-06-22 再次读取。`web.open` 未取得正文，随后通过移动端微信 UA `curl` 公开 HTML 读取标题、作者/账号、meta 描述和正文。应用到 `evolutionary-architecture.md` 的 Architecture Entropy Review（架构腐朽与排熵评审），覆盖可删除性、局部推理边界、承重行为、废弃 API / dead path、概念膨胀、事实源分裂、治理自腐、守卫自检、可执行约束 / 可追溯理由链、时间边界三问、复杂度棘轮、熵增仪表、理由保鲜、非对称稳定性、契约测试、灰度/回滚和最小排熵计划；应用到 `architecture.md` 的架构规则执行点与理由链，应用到 `coding-review-deep-dive.md` 的时间边界 CR 检查。AI Native 和产品专家分别吸收 Loop 编排与产品概念生命周期边界。不复制原文、图片、比喻、作者表达或标题传播话术；不把自动扫描、Loop、Checker 或规则检查写成可以自动删除、迁移、重写、合并、测试通过、CR 结论、执行授权或上线审批。
+- 来源/读取/应用/边界：`https://mp.weixin.qq.com/s/wINKSDQCroWBvf29h567zA`；标题：`深度思考：架构腐朽 & Loop Engineering`；作者字段：`lencx`；账号字段：`浮之静`；读取日期：2026-06-17，2026-06-22 再次读取。`web.open` 未取得正文，随后通过移动端微信 UA `curl` 公开 HTML 读取标题、作者/账号、meta 描述和正文。应用到 `evolutionary-architecture.md` 的 Architecture Entropy Review（架构腐朽与排熵评审），覆盖可删除性、局部推理边界、承重行为、废弃 API / dead path、概念膨胀、事实源分裂、治理自腐、守卫自检、可执行约束 / 可追溯理由链、时间边界三问、复杂度棘轮、熵增仪表、理由保鲜、非对称稳定性、契约测试、灰度/回滚和最小排熵计划；应用到 `architecture.md` 的架构规则执行点与理由链，应用到 `../../software-developer/references/coding-review-deep-dive.md` 的时间边界 CR 检查。AI Native 和产品专家分别吸收 Loop 编排与产品概念生命周期边界。不复制原文、图片、比喻、作者表达或标题传播话术；不把自动扫描、Loop、Checker 或规则检查写成可以自动删除、迁移、重写、合并、测试通过、CR 结论、执行授权或上线审批。
 ## 已参考的公开来源：架构健康扫描与复杂度热点
 - 来源/读取：`https://mp.weixin.qq.com/s/q7aKFiBeldJcjEhZ7v2Smg`；标题：`寻找你代码中的臭味：一个让 AI 帮你嗅出架构腐化的开源 Skill`；作者：`鸟窝`；发布时间：2026-05-28 14:06；读取日期：2026-07-18。`web.open` 未取得正文，随后通过 Chrome UA `curl` 公开 HTML 读取标题、作者、发布时间和正文。
 - 来源/读取：`https://mp.weixin.qq.com/s/zCrGpuFddVZU1fum6uFYsQ`；标题：`代码在发臭：一个能"闻"出坏味道的 AI 技能，我拿它扫了最新的开源代码`；作者字段：`鸟窝`；账号字段：`鸟窝聊技术`；发布时间：2026-07-03 15:18；读取日期：2026-08-02。`web.open` 无法打开，随后通过 Codex 应用内浏览器 Playwright 读取标题、作者、账号、发布时间和正文。本文继续指向同一开源实现，只补充真实项目演示和重构后复扫思路。
 - 开源实现：`https://github.com/smallnest/goal-workflow`，读取 `master` 分支的 `skills/smell/SKILL.md`；仓库标注 MIT；读取日期：2026-07-18。已核对扫描范围、启发式分类、报告结构、并行探索和快速模式；未安装、未同步、未复制其 Skill 或脚本。
 应用记录：
 - `scenario-routing.md` 增加最近改动 / diff、指定模块、全仓和仅架构层的范围契约，并把快速体检作为默认强度。
-- `coding-review-deep-dive.md` 增加候选信号与确认问题分层、确定性证据优先、跨语言复杂度热点及输出边界。
-- `coding-review-deep-dive.md` 增加同范围、同规则复扫的可比性门禁；复扫只作辅助证据，不替代测试、运行证据和独立 Review。
+- `../../software-developer/references/coding-review-deep-dive.md` 增加候选信号与确认问题分层、确定性证据优先、跨语言复杂度热点及输出边界。
+- `../../software-developer/references/coding-review-deep-dive.md` 增加同范围、同规则复扫的可比性门禁；复扫只作辅助证据，不替代测试、运行证据和独立 Review。
 未吸收内容：
 - 不吸收固定行数、方法数、参数数阈值，不把启发式命中或工具输出直接写成缺陷、级别或重构处方。
 - 不默认启动多 Agent，不照搬外部命令、报告目录、健康分数、数量排行榜、长期路线图或自动重构流程。
@@ -160,7 +160,7 @@
 | `SKILL.md` | 补充深模块与信息隐藏原则，要求用简单接口封装复杂度，警惕浅模块、直通方法、直通变量和公共知识泄露。 |
 | `architecture.md` | 增加 `5.3.2 深模块与信息隐藏`，把深模块 / 浅模块、信息隐藏、按任务职责分解、设计两次、多文件小改动信号和“长度不是坏味本身，复杂性才是”纳入架构评审。 |
 | `wind-coding-conventions/references/java-coding-conventions.md` | 补充复杂度可控、错误处理低层屏蔽 / 高层聚合、谨慎使用“定义错误不存在”、注释先行、命名面向读者和 TDD 后设计质量回看。 |
-| `coding-review-deep-dive.md` | 增加复杂性投资检查，识别浅模块堆叠、直通包装、信息泄露、多文件小改动、战术 AI 代码和 Classitis。 |
+| `../../software-developer/references/coding-review-deep-dive.md` | 增加复杂性投资检查，识别浅模块堆叠、直通包装、信息泄露、多文件小改动、战术 AI 代码和 Classitis。 |
 | `wise-agent/SKILL.md`、`references/delivery-execution-control.md` | 在产研协同 中增加复杂度投资门禁，要求 AI 生成代码不能只追求测试变绿、PR 变多或代码更短，必须检查理解成本和维护成本。 |
 | `README.md`、`scripts/validate-trigger-paths.py` | 补充公开来源记录和防漂移断言。 |
 未吸收内容：
@@ -171,7 +171,7 @@
 - 不把 AI 生成代码默认判为错误；只把浅模块、直通包装、重复公共知识、AI 注释噪声和只为过测试的实现作为需要设计 / CR 复核的信号。
 ## 已参考的公开来源：Ponytail 最小正确实现
 Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-23 通过 Codex marketplace 安装 `ponytail@ponytail` 4.7.0，已读取 manifest、两个 skill 和 lifecycle hooks；manifest 标注 MIT，能力为 Instructions 和 Lifecycle hooks。
-应用到 `SKILL.md`、`wind-coding-conventions/references/java-coding-conventions.md`、`coding-review-deep-dive.md` 和 `evolutionary-architecture.md`：只吸收最小正确实现、复用已有代码 / 标准库 / 平台原生 / 已安装依赖、过度设计专项 CR 和可删除复杂度候选；不复制插件内容、命令或 hook，不把 lifecycle hook 写成默认行为，也不把“少写”写成删除必要校验、错误处理、安全/权限/资金兜底、可访问性、持久化意图、幂等、审计或测试的理由。
+应用到 `SKILL.md`、`wind-coding-conventions/references/java-coding-conventions.md`、`../../software-developer/references/coding-review-deep-dive.md` 和 `evolutionary-architecture.md`：只吸收最小正确实现、复用已有代码 / 标准库 / 平台原生 / 已安装依赖、过度设计专项 CR 和可删除复杂度候选；不复制插件内容、命令或 hook，不把 lifecycle hook 写成默认行为，也不把“少写”写成删除必要校验、错误处理、安全/权限/资金兜底、可访问性、持久化意图、幂等、审计或测试的理由。
 ## 已参考的公开来源：工程实践仓库
 ### google/eng-practices
 - 来源：`https://github.com/google/eng-practices`
@@ -180,7 +180,7 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 - 读取状态：GitHub 仓库公开可读；目录树显示公开内容集中在 `review/` 下的 Code Review Guidelines、Reviewer Guide、Change Author Guide 和 emergencies 文档。
 - 许可证：仓库 README 声明文档使用 CC-BY 3.0；本仓库只保留提炼后的规则和来源链接，不复制大段原文。
 已读取文件：`README.md`、`review/reviewer/standard.md`、`review/reviewer/looking-for.md`、`review/reviewer/navigate.md`、`review/reviewer/speed.md`、`review/reviewer/comments.md`、`review/reviewer/pushback.md`、`review/developer/cl-descriptions.md`、`review/developer/small-cls.md`、`review/developer/handling-comments.md`、`review/emergencies.md`。
-应用记录：`README.md` 记录 CC-BY 3.0 来源边界；`coding-review-deep-dive.md` 吸收代码健康、评论分级、争议处理、Review 导航和范围说明；`workflow.md` 吸收自包含小变更、测试随变更、提交/PR 说明质量；`production-readiness.md` 吸收紧急变更边界；`scripts/validate-trigger-paths.py` 增加防漂移断言。
+应用记录：`README.md` 记录 CC-BY 3.0 来源边界；`../../software-developer/references/coding-review-deep-dive.md` 吸收代码健康、评论分级、争议处理、Review 导航和范围说明；`../../software-developer/references/workflow.md` 吸收自包含小变更、测试随变更、提交/PR 说明质量；`production-readiness.md` 吸收紧急变更边界；`scripts/validate-trigger-paths.py` 增加防漂移断言。
 未吸收内容：
 - 不把 `google/eng-practices` 扩展为完整架构设计、DDD、分布式一致性、安全架构或生产韧性方法论。
 - 不复制 Google 内部术语、示例、组织流程、评审时效数字或只适用于 Google 工具链的表达。
@@ -215,9 +215,9 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 应用记录：
 | 应用位置 | 已吸收内容 |
 | --- | --- |
-| `clean-code.md` | 补充 Clean Architecture 以依赖规则为核心的诊断段，明确层数可变、依赖方向不可逆、内层定义 port、外层实现 adapter、Entities 与 DDD Entity 不机械等同。 |
-| `coding-review-deep-dive.md` | 增加“伪 Clean 分层”“端口倒置失败”和“Clean Architecture 反向依赖”坏味，要求 Review 看源代码依赖、端口位置和容器外可测试性。 |
-| `testing.md` | 增加 Clean Architecture 核心业务与用例测试形态，强调业务规则和用例流程应能不启动数据库、Web 容器或真实 SDK 被验证。 |
+| `../../software-developer/references/clean-code.md` | 补充 Clean Architecture 以依赖规则为核心的诊断段，明确层数可变、依赖方向不可逆、内层定义 port、外层实现 adapter、Entities 与 DDD Entity 不机械等同。 |
+| `../../software-developer/references/coding-review-deep-dive.md` | 增加“伪 Clean 分层”“端口倒置失败”和“Clean Architecture 反向依赖”坏味，要求 Review 看源代码依赖、端口位置和容器外可测试性。 |
+| `../../software-developer/references/testing.md` | 增加 Clean Architecture 核心业务与用例测试形态，强调业务规则和用例流程应能不启动数据库、Web 容器或真实 SDK 被验证。 |
 | `project-governance-codebase-and-modules.md` | 强化 Wind 模块中的依赖规则落点：`core/biz` 定义 port 和业务契约，`infrastructure` 提供 adapter，不机械套四层模板。 |
 | `architecture.md` | 在架构评审问题中补充源代码依赖方向、端口位置、adapter 边界和核心业务可测试性检查。 |
 | `README.md` | 新增公开来源记录，说明只吸收依赖规则、依赖反转、业务规则/用例规则分离和可测试性诊断。 |
@@ -252,7 +252,7 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 | `product-design.md` | 补充业务驱动验证闭环和业务驱动验证到 TDD 映射矩阵，把目标、参与方、行为、对象/规则、业务域、质量属性和验收示例追踪到工程证据、失败测试、监控数据和人工确认门禁。 |
 | `system-analysis-template.md` | 补充产品语义输入追踪 ID、设计视图清单、业务驱动追踪 ID、质量属性场景表和业务驱动验证承接 ID。 |
 | `scenario-routing.md` | 强化 PRD/产品方案到系统设计路径，要求业务 driver 先转成服务/模块边界和质量属性场景。 |
-| `testing.md` | 补充业务驱动验证进入 TDD 前的可代码化、可观测化和可评审化归类，避免把业务确认、合规确认或运营验收强行写成单元测试。 |
+| `../../software-developer/references/testing.md` | 补充业务驱动验证进入 TDD 前的可代码化、可观测化和可评审化归类，避免把业务确认、合规确认或运营验收强行写成单元测试。 |
 | `fixtures/skill-eval/prompt-cases.json` | 继续使用业务驱动系统设计、业务驱动验证到 TDD 映射、页面/模块先行纠偏和验收种子交接 fixture 验证触发。 |
 未吸收内容：
 - 不把 ATAM、DDD、BDD、Impact Mapping 或云厂商 Well-Architected 条目写成单一强制流程；项目设计仍以本地业务事实、现有系统、团队能力、生产约束和用户授权为准。
@@ -336,7 +336,7 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 | `scenario-routing.md` | 在技术选型和新依赖组合场景中补充关键节点/通信边、复杂度转移、隐藏状态、观测入口和退出策略。 |
 | `adr-and-tradeoff.md` | 在 ADR 模板和取舍维度中补充复杂度位置、关键通信边、隐藏状态、观测入口、退出策略和复审触发条件。 |
 | `review-and-output-templates.md` | 在架构方案模板中补充通信复杂度字段，使正式方案能说明关键节点/边、状态传播、隐藏边和复杂度转移。 |
-| `product-design.md`、`testing.md` | 补充通信复杂度与业务驱动架构、TDD 的桥接：业务目标、用例和验收示例用于判断节点/边是否必要；测试、观测和评审门禁用于证明关键边上的业务事实、状态传播和失败语义。 |
+| `product-design.md`、`../../software-developer/references/testing.md` | 补充通信复杂度与业务驱动架构、TDD 的桥接：业务目标、用例和验收示例用于判断节点/边是否必要；测试、观测和评审门禁用于证明关键边上的业务事实、状态传播和失败语义。 |
 | `ai-assisted-engineering.md` | 在 OpenSpec 和 AI 生成代码审查中补充隐藏通信边、工具调用、上下文传递、异步任务和重试链路的可追踪、可观测、可复现要求。 |
 | `knowledge-graph.md`、`skill-tree-architecture-design.md` | 补充导航和能力地图入口，让通信复杂度可从架构取舍、框架/SDK/Agent 编排和图形表达任务中被发现。 |
 | `diagram-output.md` | 补充通信复杂度图形检查：节点责任、边语义、边过密/依赖环、隐藏边、状态传播和故障传播需要在架构图中可见或拆图表达。 |
@@ -356,7 +356,7 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 - 微信公众号文章《用了 DDD 还是写不好业务代码？因为你把它当成了架构模式》：`https://mp.weixin.qq.com/s/3A5SAp1Dzw8s3sECM2SNhQ`。账号/作者为 `智氪AI`，发布时间为 2026-06-02 09:00:00 Asia/Shanghai；公开内容用于参考 DDD 战略设计/战术设计、通用语言、限界上下文、上下文映射、防腐层、聚合边界、Repository 语义和应用服务职责。Playwright 未在本轮执行；公开 HTML 中可读取到标题、作者、发布时间和正文。
 - 微信公众号文章《7 条开发原则你都知道，但一条都用不对》：`https://mp.weixin.qq.com/s/zJphqS80r3fg_wLXHaFmHQ`。账号/作者为 `智氪AI`，发布时间为 2026-06-01 09:00:00 Asia/Shanghai；公开内容用于参考 DRY、KISS、YAGNI、POLA、Boy Scout Rule、Fail Fast 和 SoC 的判断问题、原则冲突和 CR 表达。Playwright 未在本轮执行；公开 HTML 中可读取到标题、作者、发布时间和正文。
 - 微信公众号文章《学了那么多软件架构，现实工作我们该怎么权衡》：`https://mp.weixin.qq.com/s/e1ft2s2Js8K0Zaw6PNfYMQ`。账号/作者为 `智氪AI`，发布时间为 2026-06-01 09:00:00 Asia/Shanghai；公开内容用于参考 DDD、Clean/Hexagonal/Onion、Microservices/SOA、CQRS/Event Sourcing、PACELC/BASE/FLP、12-Factor/Reactive 的收益、代价、前置条件和取舍框架。Playwright 未在本轮执行；公开 HTML 中可读取到标题、作者、发布时间和正文。
-应用记录：`architecture.md` 补充 `5.10 架构风格取舍框架`、DDD 战略设计/战术设计分层和常见误读；`clean-code.md` 补充 `1.1 开发原则判断框架`、原则冲突和 Review 表达；`coding-review-deep-dive.md` 补充领域语言判断、DDD 战略缺失、Repository 退化 DAO、原则误用、架构风格误用和原则误用 CR 提示；`README.md` 记录公开参考来源；`scripts/validate-trigger-paths.py` 增加防漂移断言。
+应用记录：`architecture.md` 补充 `5.10 架构风格取舍框架`、DDD 战略设计/战术设计分层和常见误读；`../../software-developer/references/clean-code.md` 补充 `1.1 开发原则判断框架`、原则冲突和 Review 表达；`../../software-developer/references/coding-review-deep-dive.md` 补充领域语言判断、DDD 战略缺失、Repository 退化 DAO、原则误用、架构风格误用和原则误用 CR 提示；`README.md` 记录公开参考来源；`scripts/validate-trigger-paths.py` 增加防漂移断言。
 未吸收内容：不复制文章原文、表格、代码示例、图示、参考资料列表、标题传播话术、作者表达或具体排版结构；不把 DDD、Clean、微服务、CQRS、Event Sourcing、12-Factor 或 Reactive 写成默认架构套餐；不把 DDD 术语当作命名装饰；不把 DRY、KISS、YAGNI 等原则名直接写成 Review 结论；不把微信公众号文章当作官方标准、法规、安全基线、云产品、SDK/API 或生产上线依据。
 ## 已参考的公开来源：AI 辅助画图与架构图
 ### AI 辅助画图与架构图公开来源组
@@ -395,7 +395,7 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 - 读取日期：2026-06-02
 - 读取状态：已通过移动端微信 UA 公开 HTML 读取标题、作者/账号、发布时间、meta 描述和正文；本轮正文抽取仅用于结构化提炼，不归档文章全文到仓库。
 - 许可证：未见明确复用许可证；本仓库只保留来源链接、读取状态、可迁移方法和吸收边界，不复制原文、图片、动图、命令说明、XML 示例或作者表达。
-应用记录：`ai-assisted-engineering.md` 保留 OpenSpec / Superpowers / Harness / CAD Mode 路由；`ai-large-project-orchestration.md` 落成类 GSD 的大项目编排工作流，覆盖项目上下文账本、初始化流程、阶段拆分、原子任务包、Wave 依赖、GSD-CAD 双层协议、验证矩阵、暂停恢复和收口；`workflow.md`、`scenario-routing.md`、`skill-tree.md`、`skill-tree-platform-leadership-ai.md`、`knowledge-graph.md`、`README.md` 和 `scripts/validate-trigger-paths.py` 同步治理入口与防漂移断言。
+应用记录：`ai-assisted-engineering.md` 保留 OpenSpec / Superpowers / Harness / CAD Mode 路由；`ai-large-project-orchestration.md` 落成类 GSD 的大项目编排工作流，覆盖项目上下文账本、初始化流程、阶段拆分、原子任务包、Wave 依赖、GSD-CAD 双层协议、验证矩阵、暂停恢复和收口；`../../software-developer/references/workflow.md`、`scenario-routing.md`、`skill-tree.md`、`skill-tree-platform-leadership-ai.md`、`knowledge-graph.md`、`README.md` 和 `scripts/validate-trigger-paths.py` 同步治理入口与防漂移断言。
 未吸收内容：
 - 不复制 GSD 命令体系、文件模板、XML 示例、动图、截图、工具宣传语、作者口吻或完整外部流程。
 - 不默认在项目中创建 `PROJECT.md`、`STATE.md`、`ROADMAP.md`、`CONTEXT.md` 等文件；状态载体优先复用项目已有 OpenSpec、ADR、任务计划、测试矩阵或本地文档。
@@ -436,8 +436,8 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 ### 微信公众号文章：架构30：架构思维：需求分析
 - 来源/读取/应用：`https://mp.weixin.qq.com/s/B8Rap_MmAKmVN3f7eAnvCw`；标题：`架构30：架构思维：需求分析`；作者字段：`开心就好TF`；页面时间字段：2026-06-07 09:34:00 Asia/Shanghai；读取日期：2026-06-09。`web.open` 未取得正文，本轮未执行 Playwright 等价浏览器取证，随后通过移动端微信 UA `curl` 公开 HTML 读取标题、作者、发布时间和正文（发布时间取页面时间字段）；用于 `product-design.md` 的需求澄清门禁、`system-analysis-design.md` 的系分前需求分析门禁，以及 AI Native / 产品专家的需求分析结论卡；不复制原文、案例、作者表达、标题传播话术或时间投入比例，不把单篇文章观点写成组织制度、项目事实、执行授权或架构师必须越过产品 owner 的理由。
 ### 微信公众号文章：标准与需求基线
-- 来源/读取/应用：`https://mp.weixin.qq.com/s/W44YHT-9bUCrSjsrZIYItw`；标题：`[013] 标准不是摆设——需求标准、设计标准、编码标准怎么写`。`https://mp.weixin.qq.com/s/MO8EsLHm9QNauNLDQ1Z05Q`；标题：`[014] 85%返工都是需求的锅——为啥说需求是软件的根本`。作者/账号字段为 `AIIIIlIIII`；页面时间字段分别为 2026-05-23 07:24:00 与 2026-05-26 06:21:00 Asia/Shanghai；读取日期：2026-06-09。首篇 `web.open` 未取得正文，随后两篇均通过移动端微信 UA `curl` 公开 HTML 读取标题、作者、发布时间和正文。应用到 `system-analysis-design.md` 的需求基线和高层/详细设计分工、`wind-coding-conventions/references/java-coding-conventions.md` 的规则原因/示例/验证方式与防御式编程、`testing.md` 的需求驱动测试门禁，并由 `wise-agent` / 产品专家维护需求 / 设计 / 编码标准门禁。不复制原文、适航/DO-178C 语境、标题比例、案例、作者表达或标准条文；不把单篇文章写成通用合规结论、项目制度或 Execution Grant。
-- 微信公众号文章《编写高质量代码注释与可读性重构指南》：`https://mp.weixin.qq.com/s/oDZRKB4rNlIrgbuP-qDbDA`。作者字段为 `techfightyang`，账号字段为 `秋之筠的技术哲思`，页面 `ct` 字段转换为 2026-06-13 21:14:40 Asia/Shanghai；2026-06-16 `web.open` 未取得正文，本轮未执行 Playwright 等价浏览器取证，随后通过移动端微信 UA `curl` 公开 HTML 读取标题、作者、发布时间和正文。公开内容用于参考 `wind-coding-conventions/references/java-coding-conventions.md` 的注释规约和 `coding-review-deep-dive.md` 的注释与可读性重构 CR 门禁，要求先用命名、方法抽取、常量/枚举、强类型/值对象和测试表达意图，注释只补充业务约束、设计取舍、外部规则、历史坑点和 Why not；不得用注释掩盖弱命名、长方法、魔法值、弱类型、隐式契约或缺测试。不复制原文、代码示例、表格、排版、作者表达或标题传播话术；不把注释写成替代产品语义、架构设计、测试、源码阅读、CR 结论或验证证据的手段；不擅自删除承载历史决策、兼容说明、迁移参考或用户明确要求保留的注释。
+- 来源/读取/应用：`https://mp.weixin.qq.com/s/W44YHT-9bUCrSjsrZIYItw`；标题：`[013] 标准不是摆设——需求标准、设计标准、编码标准怎么写`。`https://mp.weixin.qq.com/s/MO8EsLHm9QNauNLDQ1Z05Q`；标题：`[014] 85%返工都是需求的锅——为啥说需求是软件的根本`。作者/账号字段为 `AIIIIlIIII`；页面时间字段分别为 2026-05-23 07:24:00 与 2026-05-26 06:21:00 Asia/Shanghai；读取日期：2026-06-09。首篇 `web.open` 未取得正文，随后两篇均通过移动端微信 UA `curl` 公开 HTML 读取标题、作者、发布时间和正文。应用到 `system-analysis-design.md` 的需求基线和高层/详细设计分工、`wind-coding-conventions/references/java-coding-conventions.md` 的规则原因/示例/验证方式与防御式编程、`../../software-developer/references/testing.md` 的需求驱动测试门禁，并由 `wise-agent` / 产品专家维护需求 / 设计 / 编码标准门禁。不复制原文、适航/DO-178C 语境、标题比例、案例、作者表达或标准条文；不把单篇文章写成通用合规结论、项目制度或 Execution Grant。
+- 微信公众号文章《编写高质量代码注释与可读性重构指南》：`https://mp.weixin.qq.com/s/oDZRKB4rNlIrgbuP-qDbDA`。作者字段为 `techfightyang`，账号字段为 `秋之筠的技术哲思`，页面 `ct` 字段转换为 2026-06-13 21:14:40 Asia/Shanghai；2026-06-16 `web.open` 未取得正文，本轮未执行 Playwright 等价浏览器取证，随后通过移动端微信 UA `curl` 公开 HTML 读取标题、作者、发布时间和正文。公开内容用于参考 `wind-coding-conventions/references/java-coding-conventions.md` 的注释规约和 `../../software-developer/references/coding-review-deep-dive.md` 的注释与可读性重构 CR 门禁，要求先用命名、方法抽取、常量/枚举、强类型/值对象和测试表达意图，注释只补充业务约束、设计取舍、外部规则、历史坑点和 Why not；不得用注释掩盖弱命名、长方法、魔法值、弱类型、隐式契约或缺测试。不复制原文、代码示例、表格、排版、作者表达或标题传播话术；不把注释写成替代产品语义、架构设计、测试、源码阅读、CR 结论或验证证据的手段；不擅自删除承载历史决策、兼容说明、迁移参考或用户明确要求保留的注释。
 ### 微信公众号文章：需求分析和设计活动关键要点总结
 - 来源/读取：`https://mp.weixin.qq.com/s/L5npvArj6EZhy20o-AsJ1Q`；标题：`需求分析和设计活动关键要点总结`；公众号：`软件需求分析和设计`；作者：`常识`；发布时间：2026-05-26 10:29:23；读取日期：2026-06-01。已通过移动端微信 UA 公开 HTML 读取标题、公众号、作者、发布时间和正文；随后使用本机 Chrome headless 作为 Playwright 等价浏览器读取到标题、作者、发布时间和正文；未见明确复用许可证。
 - 应用记录：`system-analysis-design.md` 补充功能不是头脑风暴功能点，而是对象对外提供的可见、有价值交互行为、正向分解和逆向追溯，以及需求分析外部视角和设计内部视角；`skill-tree-architecture-design.md`、`README.md` 和 `scripts/validate-trigger-paths.py` 同步功能分配追溯、需求/设计分工与防漂移断言。
@@ -445,7 +445,7 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 ## ub-mode：模型约束与验证证据
 
 - 来源：`https://github.com/unclebob/ub-mode/tree/57a8bdd28e45ed41900ace0bafa2ff76dd9ed70f`；2026-10-27 实际读取该版本完整 `README.md` 与 `SKILL.md`，核对文件树仅有这两份文档，未见 LICENSE。只用自有表述提炼通用方法，不复制原文、代码或安装该 Skill。
-- 应用：`project-governance-service-api-modeling.md` 的“模型约束与校验责任”补充稳定约束与动态事实的责任区分；`testing.md` 的“有限变异与验证结果判读”补充有界检查和证据分类。最小修改、根因修复、行为测试、重构保行为及减少共享状态已有覆盖，复用既有规则，不建立新模式。
+- 应用：`project-governance-service-api-modeling.md` 的“模型约束与校验责任”补充稳定约束与动态事实的责任区分；`../../software-developer/references/testing.md` 的“有限变异与验证结果判读”补充有界检查和证据分类。最小修改、根因修复、行为测试、重构保行为及减少共享状态已有覆盖，复用既有规则，不建立新模式。
 - 对照：2026-10-27 实际读取 `https://pitest.org/quickstart/basic_concepts/`，核对等价变异及 Killed、Survived、No coverage、Non viable、Timed Out、Memory error、Run error 的区分；借鉴判读方法，不要求消费项目采用 PIT。
 - 工具边界：同日实际读取 `https://github.com/unclebob/crapper`、`https://github.com/unclebob/dryer`、`https://github.com/unclebob/mutator` 的 README。说明文档中存在自动安装依赖、采集失败按零覆盖处理、无法编译计为变异已杀死等行为；本轮未运行或完成这些工具的源码安全审计，不视为可直接接入。未来评估须固定版本，核对项目工具链、副作用、输入报告与结果语义。
 - 不吸收：固定 CRAP / 相似度阈值、强制纯函数或单写者、每个动作记录日志、自动清理工作树及提交推送。既有能力足够时不添加工具或规则；类型保证不替代动态权限与一致性检查，扫描命中不替代业务判断，结构校验与小样本试验不证明稳定编码能力提升。
@@ -453,14 +453,18 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 ## OpenCode：生成产物的维护边界
 
 - 来源：`https://github.com/anomalyco/opencode/blob/b431db8de0eb93af86ecbddb7bdf4c1bd402d3e3/AGENTS.md`。2026-10-28 实际读取当前正文，并固定版本回读生成客户端、General Principles、Complex Logic 与测试条款；截图只作线索。固定版本抓取曾因沙箱 DNS 失败，经网络授权重试成功。
-- 应用：原文的客户端源定义修改后再生成要求，转化到 `workflow.md` 的“生成产物与脚手架”，由 `coding-review-deep-dive.md` 引用；`project-agents-template.md` 在可裁剪正文中补足防御依据、信任边界、函数抽取、注释、真实测试与生成关系。内部静态契约、一次性脚手架与人工改动保护结合本项目既有约规限定，不声称原文已给出全部通用分类。案例复用既有公共契约与项目模板题集。
+- 应用：原文的客户端源定义修改后再生成要求，转化到 `../../software-developer/references/workflow.md` 的“生成产物与脚手架”，由 `../../software-developer/references/coding-review-deep-dive.md` 引用；`project-agents-template.md` 在可裁剪正文中补足防御依据、信任边界、函数抽取、注释、真实测试与生成关系。内部静态契约、一次性脚手架与人工改动保护结合本项目既有约规限定，不声称原文已给出全部通用分类。案例复用既有公共契约与项目模板题集。
 - 边界：只用自有表述记录方法和来源，不复制正文、示例或引入工具。重复校验、函数抽取、真实行为测试与范围控制复用已有规则；不迁移 Bun、Effect、分支命名、三目偏好、固定审批或测试命令，不把作者对模型的评价当作能力证据。
 
 ## AI Engineer CODE 2026：AI 编码的反馈与验收
 
 - 一手来源为 Lauren Tan 的 [All Code Is Slop (Except Mine)](https://ai.engineer/code/2026/talks/lauren-tan)。2026-11-23 已读大会讲稿与分章说明，重点核对 Dune 的模块边界、定时器变通被仿照和运行中验证功能三例。同日已读秋哥的[中文解读](https://mp.weixin.qq.com/s/SIwgzgl6nP_RobdJaGxV7A)，用作定位演讲的线索。
-- 应用在 `workflow.md` 的“代码修改前”和“代码修改后（必须验证）”。消费项目决定适用的接口、驱动和检查。文中团队的框架禁用项、PR 数和撤销率仅属原案例。这里仅提炼方法，未转载讲稿、配图或代码。
+- 应用在 `../../software-developer/references/workflow.md` 的“代码修改前”和“代码修改后（必须验证）”。消费项目决定适用的接口、驱动和检查。文中团队的框架禁用项、PR 数和撤销率仅属原案例。这里仅提炼方法，未转载讲稿、配图或代码。
 - 2026-11-23 核对 [OpenAI 的工程实践](https://openai.com/index/harness-engineering/)中用结构检查约束依赖并给出可操作诊断的做法，以及 [Anthropic 的 Agent 评测方法](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)对环境终态与执行轨迹的区分。[GitHub 对编码 Agent 的使用建议](https://docs.github.com/en/copilot/responsible-use/agents)强调限定任务和独立核实结果。据此在合成 Java 消费案例中单独验证用户入口，以错例与合法实现校准检查器。仅转述方法，实际合并策略由各宿主决定。
+
+## IDE 辅助编码与运行证据
+
+编码执行与IDE方法已迁移到 `../../software-developer/references/ide-assisted-coding.md`，本轮来源记录由 `../../software-developer/references/source-map.md` 维护；不复制运行方法。
 
 ## 提炼边界
 

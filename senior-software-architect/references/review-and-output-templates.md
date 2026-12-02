@@ -14,7 +14,7 @@
 
 架构设计、技术方案、生产变更、上线评审、PR 说明或重构计划按本次交付契约选用对应结构。源码 CR 可直接报告实际发现与证据；用户或项目选择正式结构化 CR 报告时再使用下方模板。
 
-代码 Review 需要进一步判断业务语义、分层边界、契约完整性、失败路径和工程一致性时，结合 `coding-review-deep-dive.md`。
+代码 Review 需要进一步判断业务语义、分层边界、契约完整性、失败路径和工程一致性时，结合 `../../software-developer/references/coding-review-deep-dive.md`。
 
 正式架构方案和生产变更报告必须运行 `scripts/check_architecture_deliverable.py --kind architecture-plan` 或 `--kind production-change`；正式结构化 CR 报告使用 `--kind code-review`。该脚本只检查本地报告结构，不联网、不写文件、不替代架构判断、代码阅读、测试验证或生产审批。要求运行而环境不可用时，说明原因、已做的人工检查和残余风险。
 
@@ -32,9 +32,9 @@
 
 ## 需要继续读取的 reference
 
-- 深度代码 Review 读 `coding-review-deep-dive.md`。
+- 深度代码 Review 读 `../../software-developer/references/coding-review-deep-dive.md`。
 - 架构原则读 `architecture.md`；生产变更读 `production-readiness.md`。
-- 工作流和 Git 边界读 `workflow.md`。
+- 工作流和 Git 边界读 `../../software-developer/references/workflow.md`。
 
 ## 按任务读取索引
 

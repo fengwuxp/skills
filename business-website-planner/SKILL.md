@@ -39,7 +39,7 @@ description: |
 - **关键分叉影响定位、公开声明、指标或页面范围**：按需使用 `grill-me` 一次关闭一个 Owner 决策。
 - **页面、视觉、交互和多屏媒体设计**：交 `ui-design-expert` 按本次设计约定执行。
 - **图片生成或编辑**：在 Asset Brief 已确认后交 `imagegen`，生成结果仍需来源、内容和视觉验收。
-- **代码实现**：交 `senior-software-architect`，由工程能力选择框架图片组件和性能策略。
+- **代码实现**：交 `software-developer`，由工程能力选择框架图片组件和性能策略。
 - **实现验收**：`requirement-acceptance-testing` 仅在准入通过、运行时可用且符合调用策略时独立检查业务、内容、交互、视觉与多屏证据；否则保留待独立验收项，不由 Maker 自证准出。
 - **支付、安全与正式政策**：支付、安全分别交 `payment-expert`、`security-engineering-expert`；正式政策由当前 Agent 使用可用文档能力整理，`document-authoring` 仅在准入通过、运行时可用且符合调用策略时协同；专业批准保留人类 Owner。
 

@@ -10,7 +10,7 @@
 ## 不适用场景
 
 - 纯 Java/Wind 约规检查交给 `wind-coding-conventions`。
-- 测试实现细节读 `testing.md` 和 `testing-practices.md`。
+- 测试实现细节读 `../../software-developer/references/testing.md` 和 `../../software-developer/references/testing-practices.md`。
 - 安全专项设计读 `security-architecture.md`。
 
 ## 读取后必须产出
@@ -20,7 +20,7 @@
 ## 需要继续读取的 reference
 
 - 复杂安全设计读 `security-architecture.md`。
-- 测试策略读 `testing.md`。
+- 测试策略读 `../../software-developer/references/testing.md`。
 - Java/Wind 具体条目读取 `wind-coding-conventions` 的通用层与按证据启用的专项层。
 
 ## 按任务读取索引

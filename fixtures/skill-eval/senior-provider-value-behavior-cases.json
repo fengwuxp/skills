@@ -15,11 +15,18 @@
         "senior-software-architect/agents/openai.yaml",
         "senior-software-architect/references/scenario-routing.md",
         "senior-software-architect/references/project-governance-service-api-modeling.md",
-        "senior-software-architect/references/workflow.md",
-        "senior-software-architect/references/coding-review-deep-dive.md",
-        "senior-software-architect/references/architecture.md"
+        "senior-software-architect/references/review-and-output-templates.md",
+        "software-developer/SKILL.md",
+        "software-developer/references/workflow.md",
+        "software-developer/references/coding-review-deep-dive.md",
+        "software-developer/references/testing.md",
+        "senior-software-architect/references/architecture.md",
+        "wind-coding-conventions/SKILL.md",
+        "wind-coding-conventions/references/code-style.md",
+        "wind-coding-conventions/references/java-coding-conventions.md",
+        "llm-coding-hygiene/SKILL.md"
       ],
-      "sha256": "a580c6ba11db3c7b40bb36295e1f54a74b685602cf93d8f0b2a6fe98ec4d0e5c"
+      "sha256": "01bc4e4c7ffc06ce4af12fecdc2b19bef4bcaccd2c1bafc2ae985647b4376736"
     }
   },
   "rubric": {

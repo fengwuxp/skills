@@ -15,10 +15,16 @@
         "senior-software-architect/references/adr-and-tradeoff.md",
         "senior-software-architect/references/production-readiness.md",
         "senior-software-architect/references/distributed-consistency.md",
-        "senior-software-architect/references/coding-review-deep-dive.md",
+        "senior-software-architect/references/project-governance-service-api-modeling.md",
+        "senior-software-architect/references/review-and-output-templates.md",
+        "software-developer/SKILL.md",
+        "software-developer/references/workflow.md",
+        "software-developer/references/coding-review-deep-dive.md",
+        "software-developer/references/testing.md",
+        "wind-coding-conventions/references/code-style.md",
         "senior-software-architect/references/security-architecture.md"
       ],
-      "sha256": "21a2ee72fc0e838f3a9051c0bbf1c2a9b966ed04d242627b46d29507eaa1eed1"
+      "sha256": "dd13f24b04ac4994c1c1f6a300e8eea727ca59733f5ce1f87197a9b72ddb339a"
     }
   },
   "rubric": {

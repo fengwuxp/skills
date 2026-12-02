@@ -27,7 +27,7 @@
 - 跨上下文、双边契约和主持式多方会商协议读 `context-handoff.md`。
 - UI 设计角色包读 `../../ui-design-expert/references/deliberation-role-configuration.md`。
 - 小说剧情、历史、世界、神话、人物、文明发展与正文写作角色包读 `../../novelist/references/deliberation-role-configuration.md`。
-- 产品合议与 PRD 评审继续读 `../../product-architecture-expert/references/product-deliberation-workflow.md`；系分和工程判断继续由 `senior-software-architect` 承担。
+- 产品合议与 PRD 评审继续读 `../../product-architecture-expert/references/product-deliberation-workflow.md`；系分与架构判断由 `senior-software-architect` 承担，代码实现、测试与源码审查由 `software-developer` 承接。
 
 ## 一、四个概念必须分开
 

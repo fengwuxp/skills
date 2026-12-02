@@ -227,5 +227,5 @@
 - `evolutionary-architecture.md`：定义遗留系统改造、迁移、切流和微服务拆分门槛。
 - `refactoring-design-template.md`：定义独立重构设计准入、行为不变量、MIG 切片、迁移验证和旧能力退役。
 - `security-architecture.md`：定义认证授权、租户隔离、敏感数据、密钥、审计和安全测试。
-- `workflow.md`：定义代码修改、验证命令、PR 和 Git 流程。
-- `testing.md`：定义如何把验收标准沉淀为测试资产。
+- `../../software-developer/references/workflow.md`：定义代码修改、验证命令、PR 和 Git 流程。
+- `../../software-developer/references/testing.md`：定义如何把验收标准沉淀为测试资产。

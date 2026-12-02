@@ -25,8 +25,8 @@
 ## 需要继续读取的 reference
 
 - 回归测试形态读 `testing.md`；Java/Spring 修复读项目本地规范和 `wind-coding-conventions` 通用层，Wind 专项按依赖或上下文启用。
-- 生产现象、数据修复或上线风险读 `production-readiness.md` 和 `negative-constraints.md`。
-- AI 参与修复读 `ai-assisted-engineering.md`。
+- 生产现象、数据修复或上线风险读 `../../senior-software-architect/references/production-readiness.md` 和 `../../senior-software-architect/references/negative-constraints.md`。
+- 用户要求或项目已采用AI协作方法时，按需读取 `../../senior-software-architect/references/ai-assisted-engineering.md`；普通Bug修复不因执行者是AI而加载协作流程。
 
 ## 按任务读取索引
 
@@ -95,7 +95,7 @@
 - 先按时间排序，再按调用链、数据链路或操作主体分组。
 - 缺少时间戳时写“顺序推测”，不得伪造精确时间。
 - 事实、假设、判断分开写；根因假设必须回到证据闭环。
-- 涉及生产数据时只做只读查询和脱敏记录，数据修复另走 `production-readiness.md`。
+- 涉及生产数据时只做只读查询和脱敏记录，数据修复另走 `../../senior-software-architect/references/production-readiness.md`。
 - 时间线结束后必须给出影响面、已止血动作、未恢复对象和下一步验证。
 
 输出模板：

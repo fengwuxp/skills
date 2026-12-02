@@ -18,7 +18,7 @@
 ## 需要继续读取的 reference
 
 - Java 编码规范读项目本地规范和 `wind-coding-conventions` 通用层；Wind 专项按依赖或上下文启用。
-- 测试读 `testing.md`、`testing-practices.md`。
+- 测试读 `../../software-developer/references/testing.md`、`../../software-developer/references/testing-practices.md`。
 - 生产风险读 `production-readiness.md`。
 
 ## 按任务读取索引
@@ -63,7 +63,7 @@
 
 ### 5.5 Clean Code 实践
 
-表达与设计判断统一读取 `clean-code.md` 的命名、函数、对象与错误处理章节；跨语言样式读取 `wind-coding-conventions/references/code-style.md`。本索引不另设函数长度、参数数量、异常形式或空值禁令；按职责、可读性和已确认契约选择最小表达，测试代码同样适用。
+表达与设计判断统一读取 `../../software-developer/references/clean-code.md` 的命名、函数、对象与错误处理章节；跨语言样式读取 `wind-coding-conventions/references/code-style.md`。本索引不另设函数长度、参数数量、异常形式或空值禁令；按职责、可读性和已确认契约选择最小表达，测试代码同样适用。
 
 ### 5.6 重构能力
 
@@ -74,7 +74,7 @@
 
 ## 6. 质量保障能力
 
-测试总纲、TDD 闭环、测试分层和测试资产治理见 `testing.md`；Java/Spring/Wind、复杂业务、资金域和非 Java 适配实践见 `testing-practices.md`；Bug 修复、复杂异常和根因分析闭环见 `debugging-diagnosis.md`。
+测试总纲、TDD 闭环、测试分层和测试资产治理见 `../../software-developer/references/testing.md`；Java/Spring/Wind、复杂业务、资金域和非 Java 适配实践见 `../../software-developer/references/testing-practices.md`；Bug 修复、复杂异常和根因分析闭环见 `../../software-developer/references/debugging-diagnosis.md`。
 
 ### 6.1 测试能力
 
@@ -110,7 +110,7 @@
 
 ### 6.4 调试诊断能力
 
-调试诊断是质量保障的一部分，但完整能力说明和流程入口统一见第 9 节与 `debugging-diagnosis.md`；本节只强调缺陷修复必须转化为反馈环、回归测试和长期质量资产。
+调试诊断是质量保障的一部分，但完整能力说明和流程入口统一见第 9 节与 `../../software-developer/references/debugging-diagnosis.md`；本节只强调缺陷修复必须转化为反馈环、回归测试和长期质量资产。
 
 ## 7. 设计评审能力
 
@@ -152,7 +152,7 @@
 
 ## 9. 调试诊断与根因分析能力
 
-详细流程见 `debugging-diagnosis.md`。本能力连接测试、可观测性、生产稳定性和代码修复，要求先证据闭环，再做最小修改。
+详细流程见 `../../software-developer/references/debugging-diagnosis.md`。本能力连接测试、可观测性、生产稳定性和代码修复，要求先证据闭环，再做最小修改。
 
 - 反馈环：失败测试、复现请求、日志查询、脚本、只读数据检查或本地最小样例。
 - 复现能力：明确输入、前置状态、触发动作、期望输出和实际输出。

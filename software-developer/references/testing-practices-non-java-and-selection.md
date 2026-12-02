@@ -17,7 +17,7 @@
 
 ## 需要继续读取的 reference
 
-- 跨语言架构读 `language-agnostic-architecture.md`。
+- 跨语言架构读 `../../senior-software-architect/references/language-agnostic-architecture.md`。
 - 工作流和验证读 `workflow.md`。
 
 ## 按任务读取索引
@@ -29,7 +29,7 @@
 
 ## 4. 非 Java 技术栈适配
 
-架构师应迁移测试原则，而不是强套 Java/Spring 工具。
+开发者应迁移测试原则，而不是强套 Java/Spring 工具。
 
 | Java/Spring 概念 | 非 Java 等价方向 |
 | --- | --- |

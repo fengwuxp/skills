@@ -19,7 +19,7 @@ description: Use when 用户要求新增、修改、重构或修复代码，或�
 
 - 先读用户原话、项目规则、与当前目标直接相关的源码、测试和已有证据，再区分事实、推断、待确认和范围外不做。
 - 先从现有材料自答；只有剩余分歧会改变实现时才提出 blocker，不默选一种解释。
-- 契约或关键设计未定时，按 `../senior-software-architect/references/workflow.md` 的“设计就绪与代码写入”先完成分析与设计，停止依赖该假设的实现；截止时间、上级催促和“测试会过”不能代替契约。
+- 已有目标、契约和授权内的局部技术选择自行判断并验证；真正未决的业务、公共契约或风险取舍只暂停依赖它的实现，继续独立取证。截止时间、上级催促和“测试会过”不能代替契约，不要求为普通修复补规划文档。
 - 新增或修改公共接口、公开方法、跨边界模型或进行跨模块重构时，按 `../senior-software-architect/references/project-governance-service-api-modeling.md` 的“写回门槛”判断。模块职责、适用使用者和契约明确时，可在授权内先实现并验证提供者。消费者接入与运行效果分别以对应证据确认。
 
 ### 2. 定简
@@ -43,7 +43,7 @@ description: Use when 用户要求新增、修改、重构或修复代码，或�
 ## 协作边界
 
 - 当前 Agent 持有目标、状态、授权和最终交付；能力装载遵守当前消费项目实际生效的规则，不依赖 Skills 源仓库 `AGENTS.md`，本 Skill 不另设协调前置。
-- `senior-software-architect` 持有工程实现、Bug 修复、TDD、源码 CR 和生产风险；本 Skill 只是静默协同护栏，不改变工程主能力，也不重复工程流程。
+- `software-developer` 持有局部实现、Bug 修复、TDD、源码 CR 与代码交付，`senior-software-architect` 持有系统边界、公共契约与架构取舍；本 Skill 只是静默协同护栏，不改变任务主能力，也不重复工程流程。
 - 只读源码 CR、仅诊断且不写代码、纯项目编码规范检查和文档任务不自动触发；用户显式调用本 Skill 时除外。
 - `wind-coding-conventions` 持有 Java / Wind 项目编码约规；本 Skill 不创设命名、分层、依赖或框架规范。
 - `security-engineering-expert` 持有跨层安全要求、控制与残余风险；本 Skill 不作安全准出。

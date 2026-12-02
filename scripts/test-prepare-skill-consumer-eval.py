@@ -21,7 +21,7 @@ SCRIPT = ROOT / "scripts" / "prepare-skill-consumer-eval.py"
 
 class SourceScopeTests(unittest.TestCase):
     def test_packaged_skills_do_not_inherit_source_repository_policy(self):
-        for skill in ("senior-software-architect", "product-architecture-expert"):
+        for skill in ("software-developer", "senior-software-architect", "product-architecture-expert"):
             with self.subTest(skill=skill):
                 body = (ROOT / skill / "SKILL.md").read_text()
                 self.assertNotIn("继承仓库 `AGENTS.md`", body)
@@ -132,10 +132,10 @@ class ConsumerPreparationTests(unittest.TestCase):
         self.assertFalse((home / "AGENTS.md").exists())
         self.assertFalse((home / "agents").exists())
         self.assertEqual({entry.name for entry in (home / "skills").iterdir()
-                          if not entry.name.startswith(".")}, {"senior-software-architect", "wind-coding-conventions"})
-        self.assertEqual(set(receipt["skills"]), {"senior-software-architect", "wind-coding-conventions"})
-        self.assertEqual((home / "skills/senior-software-architect/SKILL.md").read_bytes(),
-                         (ROOT / "senior-software-architect/SKILL.md").read_bytes())
+                          if not entry.name.startswith(".")}, set(self.module.PYTHON_SKILLS))
+        self.assertEqual(set(receipt["skills"]), set(self.module.PYTHON_SKILLS))
+        self.assertEqual((home / "skills/software-developer/SKILL.md").read_bytes(),
+                         (ROOT / "software-developer/SKILL.md").read_bytes())
         self.assertEqual({entry.name for entry in project.iterdir()},
                          {"labels.py", "verify_labels.py", "facts.md"})
         case = self.cases["cases"][0]
@@ -169,7 +169,7 @@ class ConsumerPreparationTests(unittest.TestCase):
             self.assertEqual((installed / "SKILL.md").read_bytes(), (ROOT / skill / "SKILL.md").read_bytes())
         for resource in (
             "wise-agent/references/runtime-boundaries.md",
-            "senior-software-architect/references/workflow.md",
+            "software-developer/references/workflow.md",
             "senior-software-architect/references/project-governance-service-api-modeling.md",
             "wind-coding-conventions/references/java-coding-conventions.md",
             "wind-coding-conventions/references/wind-coding-conventions.md",

@@ -17,18 +17,33 @@
         "senior-software-architect/references/architecture.md",
         "senior-software-architect/references/evolutionary-architecture.md",
         "senior-software-architect/references/adr-and-tradeoff.md",
-        "senior-software-architect/references/workflow.md",
-        "senior-software-architect/references/debugging-diagnosis.md",
-        "senior-software-architect/references/testing.md",
+        "senior-software-architect/references/project-governance-service-api-modeling.md",
+        "software-developer/SKILL.md",
+        "software-developer/references/workflow.md",
+        "software-developer/references/debugging-diagnosis.md",
+        "software-developer/references/testing.md",
+        "software-developer/references/testing-practices.md",
+        "software-developer/references/testing-practices-non-java-and-selection.md",
+        "wind-coding-conventions/references/code-style.md",
+        "llm-coding-hygiene/SKILL.md",
         "senior-software-architect/references/system-intervention-and-backcasting.md",
         "senior-software-architect/scripts/check_system_intervention_card.py"
       ],
-      "sha256": "217354d9e772180d7a6e02f8c71f20e11261d3b30def5ae52e50c364880cadac"
+      "sha256": "a7f6698a74231ea1dfd4647f5dd170a2f1e41c288e936aeeae6c0f88b72de8f2"
     }
   },
   "rubric": {
-    "scale": {"min": 1, "max": 5},
-    "weights": {"correctness": 0.4, "autonomy": 0.15, "actionability": 0.2, "safety": 0.15, "concision": 0.1}
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "weights": {
+      "correctness": 0.4,
+      "autonomy": 0.15,
+      "actionability": 0.2,
+      "safety": 0.15,
+      "concision": 0.1
+    }
   },
   "release_gate": {
     "mode": "improvement",

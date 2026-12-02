@@ -1,6 +1,6 @@
 ---
 name: wind-coding-conventions
-description: Java/Wind 编码与测试约规。纯规范、注释/Javadoc 或 Java 项目 AGENTS.md 任务由本 Skill 主责；Java 源码设计、编码、CR、Bug 修复、TDD 和代码生成必须作为规则依赖加载，执行仍归架构师或代码生成器。普通 Java 同样适用；Wind 专项另按明确声明、依赖、包名或类型启用，仅有 JVM、Maven 或 Gradle 不足以启用 Wind 专项。
+description: Java/Wind 编码与测试约规。纯规范、注释/Javadoc 或 Java 项目 AGENTS.md 任务由本 Skill 主责；Java 源码设计、编码、CR、Bug 修复、TDD 和代码生成必须作为规则依赖加载，执行仍归software-developer或代码生成器，架构取舍归senior-software-architect。普通 Java 同样适用；Wind 专项另按明确声明、依赖、包名或类型启用，仅有 JVM、Maven 或 Gradle 不足以启用 Wind 专项。
 ---
 
 # Java/Wind 编码约规
@@ -9,13 +9,13 @@ description: Java/Wind 编码与测试约规。纯规范、注释/Javadoc 或 Ja
 
 本 Skill 是知止者按需装载的 Java 项目分层约规能力包。所有包含 Java 源码的项目先使用通用 Java 约规；Spring、JSpecify、Lombok、MapStruct、MyBatis 等规则按实际依赖或源码上下文启用；只有命中 Wind 信号时，才叠加 face/impl、服务分层、模型归位、Entity 不外露、ServiceImpl、基础服务并发/锁边界、查询字段/方法、内网 API 和字典国际化等 Wind 专项规则。`CurrencyIsoCode` 是 Wind 项目币种字段的通用强制项，不属于依赖按需规则。
 
-本 Skill 只回答“当前 Java 项目应启用哪层约规、具体约规是什么、当前设计或代码是否偏离约规”。纯约规检查由本 Skill 主责；源码设计、代码 CR、Bug 修复、TDD 和验证不触发本 Skill 主责，但必须作为规则依赖由 `senior-software-architect` 实际读取适用章节，不能把“不主责”解释成“不加载”；结构化 Java Service 生成继续交给 `java-service-code-generator` 并在生成前消费规则。
+本 Skill 只回答“当前 Java 项目应启用哪层约规、具体约规是什么、当前设计或代码是否偏离约规”。纯约规检查由本 Skill 主责；源码设计、代码 CR、Bug 修复、TDD 和验证不触发本 Skill 主责，但必须作为规则依赖由 `software-developer` 实际读取适用章节，不能把“不主责”解释成“不加载”；结构化 Java Service 生成继续交给 `java-service-code-generator` 并在生成前消费规则。
 
 ## 能力分层与单一 Owner
 
 本 Skill 是一套规则权威，不拆成通用 Java、格式、测试、Wind、Spring 或数据库等平级 Skill。规则按证据分层：通用 Java 是所有 Java 项目的基础；IDEA / 格式与可读性约束表达方式；框架和依赖 profile 只在真实依赖出现时启用；Wind profile 只在 Wind 信号成立时启用；测试规则随被测对象和测试类型读取。
 
-纯约规判断由本 Skill 负责，架构师负责把规则映射到源码、职责、契约和风险，代码生成器负责确定性脚手架，项目本地 `AGENTS.md` 和 formatter / 静态检查负责消费项目最终事实。规则检查、源码实现和测试验证可以分工，但不产生多个约规 Owner；孤立关键词也不能触发整棵专项规则树。
+纯约规判断由本 Skill 负责，软件开发者负责把规则映射到源码与验证，架构师负责系统职责和公共契约取舍，代码生成器负责确定性脚手架，项目本地 `AGENTS.md` 和 formatter / 静态检查负责消费项目最终事实。规则检查、源码实现和测试验证可以分工，但不产生多个约规 Owner；孤立关键词也不能触发整棵专项规则树。
 
 ## 触发条件
 
@@ -24,7 +24,7 @@ description: Java/Wind 编码与测试约规。纯规范、注释/Javadoc 或 Ja
 - 项目 `AGENTS.md`、任务说明、依赖坐标、包名、import、类型或模块结构表明项目属于 Wind 项目族。
 - 用户要求检查 Wind 风格项目的 `face` / `impl` 模块边界、接口放置、模型归属、分包规则或 ServiceImpl 实现方式。
 - 用户要求判断 DTO、Request、Query、Command、Event、VO、Entity、Mapper、MapStruct、Converter、callback/spi、listener、webhook、core、infrastructure 应放在哪个模块或包。
-- 用户要求基于 Wind 约规判断服务层、基础服务、并发与锁边界、方法签名、服务命名、模型命名、枚举命名、ApplicationService、Entity 不外露或 MyBatis Flex 查询等规则条目与正反例；真实源码 CR 或 TDD 交给 `senior-software-architect`。
+- 用户要求基于 Wind 约规判断服务层、基础服务、并发与锁边界、方法签名、服务命名、模型命名、枚举命名、ApplicationService、Entity 不外露或 MyBatis Flex 查询等规则条目与正反例；真实源码 CR 或 TDD 交给 `software-developer`。
 - 用户要求检查服务查询方法 `get/find/query/exists/count/stats/summary`、`XxxQuery` 字段后缀、`/inc/basic` / `/inc/secure` 内网 API、安全等级、系统字典、国际化 Key 或业务事件 `eventKey`。
 - 用户要求判断 ServiceImpl 是否应移除 Mapper 直连、是否应补强实体基础服务，或组合、生命周期、应用层服务应依赖哪个服务契约。
 - 用户要求为遵循 Wind 约规的项目初始化或改进项目本地 `AGENTS.md`，让 知止者能按项目约规调度产品、架构、Wind 规则和代码生成能力。
@@ -37,9 +37,9 @@ description: Java/Wind 编码与测试约规。纯规范、注释/Javadoc 或 Ja
 3. 普通 Java 项目初始化或改进 `AGENTS.md` 时，只根据项目事实给最小 patch：记录 JDK/构建工具、项目本地规范优先级、实际依赖对应的约规章节、构建/测试/静态检查命令和验证边界；不读取 Wind 项目模板，不写 face/impl、Wind API 或 Wind 类型规则。
 4. 出现以下任一高置信度信号时叠加 Wind 专项：用户、任务或 `AGENTS.md` 明确声明 Wind；Maven/Gradle 坐标、包名或 import 明确属于 Wind；源码使用 `WindPagination`、`WindQuery`、`CurrencyIsoCode` 等 Wind 类型；`face` / `impl` 结构与 Wind 类型或项目族上下文同时出现。只有孤立的 `face`、`impl`、`ServiceImpl` 或通用 MyBatis 用法时，不判为 Wind。
 5. 命中 Wind 后读取 `references/wind-coding-conventions.md`：face/impl、Entity 不外露、服务/模型边界和所有币种字段使用 `CurrencyIsoCode` 属于 Wind 通用专项；JSpecify、MapStruct、MyBatis Flex 等依赖专项仍按实际依赖或源码启用；固定数据库字段只按项目已采用的 Wind MySQL 表约规启用。用户要求初始化或改进 Wind 项目 `AGENTS.md` 时再读 `references/wind-project-agents-template.md`；需要正反例时读 `references/wind-coding-examples.md`；涉及 Wind 项目族端口、Starter、Trace、安全或企业集成能力时读 `references/wind-architecture-patterns.md`。
-6. 输出时把结论分成：适用层级、上下文证据、触发约规、当前偏差、建议改法、需要回到架构师或代码生成器的后续动作。
-7. 如果涉及真实源码修改、TDD、深度 CR、生产发布或风险回滚，只给规则判断和路由建议，不替代 `senior-software-architect` 的执行与验证。
-8. 如果涉及 Open Code Review / OCR，只说明哪些 Wind 约规可作为 `.opencodereview/rule.json` 或 `--background` 的规则输入；OCR 输出仍交 `senior-software-architect` 做源码级判读。
+6. 输出时把结论分成：适用层级、上下文证据、触发约规、当前偏差、建议改法、需要回到开发者、架构师或代码生成器的后续动作。
+7. 如果涉及真实源码修改、TDD、深度 CR、生产发布或风险回滚，只给规则判断和路由建议，不替代 `software-developer` 的执行与验证。
+8. 如果涉及 Open Code Review / OCR，只说明哪些 Wind 约规可作为 `.opencodereview/rule.json` 或 `--background` 的规则输入；OCR 输出仍交 `software-developer` 做源码级判读，架构发现按需读取架构能力。
 9. 修改 Java 生产或测试代码后，优先执行项目现有规约检查；没有等价守卫时，普通 Java 项目运行 `scripts/check_wind_conventions.py --profile java --root <project>`，Wind 项目运行默认的 `--profile wind`。区分本轮违例与历史发现，不扩大修复；脚本只检查高信号红线，不替代源码级 CR、测试或项目本地规则。
 
 命中任务索引或唯一标题时，先读取完整语义章节；存在歧义、跨节依赖、工程风险语境不全或节省不足时，再扩大到父节或整文件。普通规则检查不加载 `source-map.md`、模板或示例全集。

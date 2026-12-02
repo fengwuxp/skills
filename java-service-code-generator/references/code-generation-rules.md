@@ -18,7 +18,7 @@
 
 ## 需要继续读取的 reference
 
-- Wind 模块风格读 `wind-project-patterns.md`；具体代码红线、Entity 不外露和服务接口职责规则审查交给 `wind-coding-conventions`，源码级 Review 交给 `资深架构师`。
+- Wind 模块风格读 `wind-project-patterns.md`；具体代码红线、Entity 不外露和服务接口职责规则审查交给 `wind-coding-conventions`，源码级 Review 交给 `software-developer`。
 
 ## 按任务读取索引
 

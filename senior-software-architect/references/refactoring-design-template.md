@@ -13,7 +13,7 @@
 ## 读取后必须产出
 - 重构准入结论、当前证据、目标结构、行为不变量、MIG 切片、迁移规则、验证证据、回滚和旧能力下线条件。
 ## 需要继续读取的 reference
-目标结构读 `system-analysis-template.md`，演进策略读 `evolutionary-architecture.md`，取舍读 `adr-and-tradeoff.md`，测试读 `testing.md`，生产保障读 `production-readiness.md`。
+目标结构读 `system-analysis-template.md`，演进策略读 `evolutionary-architecture.md`，取舍读 `adr-and-tradeoff.md`，测试读 `../../software-developer/references/testing.md`，生产保障读 `production-readiness.md`。
 ## 按任务读取索引
 | 任务 | 优先读取 | 跳过 |
 | --- | --- | --- |

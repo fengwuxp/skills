@@ -1,6 +1,6 @@
 # 代码整洁原则与评审启发
 
-本文档用于沉淀 Clean Code 的核心判断原则，帮助架构师在阅读、实现、重构和评审代码时保持一致的审美与尺度。它不替代项目级强制规范；Java 目录、框架、测试、日志和数据库细则以项目本地规范、`wind-coding-conventions` 通用层与 `project-governance-standards.md` 为准，Wind 专项按依赖或上下文启用。
+本文档用于沉淀 Clean Code 的核心判断原则，帮助开发者在阅读、实现、重构和评审代码时保持一致的审美与尺度。它不替代项目级强制规范；Java 目录、框架、测试、日志和数据库细则以项目本地规范、`wind-coding-conventions` 通用层与 `../../senior-software-architect/references/project-governance-standards.md` 为准，Wind 专项按依赖或上下文启用。
 
 ## 使用时机
 
@@ -24,7 +24,7 @@
 
 - Java 编码强规约读项目本地规范和 `wind-coding-conventions` 通用层；Wind 专项按依赖或上下文启用。
 - 深度 Review 和问题定级读 `coding-review-deep-dive.md`。
-- 测试资产治理读 `testing.md`；架构原则读 `architecture.md`。
+- 测试资产治理读 `testing.md`；架构原则读 `../../senior-software-architect/references/architecture.md`。
 
 ## 按任务读取索引
 

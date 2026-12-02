@@ -10,13 +10,13 @@ description: |
 
 本 Skill 是知止者按需装载的 Web UI 设计能力包，负责把已确认的用户目标、产品语义、真实内容和技术约束转成可实现、可验证的浏览器界面设计契约。它覆盖信息架构、任务流、页面层级、交互状态、可操作原型、响应式、可访问性、视觉方向、设计系统约束、可用性验证和实现后 Design QA。
 
-它不负责定义产品业务语义、规则和验收口径，也不替代前端工程实现、源码 CR 或生产发布。跨产品、设计和工程推进仍由当前 Agent 持有目标，能力装载遵守当前消费项目实际生效的规则，不依赖 Skills 源仓库 `AGENTS.md`；产品事实由 `product-architecture-expert` 稳定，界面设计由本 Skill 负责，代码实现与工程验证由 `senior-software-architect` 负责。
+它不负责定义产品业务语义、规则和验收口径，也不替代前端工程实现、源码 CR 或生产发布。跨产品、设计和工程推进仍由当前 Agent 持有目标，能力装载遵守当前消费项目实际生效的规则，不依赖 Skills 源仓库 `AGENTS.md`；产品事实由 `product-architecture-expert` 稳定，界面设计由本 Skill 负责，代码实现与工程验证由 `software-developer` 负责。
 
 ## 能力分层与单一 Owner
 
 UI 设计专家由一个界面设计 Owner 统合四个工作面：任务流与信息架构、视觉与设计系统、原型和设计资产适配、可用性验证与实现后 Design QA。Figma、墨刀、HTML、截图和浏览器是不同载体或证据，不是平级 Skill；视觉、交互和可用性也不能互相替代，但共同服务同一界面契约。
 
-产品语义和业务规则回到 `product-architecture-expert`，源码实现与工程验证回到 `senior-software-architect`；候选 `requirement-acceptance-testing` 仅在 admission 通过后使用。Design QA 可以独立挑战设计或实现证据，但不改变产品正典或替代前端工程 Owner。
+产品语义和业务规则回到 `product-architecture-expert`，源码实现与工程验证回到 `software-developer`；候选 `requirement-acceptance-testing` 仅在 admission 通过后使用。Design QA 可以独立挑战设计或实现证据，但不改变产品正典或替代前端工程 Owner。
 
 ## 快速止损门
 
@@ -64,7 +64,7 @@ UI 设计专家由一个界面设计 Owner 统合四个工作面：任务流与�
 - 任务测试、证据等级、实现后 Design QA：`references/usability-validation-and-design-qa.md`。
 - 可操作原型、业务演示、Figma 交接：`references/prototype-output.md`；涉及多端闭环或面向技术 / 非技术观众演示时，读其中“二 B、业务闭环与演示”。产品事实与 HTML / Figma 载体共用标注契约时读 `references/prototype-annotation-contract.md`；整站 Page Manifest 读 `references/figma-design-contract.md`，文件工程读 `references/figma-file-engineering.md`，跨轮代码对账读 `references/design-code-reconciliation.md`。
 - Figma / 墨刀 / 截图保真审查：`references/design-draft-fidelity-review.md`；来源、版本、许可和吸收边界读 `references/source-map.md`。
-- 原生 iOS / Android 不适用；已有确认设计到代码或需要前端代码时交 `senior-software-architect`，本 Skill 不重新设计。
+- 原生 iOS / Android 不适用；已有确认设计到代码或需要前端代码时交 `software-developer`，本 Skill 不重新设计。
 
 正式交付按目标运行 `scripts/check_ui_design_deliverable.py --kind design-brief`、`--kind ui-review`、`--kind usability-plan` 或 `--kind prototype-plan`；整站规划运行 `scripts/check_figma_design_plan.py --file plan.md`，保真审查运行 `scripts/check_design_draft_review.py --file review.md`，源码窄规则检查运行 `scripts/check_ui_source.py <path>`。脚本不写文件、不联网、不读取密钥；通过不证明视觉质量、语义完整性、实际可用性或 WCAG 合规。
 

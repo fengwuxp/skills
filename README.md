@@ -32,7 +32,7 @@
 
 `sync-skills.sh` 按选定的 `<skill>/` 目录同步到 `$CODEX_HOME/skills/<skill>/`，不复制根目录 `AGENTS.md`；`--with-agents` 仅额外同步约定的子代理配置，不安装全局行动规则。消费项目不必具有本仓库的 `AGENTS.md`，Skill 也不得要求继承它。消费侧的全局或项目指令须独立管理，不能通过更新源仓库代替修改；安装一致性只证明文件一致，不证明发现、加载、权限裁决或任务行为正确。
 
-Java/Wind 编码路径需要 `wise-agent`、`senior-software-architect`、`wind-coding-conventions` 和 `llm-coding-hygiene` 在运行时可达；可先执行 `./sync-skills.sh --dry-run wise-agent senior-software-architect wind-coding-conventions llm-coding-hygiene` 核对安装范围。`admission.json` 的 `requires` 用于独立依赖审查，不会让同步脚本自动安装依赖；非 Java 任务不加载 Java 规则正文。缺少当前任务必需规则时不能静默略过，也不能声称已按该规则交付。
+代码交付由 `software-developer` 主责，架构判断由 `senior-software-architect` 提供；开发包依赖架构契约规则、`wind-coding-conventions` 与 `llm-coding-hygiene`，规则依赖可达不等于每次都全量加载。可先执行 `./sync-skills.sh --dry-run wise-agent software-developer senior-software-architect wind-coding-conventions llm-coding-hygiene` 核对安装范围。`admission.json` 的 `requires` 用于独立依赖审查，不会让同步脚本自动安装依赖；非 Java 任务只消费适用通用规则，不加载 Java/Wind 专项。缺少当前任务必需规则时不能静默略过，也不能声称已按该规则交付。
 
 ## 用户使用指南
 
@@ -189,7 +189,8 @@ $wise-agent：请协调以下现有任务围绕 <共享决策> 进入主持式�
 | 已确认需求的业务逻辑、API/数据副作用、Web UI 交互、视觉还原、可访问性和运行结果验收 | 候选需求验收测试，ID：`requirement-acceptance-testing`，路径：[requirement-acceptance-testing](./requirement-acceptance-testing)；`RAT-001~003` 关闭前不可自动路由、安装、同步或发布 | 需求与实现版本、范围、环境、数据、验收 Owner 和授权边界 | 自动化优先但非自动化独占；只作独立 Checker，不定义需求、不修复实现、不替代发布授权 |
 | Web UI 或浏览器应用界面、信息架构、任务流、界面状态、响应式、视觉系统和可用性评审 | UI 设计专家，ID：`ui-design-expert`，路径：[ui-design-expert](./ui-design-expert) | 用户任务、产品事实、真实内容、现有设计、平台约束 | 不负责定义产品业务语义或替代工程实现；原生 iOS/Android 走平台能力，已有 Figma 还原代码走工程能力 |
 | 业务、资金、身份权限、数据、通信协议、软件供应链、系统架构与运行事件的安全设计、评审和准出 | 安全工程专家，ID：`security-engineering-expert`，路径：[security-engineering-expert](./security-engineering-expert) | 目标环境、资产与资损、主体、真实流程、信任边界、现有控制、证据与风险 Owner | 不替代产品/支付事实、代码实现、精确的 `codex-security:*` 能力、法律合规判断或生产授权 |
-| 系分、架构、代码、Bug、测试、CR、发布、生产变更、工程图 | 资深架构师，ID：`senior-software-architect`，路径：[senior-software-architect](./senior-software-architect) | 路径、目标或现象、约束、验证命令、写入授权 | 不替代产品专家定义复杂业务语义、PRD 和金融产品规则 |
+| 系分、系统架构、模块责任、公共契约、ADR、跨模块演进与迁移、架构审查、工程图 | 资深架构师，ID：`senior-software-architect`，路径：[senior-software-architect](./senior-software-architect) | 目标、现有结构与契约、约束、使用者、验收和风险责任 | 代码交付由软件开发能力承接，不替代产品或领域事实 |
+| 代码理解、局部设计与实现、Bug、调试、测试/TDD、源码 CR、行为保持重构、构建与代码交付 | 软件开发，ID：`software-developer`，路径：[software-developer](./software-developer) | 原始需求、现有源码与调用方、项目规则、验收及写入授权 | 普通开发自行完成；新的系统边界、公共承诺或跨模块取舍按需读取架构能力，不新增必经交接审批 |
 | 实际代码写入，Karpathy Guidelines，或 AI 生成计划 / diff 的隐藏假设、过度设计、范围漂移、无关清理与弱验证专项审查 | LLM 编码卫生，ID：`llm-coding-hygiene`，路径：[llm-coding-hygiene](./llm-coding-hygiene) | 用户目标、计划或 diff、相关源码与测试、成功标准 | 实际代码写入时默认生效，但只作静默护栏，不替代工程实现、TDD、源码 CR 或项目编码约规 |
 | 短篇小说、长篇小说、连载小说、世界观、人物弧光、故事/卷/章设计、正文、重写和连续性审查 | 小说家，ID：`novelist`，路径：[novelist](./novelist) | 类型承诺、当前创作单元、稿件权威、设定状态、允许改变范围、作者验收 | 以华夏经世智慧校准人情事势；不把旧稿、考据结论或创作候选自动升级为正典 |
 | 小说、漫画、影视、动画或游戏叙事中的人物、服饰、建筑、兵器、器物、植物、药物、灵物和生物视觉设计 | 候选小说视觉设计师，ID：`fiction-visual-designer`，路径：[fiction-visual-designer](./fiction-visual-designer)；`FVD-001` 关闭前不可安装、同步、团队共享或公开发布 | 故事语义或独立创意、对象、必须保留、允许改变、目标载体、作者验收 | 持有视觉转译、已确认人物审美基准与身份锚图编排、已确认器物多视图编排及图像验收；图片由 `imagegen` 执行，不写小说正典，不替代史实或工程制图 |
@@ -200,24 +201,26 @@ $wise-agent：请协调以下现有任务围绕 <共享决策> 进入主持式�
 | 华夏经典视角下的现实决策、组织协作、长期成长和行动取舍 | 华夏经世智慧，ID：`huaxia-practical-wisdom`，路径：[huaxia-practical-wisdom](./huaxia-practical-wisdom) | 事实、目标、约束、主体、时限、最坏损失 | 不作医学诊疗、占卜命理或古籍训诂，不替代专业结论 |
 | 方案、计划或设计的关键分叉、历史去重和决策快照 | `grill-me`，路径：[grill-me](./grill-me) | 方案、材料、历史决策、Owner、风险边界 | 未决选择只暂停依赖的动作；自决不扩大授权 |
 | DDL/schema/Java 类/字段表格到 Java Service 脚手架 | `java-service-code-generator`，路径：[java-service-code-generator](./java-service-code-generator) | 结构化输入、表名、模块、输出目录、覆盖授权 | 不从纯自然语言直接生成生产代码；生成后仍要编译、测试和源码 CR |
-| Java 项目通用编码约规，或按依赖/上下文启用 Wind 专项 | `wind-coding-conventions`，路径：[wind-coding-conventions](./wind-coding-conventions) | Java 源码证据、依赖/包名、规则问题 | 只做规则判断和偏差说明；源码设计、CR、TDD、修复和验证由架构师主责 |
+| Java 项目通用编码约规，或按依赖/上下文启用 Wind 专项 | `wind-coding-conventions`，路径：[wind-coding-conventions](./wind-coding-conventions) | Java 源码证据、依赖/包名、规则问题 | 只做规则判断和偏差说明；局部源码设计、CR、TDD、修复和验证由 `software-developer` 主责，系统与公共契约设计由 `senior-software-architect` 主责 |
 
-没有 Wind 高置信度信号时不加载 Wind face/impl、API 或模型专项；Wind 项目按实际依赖和上下文补专项入口。普通 Java 源码 CR 由架构师主责，并消费通用 Java 约规。
+没有 Wind 高置信度信号时不加载 Wind face/impl、API 或模型专项；Wind 项目按实际依赖和上下文补专项入口。普通 Java 源码 CR 由 `software-developer` 主责，并消费通用 Java 约规。
 
 图形化交付按语义归属：业务架构定能力与投资，产品架构定产品语义，支付资金图先由支付专家稳定资金事实，系统架构定工程结构，技术架构定实现支撑；详细路由以 [capability-routing.md](./wise-agent/references/capability-routing.md) 为准。产品流程、状态和验收视图由产品专家负责，支付四流、账务与清结算语义由支付专家负责，系统模块、接口时序、部署和实现状态由架构师负责。只说“架构图”且材料不足以判断类型时，先确认它用于业务投资、产品语义、支付资金事实、系统结构还是技术实现决策。复杂可编辑架构图、代码库结构转图或架构描述转图，应先稳定语义，再按需调用 `$fireworks-tech-graph`。正式图形默认 SVG，PNG 仅在明确要求时导出。
 
 常见组合仍只保留一个最终 Owner：
 
-- 从 AI 原型到工程化：产品专家稳定对象、流程、规则和验收，架构师完成系分、TDD、源码 CR 和生产验证，知止者持有跨阶段目标。
-- 从 AI 编码计划到工程交付：知止者只在跨阶段时持有目标、状态与授权；实际代码写入默认装载 LLM 编码卫生，静默约束假设、简化、范围和成功证据；架构师持有实现、TDD、源码 CR 与生产风险。
-- 从支付产品到工程化：支付专家稳定资金事实、支付不变量、外部规则边界和验收种子，架构师完成系统设计、代码、测试和生产证据，知止者只在跨阶段或跨轮时持有项目执行规范与 Checker。
-- 从产品事实到可用界面：产品专家稳定业务语义和验收口径，UI 设计专家形成信息架构、交互状态、视觉与可用性契约，架构师实现并验证；Figma 能力只负责工具内执行或既有设计到代码。
+- 从 AI 原型到工程化：产品专家稳定对象、流程、规则和验收，架构师明确系分与跨模块契约，软件开发完成实现、TDD、源码 CR 和工程验证，知止者持有跨阶段目标。
+- 从 AI 编码计划到工程交付：知止者只在跨阶段时持有目标、状态与授权；实际代码写入默认装载 LLM 编码卫生，静默约束假设、简化、范围和成功证据；软件开发持有实现、TDD、源码 CR 与代码交付，架构师按需提供跨模块与生产风险判断。
+- 从支付产品到工程化：支付专家稳定资金事实、支付不变量、外部规则边界和验收种子，架构师完成系统设计，软件开发完成代码、测试并提供实际运行证据，知止者只在跨阶段或跨轮时持有项目执行规范与 Checker。
+- 从产品事实到可用界面：产品专家稳定业务语义和验收口径，UI 设计专家形成信息架构、交互状态、视觉与可用性契约，软件开发实现并验证；Figma 能力只负责工具内执行或既有设计到代码。
 - 材料包含访谈、工单、竞品、路线图、PRD、发布复盘或提到 `pm-skills` 时，知止者装载产品判断动作链，形成产品上下文包并继续持有后续目标、验证和停止条件。
 - 从训诂考据到正式报告：`hanzi-philology` 先形成证据卡，由当前 Agent 使用可用文档能力成文；用户显式进行候选评估时才使用 `document-authoring`，且不得改变证据等级。
 - 从小说创见到长篇交付：`novelist` 持有故事与正文，以 `huaxia-practical-wisdom` 校准人情事势；确有字词证据问题时调用 `hanzi-philology`，设定稳定且需要权威整理或正式载体时由当前 Agent 使用可用文档能力，`document-authoring` 仅作显式候选评估。
 - 从小说语义到视觉图像：`novelist` 稳定故事语义与正典，由当前 Agent 使用可用视觉能力完成转译与验收；用户显式进行候选评估时可使用 `fiction-visual-designer` 编排已确认人物的审美基准、身份锚图、服饰状态、场景表现与定向修订，以及已确认器物的多视图成图与拼版。`imagegen` 执行生成或编辑，已确认视觉设定需要正式载体时由当前 Agent 使用可用文档能力整理，`document-authoring` 仅作显式候选评估。
 - 从普通图到复杂图：先由产品专家或架构师稳定语义，再决定是否使用专用出图能力。
 - 官方 Superpowers 插件只补 brainstorming、TDD、调试、CR、验证等方法缺口，不替代产品或工程主能力，也不扩大 Git、worktree、subagent 或安装授权。
+
+可直接使用 `$software-developer：修复当前入口的已确认缺陷，先核对现有实现和调用方，完成最小修改与验证。`；系统责任或公共契约需要重新设计时使用 `$senior-software-architect`。IDEA MCP 的语义阅读、重构、检查和运行反馈由开发包按需选择，IDE 不可用不阻塞已有本地工具能完成的工作。
 
 专项使用细节、状态契约和校验命令以对应 Skill 的 `SKILL.md`、reference 与 script 为准；README 只保留用户入口和职责边界，不复制专业说明书。
 
@@ -369,8 +372,8 @@ python3 ~/.codex/skills/wise-agent/scripts/user-context-ledger.py disable
 ```bash
 git clone https://github.com/fengwuxp/skills.git
 cd skills
-./sync-skills.sh --dry-run wise-agent senior-software-architect wind-coding-conventions llm-coding-hygiene
-./sync-skills.sh wise-agent senior-software-architect wind-coding-conventions llm-coding-hygiene
+./sync-skills.sh --dry-run wise-agent software-developer senior-software-architect wind-coding-conventions llm-coding-hygiene
+./sync-skills.sh wise-agent software-developer senior-software-architect wind-coding-conventions llm-coding-hygiene
 ```
 
 只需华夏经世智慧时，可以单独选包。同步器按列出的目录复制，依赖由调用者一并选入，非默认目录使用 `CODEX_HOME=/path/to/codex-home`。
@@ -383,8 +386,8 @@ cd skills
 同步到 Claude Code 使用显式目标参数，默认目录为 `$HOME/.claude`：
 
 ```bash
-./sync-skills.sh --target claude --dry-run wise-agent senior-software-architect wind-coding-conventions llm-coding-hygiene
-./sync-skills.sh --target claude wise-agent senior-software-architect wind-coding-conventions llm-coding-hygiene
+./sync-skills.sh --target claude --dry-run wise-agent software-developer senior-software-architect wind-coding-conventions llm-coding-hygiene
+./sync-skills.sh --target claude wise-agent software-developer senior-software-architect wind-coding-conventions llm-coding-hygiene
 ```
 
 也可以通过 `CLAUDE_HOME=/path/to/claude-home` 指定 Claude Code home。`--with-agents` 只适用于 Codex，不会把 Codex 专属代理配置写入 Claude Code。

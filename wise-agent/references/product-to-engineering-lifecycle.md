@@ -15,7 +15,7 @@
 ## 不适用场景
 
 - 只写完整 PRD、产品方案或 Backlog 决策时，优先读 `product-architecture-expert` 对应 reference。
-- 只处理系统设计、编码、测试或生产变更时，交给 `资深架构师`。
+- 只处理系统设计或架构取舍时交给 `senior-software-architect`；编码、测试与实现验证交给 `software-developer`。
 - 涉及金融、合规、隐私、安全、外部规则时，必须由产品专家标明待确认方，并由架构师处理工程风险。
 
 ## 读取后必须产出
@@ -42,7 +42,7 @@
 - 产品洞察、Backlog、PRD 和支付资金专项回到 `product-architecture-expert`。
 - 业务架构规划、业务能力地图、战略到项目组合、项目组合治理、投资取舍、重复建设识别、能力-项目-系统映射和知识库回流计划回到 `product-architecture-expert/references/business-architecture-planning.md`；知止者只做交接成熟度、owner、验证与停止条件。
 - `pm-skills`、产品判断成流程、产品动作链、路线图取舍、发布复盘或增长实验回到 `product-architecture-expert/references/product-judgment-action-chain.md`；知止者只做准入、owner、交接和停止条件。
-- 系统设计、编码、测试和生产风险回到 `senior-software-architect`。
+- 系统设计与生产风险回到 `senior-software-architect`；编码和测试回到 `software-developer`。
 
 ## 按任务读取索引
 
@@ -103,7 +103,7 @@
 | AI 代码交付闭环 | Spec 强度是否合适、Harness 是否独立验证、CR 是否减负、知识是否回流。 | 架构师 / 工程 / QA |
 | 验证和发布 | 结果是否可信、可回滚、可观测、可复盘。 | 架构师 / 工程 / QA / SRE |
 
-瘦身边界：本流程只给出端到端准入、owner、顺序、停止条件和知止者交接结论；产品上下文包细节回 `产品架构专家`，工程执行细则回 `资深架构师`。
+瘦身边界：本流程只给出端到端准入、owner、顺序、停止条件和知止者交接结论；产品上下文包细节回 `产品架构专家`，工程执行细则回 `software-developer`。
 
 决策寻路不是所有问题地图的必经阶段：当前会话能够把问题直接收敛为产品上下文、Spec 或可验证任务时立即跳过；只有跨轮且路线模糊时才读取 `planning-execution-admission.md` 的决策地图契约。
 

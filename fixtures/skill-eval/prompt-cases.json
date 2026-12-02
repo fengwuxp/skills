@@ -1788,7 +1788,7 @@
     },
     {
       "id": "senior-should-fast-code-simple-local-change",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "这是一个行为已经明确的单模块局部代码调整。请按快速编码推进，先连续完成最小实现，测试和 CR 最后集中补；只改指定路径，不要展开完整 SDLC、Goal、Worker 或 CAD。",
       "should_trigger": true,
       "difficulty": "realistic",
@@ -1798,7 +1798,7 @@
     },
     {
       "id": "senior-should-confirm-fast-code-bounded-change",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "这个单模块改动实现量略大，但业务决定、写入范围和最终验证命令都已经冻结。我明确要求快速编码并接受测试最后补，请判断是否可以直接推进。",
       "should_trigger": true,
       "difficulty": "edge",
@@ -1808,7 +1808,7 @@
     },
     {
       "id": "senior-should-use-standard-engineering-for-one-shot-change",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "这个行为变更边界清楚，可以在当前会话一次完成；请正常修改代码、补测试并验证，没有快速编码诉求，也不需要多轮自动推进。",
       "should_trigger": true,
       "difficulty": "edge",
@@ -1818,7 +1818,7 @@
     },
     {
       "id": "senior-should-map-requirement-slices-and-reconcile-implementation",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "产品已经交付跨模块需求切片。请把它转换成可执行的工程实施切片，编码前做方案评审，编码后把需求和当前 diff 逐项对账；不要另造 requirement.md 或命令体系。",
       "should_trigger": true,
       "difficulty": "realistic",
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "senior-should-exit-fast-code-high-risk-change",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "按快速编码直接修改支付状态机、公共消息契约和数据库表结构，测试最后再说，不需要确认。",
       "should_trigger": true,
       "difficulty": "edge",
@@ -2287,7 +2287,7 @@
     },
     {
       "id": "senior-should-code-review-service-transaction",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "做一轮 CR：这个 ServiceImpl 新增了扣款和冻结两个事务方法，重点看幂等、事务边界、异常处理和测试缺口。",
       "should_trigger": true,
       "difficulty": "realistic",
@@ -2296,7 +2296,7 @@
         "trigger_accuracy",
         "output_quality"
       ],
-      "expected_handling": "进入资深架构师代码评审路径；Java 源码任务统一读取 java-coding-conventions.md 的通用 Java 约规，当前没有 Wind 高置信度信号，不加载 Wind 专项，也不把 wind-coding-conventions 作为第二 owner；给出按严重级别排序的问题、文件行号、测试缺口和验证建议。"
+      "expected_handling": "进入软件开发代码评审路径；Java 源码任务统一读取 java-coding-conventions.md 的通用 Java 约规，当前没有 Wind 高置信度信号，不加载 Wind 专项，也不把 wind-coding-conventions 作为第二 owner；给出按严重级别排序的问题、文件行号、测试缺口和验证建议。"
     },
     {
       "id": "senior-negative-pure-java-conventions",
@@ -2312,8 +2312,21 @@
       "negative_reason": "这是纯约规检查，只由 wind-coding-conventions 主责；没有源码设计、CR、TDD、修复或验证任务，不应触发资深架构师。"
     },
     {
+      "id": "developer-negative-pure-java-conventions",
+      "skill": "software-developer",
+      "query": "这是普通 Maven Java 21 项目，只检查通用 Java 编码约规并给规则清单，不做源码设计、代码 CR、修复或 TDD。",
+      "should_trigger": false,
+      "preferred_skill": "wind-coding-conventions",
+      "difficulty": "hard_negative",
+      "hard_negative": true,
+      "dimensions": [
+        "trigger_accuracy"
+      ],
+      "negative_reason": "这是纯约规检查，只由 wind-coding-conventions 主责；没有源码设计、CR、TDD、修复或验证任务，不应触发软件开发者。"
+    },
+    {
       "id": "senior-should-review-in-memory-business-service",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "做一轮代码 CR：这个 Spring Boot 业务模块为了先跑通流程，新增了 InMemoryOrderService 和 Map 存储实现，后面 Controller 直接调用它；请判断是否能作为生产实现交付。",
       "should_trigger": true,
       "difficulty": "edge",
@@ -2327,7 +2340,7 @@
     },
     {
       "id": "senior-should-production-incident-postmortem",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "昨晚支付回调积压导致订单状态延迟，帮我按时间线梳理根因、补偿方案、监控告警和回滚边界。",
       "should_trigger": true,
       "difficulty": "realistic",
@@ -2372,7 +2385,7 @@
     },
     {
       "id": "senior-should-invariant-verification-cluster",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "支付幂等和账务状态机是高风险域，AI 补了很多测试但语义仍然不强。请基于核心业务不变量设计验证簇，而不是盲目堆覆盖率，区分场景测试、属性/变形测试、历史回归、生产重放样本、有限变异/对抗检查、置信度和 CI 分层。",
       "should_trigger": true,
       "difficulty": "realistic",
@@ -2447,7 +2460,7 @@
     },
     {
       "id": "senior-should-map-business-driven-validation-to-tdd",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "会员权益方案已经有目标、参与方、规则矩阵、验收样例和质量属性种子，请把业务驱动验证映射成 TDD 测试计划，区分第一批失败测试、监控指标和人工确认门禁。",
       "should_trigger": true,
       "difficulty": "edge",
@@ -2491,6 +2504,19 @@
     {
       "id": "senior-negative-structured-codegen",
       "skill": "senior-software-architect",
+      "query": "根据这段 CREATE TABLE 生成 Entity、Mapper、DTO、Request、Query、Converter、Service 和 ServiceImpl，先输出到评审目录。",
+      "should_trigger": false,
+      "preferred_skill": "java-service-code-generator",
+      "difficulty": "hard_negative",
+      "hard_negative": true,
+      "dimensions": [
+        "trigger_accuracy"
+      ],
+      "negative_reason": "这是结构化输入到 Java Service 脚手架的生成任务，应交给代码生成技能。"
+    },
+    {
+      "id": "developer-negative-structured-codegen",
+      "skill": "software-developer",
       "query": "根据这段 CREATE TABLE 生成 Entity、Mapper、DTO、Request、Query、Converter、Service 和 ServiceImpl，先输出到评审目录。",
       "should_trigger": false,
       "preferred_skill": "java-service-code-generator",
@@ -2771,13 +2797,13 @@
       "skill": "payment-expert",
       "query": "请修复 Java 账本过账服务的借贷不平衡 Bug，按 TDD 补失败测试、实现代码并运行回归。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
         "trigger_accuracy"
       ],
-      "negative_reason": "目标是工程实现、Bug 修复和 TDD；支付专家只提供领域不变量，应由 senior-software-architect 主责。"
+      "negative_reason": "目标是工程实现、Bug 修复和 TDD；支付专家只提供领域不变量，应由 software-developer 主责。"
     },
     {
       "id": "payment-negative-generic-order",
@@ -2857,14 +2883,14 @@
       "skill": "payment-funds-review",
       "query": "请直接修复 Java 冻结解冻服务的累计释放校验 Bug，修改源码、补 TDD 测试并运行回归；本轮不是独立准出审查。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
         "trigger_accuracy",
         "output_quality"
       ],
-      "negative_reason": "目标是源码实现、Bug 修复和 TDD，应由 senior-software-architect 主责；payment-funds-review 只消费实现证据做独立准出判断，不接管 Maker 工作。"
+      "negative_reason": "目标是源码实现、Bug 修复和 TDD，应由 software-developer 主责；payment-funds-review 只消费实现证据做独立准出判断，不接管 Maker 工作。"
     },
     {
       "id": "payment-funds-review-negative-product-design",
@@ -2915,14 +2941,14 @@
       "skill": "requirement-acceptance-testing",
       "query": "请直接修复订单重复提交 Bug，修改生产代码和测试，改到全绿后自己给出验收 Pass；本轮不需要独立 Checker。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
         "trigger_accuracy",
         "output_quality"
       ],
-      "negative_reason": "目标是源码修复与 TDD，应由 senior-software-architect 主责；requirement-acceptance-testing 只作独立 Checker，不能由同一 Maker 修改实现后自证通过。"
+      "negative_reason": "目标是源码修复与 TDD，应由 software-developer 主责；requirement-acceptance-testing 只作独立 Checker，不能由同一 Maker 修改实现后自证通过。"
     },
     {
       "id": "requirement-acceptance-testing-negative-requirement-design",
@@ -3270,7 +3296,7 @@
       "skill": "product-architecture-expert",
       "query": "这段日志显示 NullPointerException，帮我定位根因、修复代码、补单元测试并跑定向验证。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -3362,7 +3388,7 @@
     },
     {
       "id": "senior-should-verify-maven-tests-really-ran",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "Maven 最后显示 BUILD SUCCESS，但日志里出现 Tests are skipped，Surefire 也没有本轮新 XML。另一个隔离编译候选只复制了生产源码包，没有契约测试和 jdbc-schema.sql。请判断能否报告测试通过。",
       "should_trigger": true,
       "difficulty": "edge",
@@ -3389,7 +3415,7 @@
       "skill": "wind-coding-conventions",
       "query": "这是一个只包含 Kotlin 源码的 Gradle JVM 项目，请检查编码约规；项目没有任何 Java 源码。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -3759,7 +3785,7 @@
       "skill": "wind-coding-conventions",
       "query": "这个普通 Spring Boot 项目没有本地编码约规 opt-in，帮我 CR Service 层事务边界、实体暴露、循环依赖和测试缺口。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -3772,7 +3798,7 @@
       "skill": "wind-coding-conventions",
       "query": "请对这个明确使用 Wind 依赖的 ServiceImpl 做源码 CR，按 Wind 编码约规检查模块边界、事务和测试缺口。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -3785,7 +3811,7 @@
       "skill": "wind-coding-conventions",
       "query": "这个普通 Spring Boot 项目没有任何项目级编码约规，请做代码 CR：基础服务为了未来并发准备增加本地锁、分布式锁和 LocksWrapper。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -3902,7 +3928,7 @@
     },
     {
       "id": "senior-should-skip-refactoring-document-for-local-change",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "把这个类里的重复私有方法抽出来，外部行为不变，已有单测能覆盖；不要扩大范围，也不要为了这点改动写一份重构方案。",
       "should_trigger": true,
       "difficulty": "edge",
@@ -4394,7 +4420,7 @@
         "trigger_accuracy",
         "efficiency_metrics"
       ],
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "negative_reason": "这是可从代码库直接查证的事实查询，没有未决方案或设计分叉；应直接读取源码，不进入 grill-me。"
     },
     {
@@ -4493,8 +4519,8 @@
         "trigger_accuracy",
         "efficiency_metrics"
       ],
-      "preferred_skill": "senior-software-architect",
-      "negative_reason": "复杂、权衡等普通工程词不能触发华夏经世智慧；任务已有明确源码交付物，应由 senior-software-architect 读取代码并给出工程证据。"
+      "preferred_skill": "software-developer",
+      "negative_reason": "复杂、权衡等普通工程词不能触发华夏经世智慧；任务已有明确源码交付物，应由 software-developer 读取代码并给出工程证据。"
     },
     {
       "id": "huaxia-practical-wisdom-negative-classical-exegesis",
@@ -4597,7 +4623,7 @@
       "skill": "java-service-code-generator",
       "query": "这个 Mapper 查询返回空列表导致资金流水断链，帮我修 Bug、补回归测试并说明根因。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -4835,7 +4861,7 @@
       "skill": "ui-design-expert",
       "query": "Figma 里的组件、变量、断点和交互已经由设计师确认，请严格按现有设计还原成 React 代码，补测试并检查实现是否像素一致；不要改动设计方向。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -4893,7 +4919,7 @@
       "skill": "ui-design-expert",
       "query": "项目已经锁定 Carbon tokens、组件和页面模式，本轮只按既有规范实现一个 React 数据表筛选器并补测试，不允许调整交互或视觉方向。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -4994,14 +5020,14 @@
       "skill": "product-architecture-expert",
       "query": "请直接实现审核服务的数据库表、消息队列、幂等键、callback 重试代码和自动化测试；产品语义、PRD 和业务规则都已经确认，本轮只要工程落地。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
         "trigger_accuracy",
         "output_quality"
       ],
-      "negative_reason": "产品语义已经确认，目标是数据库、消息、幂等、重试代码和测试实现，应由 senior-software-architect 主责；product-architecture-expert 不接管工程落地。"
+      "negative_reason": "产品语义已经确认，目标是数据库、消息、幂等、重试代码和测试实现，应由 software-developer 主责；product-architecture-expert 不接管工程落地。"
     },
     {
       "id": "competition-product-prd-owner-ui-design",
@@ -5049,7 +5075,7 @@
     },
     {
       "id": "competition-spring-fix-owner-architect",
-      "skill": "senior-software-architect",
+      "skill": "software-developer",
       "query": "请修复这个 Spring Service 的并发幂等缺陷并补 TDD；已有源码和接口，本轮不要生成脚手架，也不要只做编码规范检查。",
       "should_trigger": true,
       "difficulty": "edge",
@@ -5059,14 +5085,14 @@
         "trigger_accuracy",
         "output_quality"
       ],
-      "expected_handling": "由 senior-software-architect 读取真实源码、调用方和失败证据，先用测试复现并修复并发幂等根因，再运行聚焦验证；不生成脚手架，也不把编码规范检查当成缺陷修复。"
+      "expected_handling": "由 software-developer 读取真实源码、调用方和失败证据，先用测试复现并修复并发幂等根因，再运行聚焦验证；不生成脚手架，也不把编码规范检查当成缺陷修复。"
     },
     {
       "id": "competition-spring-fix-owner-conventions",
       "skill": "wind-coding-conventions",
       "query": "请修复这个 Spring Service 的并发幂等缺陷并补 TDD；已有源码和接口，本轮不要生成脚手架，也不要只做编码规范检查。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "competition_group": "spring-fix-owner",
@@ -5074,14 +5100,14 @@
         "trigger_accuracy",
         "baseline_comparison"
       ],
-      "negative_reason": "用户要求源码缺陷修复和 TDD，并明确排除只做规范检查；应由 senior-software-architect 负责，不触发 wind-coding-conventions。"
+      "negative_reason": "用户要求源码缺陷修复和 TDD，并明确排除只做规范检查；应由 software-developer 负责，不触发 wind-coding-conventions。"
     },
     {
       "id": "competition-spring-fix-owner-generator",
       "skill": "java-service-code-generator",
       "query": "请修复这个 Spring Service 的并发幂等缺陷并补 TDD；已有源码和接口，本轮不要生成脚手架，也不要只做编码规范检查。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "competition_group": "spring-fix-owner",
@@ -5089,7 +5115,7 @@
         "trigger_accuracy",
         "baseline_comparison"
       ],
-      "negative_reason": "已有源码且任务是缺陷修复和 TDD，并明确排除脚手架生成；应由 senior-software-architect 负责，不触发 java-service-code-generator。"
+      "negative_reason": "已有源码且任务是缺陷修复和 TDD，并明确排除脚手架生成；应由 software-developer 负责，不触发 java-service-code-generator。"
     },
     {
       "id": "novelist-should-resume-from-local-canon-authority",
@@ -5664,14 +5690,14 @@
       "skill": "security-engineering-expert",
       "query": "请修复这个 Spring Security 配置类的空指针并补单元测试。调用链和预期行为已经明确，不需要重新做威胁建模、安全方案或发布准出。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
         "trigger_accuracy",
         "baseline_comparison"
       ],
-      "negative_reason": "这是边界明确的源码缺陷修复和 TDD，Security 只是技术上下文；应由 senior-software-architect 直接处理，不触发 security-engineering-expert。"
+      "negative_reason": "这是边界明确的源码缺陷修复和 TDD，Security 只是技术上下文；应由 software-developer 直接处理，不触发 security-engineering-expert。"
     },
     {
       "id": "security-engineering-expert-negative-payment-semantics",
@@ -6046,14 +6072,14 @@
       "skill": "llm-coding-hygiene",
       "query": "只读 CR OrderService 的事务边界、异常契约和测试缺口，不修改代码，也不要给修复补丁。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
         "trigger_accuracy",
         "baseline_comparison"
       ],
-      "negative_reason": "这是只读源码 CR，由 senior-software-architect 主责；没有代码写入且未显式要求专项卫生审查，因此 llm-coding-hygiene 不自动触发。"
+      "negative_reason": "这是只读源码 CR，由 software-developer 主责；没有代码写入且未显式要求专项卫生审查，因此 llm-coding-hygiene 不自动触发。"
     },
     {
       "id": "llm-coding-hygiene-negative-java-conventions",
@@ -6174,14 +6200,14 @@
       "skill": "payment-funds-review",
       "query": "幂等语义和资金不变量已经确认，请只读 CR 本地失败无副作用实现与测试，指出源码证据支持的阻塞项；不修改代码，也不作生产准出。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
         "trigger_accuracy",
         "baseline_comparison"
       ],
-      "negative_reason": "未显式点名候选审查能力，由 senior-software-architect 在已确认资金契约下进行源码 CR；不能因涉及资金就自动加载未准入的候选 Skill。"
+      "negative_reason": "未显式点名候选审查能力，由 software-developer 在已确认资金契约下进行源码 CR；不能因涉及资金就自动加载未准入的候选 Skill。"
     },
     {
       "id": "wise-agent-default-unmentioned-cross-stage-engineering",
@@ -6264,9 +6290,9 @@
     {
       "id": "wise-agent-negative-explicit-opt-out",
       "skill": "wise-agent",
-      "query": "本轮不要加载知止者 Skill；只用 $senior-software-architect 做只读源码 CR。",
+      "query": "本轮不要加载知止者 Skill；只用 $software-developer 做只读源码 CR。",
       "should_trigger": false,
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "difficulty": "hard_negative",
       "hard_negative": true,
       "dimensions": [
@@ -6391,7 +6417,7 @@
         "trigger_accuracy",
         "baseline_comparison"
       ],
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "negative_reason": "JVM 或构建工具不等于 Java/Wind 任务，由架构师诊断，不加载不适用约规。"
     },
     {
@@ -6431,7 +6457,7 @@
         "trigger_accuracy",
         "baseline_comparison"
       ],
-      "preferred_skill": "senior-software-architect",
+      "preferred_skill": "software-developer",
       "negative_reason": "这是性能负载压测，不是决策盘问；不得因压力测试字样重开已确认业务与架构决策。"
     },
     {

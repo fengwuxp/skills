@@ -74,7 +74,7 @@
 ```bash
 python3 wise-agent/scripts/check-runtime-bundle.py \
   --skills-root "${CODEX_HOME:-$HOME/.codex}/skills" \
-  --skill senior-software-architect \
+  --skill software-developer \
   --skill wind-coding-conventions
 ```
 
@@ -84,7 +84,7 @@ python3 wise-agent/scripts/check-runtime-bundle.py \
 
 `check-runtime-bundle.py` 只检查本仓库分发契约。外部 Skill、官方插件或其他资源提供方按能力目录给出的实际位置读取入口，再核对其声明的依赖、来源、权限、网络与持久化边界；不要求它们携带本仓库的 `admission.json`，也不假设它们都位于 `$CODEX_HOME/skills`。缺少私有 metadata 不等于能力不可用，入口存在也不代表已审查或获执行授权。已确认来自本仓库的包缺少 metadata 或依赖时仍应报缺口，不能将其改判成外部包绕过预检。
 
-最小装载不能省略主能力的必需规则依赖。进入代码或测试写入时，实际读取 `../../senior-software-architect/SKILL.md` 并按其写前路径执行；Java/Wind 约规、编码卫生和适用测试实践属于工程任务的必要依据，不因“默认零或一个协同能力”被裁掉。规则来源不成为第二执行 Owner；选择了能力名称、目录存在或摘要声称已读，都不等于读取了适用规则。
+最小装载不能省略主能力的必需规则依赖。进入代码或测试写入时，实际读取 `../../software-developer/SKILL.md` 并按其写前路径执行；Java/Wind 约规、编码卫生和适用测试实践属于工程任务的必要依据，不因“默认零或一个协同能力”被裁掉。架构契约规则按其权威reference消费，普通局部开发不先加载完整架构入口或创建交接审批。规则来源不成为第二执行 Owner；选择了能力名称、目录存在或摘要声称已读，都不等于读取了适用规则。
 
 Skill 拆分先做二问：产物是否具有可独立使用或验收的价值，能力是否会跨场景单独复用。两问任一为否，不拆顶层 Skill；两问均为是，仍须确认稳定职责、输入、输出、失败边界和验收能够独立成立。只在当前流程有意义的步骤留在工作流，载体、工具或权限不同不能单独证明需要新 Skill；优先复用既有 Skill、reference、script 或 fixture。
 
@@ -160,22 +160,23 @@ python3 wise-agent/scripts/read-reference-sections.py wise-agent/references \
 
 | 任务信号 | 主能力 | 可选协同能力 | 独立验证 |
 | --- | --- | --- | --- |
-| 支付、资金、账户、账本、清分、清算、结算、对账、退款、争议、通道、卡组织、ACH/银行转账、VCC、跨境支付或支付监管产品规则 | `payment-expert` | 需要通用 PRD 主文档时 `product-architecture-expert`；进入系分、代码、TDD 或生产变更时 `senior-software-architect` | 外部规则检查器、业务/支付/财务/合规 Owner、方法卡盲测、目标项目测试与对账证据 |
-| 支付资金方案、实现证据或测试结果的独立准出审查，且涉及幂等、冻结、授权拒绝、原路退款、出款门禁或失败无副作用 | 候选 `payment-funds-review`，仅在 admission 通过后使用 | 产品事实由 `payment-expert` 提供；实现与测试证据由 `senior-software-architect` 提供 | 原始材料回读、目标项目测试、余额/交易/路由/分录事实快照、支付/财务 Owner；Checker 不接管修复 |
-| 业务、资金、身份权限、数据、协议、软件供应链、系统架构或运行事件的安全设计、评审、威胁/滥用分析与风险准出 | `security-engineering-expert` | 产品事实用 `product-architecture-expert`；支付事实用 `payment-expert`；实现与修复用 `senior-software-architect`；仓库/path、diff、finding 验证与仓库威胁模型使用精确 `codex-security:*` 能力 | 资产与资损、信任边界、攻击/滥用路径、控制与恢复、验证证据、残余风险及人类风险 Owner |
+| 支付、资金、账户、账本、清分、清算、结算、对账、退款、争议、通道、卡组织、ACH/银行转账、VCC、跨境支付或支付监管产品规则 | `payment-expert` | 需要通用 PRD 主文档时 `product-architecture-expert`；系分与架构取舍用 `senior-software-architect`，代码/TDD与实现验证用 `software-developer` | 外部规则检查器、业务/支付/财务/合规 Owner、方法卡盲测、目标项目测试与对账证据 |
+| 支付资金方案、实现证据或测试结果的独立准出审查，且涉及幂等、冻结、授权拒绝、原路退款、出款门禁或失败无副作用 | 候选 `payment-funds-review`，仅在 admission 通过后使用 | 产品事实由 `payment-expert` 提供；实现与测试证据由 `software-developer` 提供 | 原始材料回读、目标项目测试、余额/交易/路由/分录事实快照、支付/财务 Owner；Checker 不接管修复 |
+| 业务、资金、身份权限、数据、协议、软件供应链、系统架构或运行事件的安全设计、评审、威胁/滥用分析与风险准出 | `security-engineering-expert` | 产品事实用 `product-architecture-expert`；支付事实用 `payment-expert`；实现与修复用 `software-developer`；仓库/path、diff、finding 验证与仓库威胁模型使用精确 `codex-security:*` 能力 | 资产与资损、信任边界、攻击/滥用路径、控制与恢复、验证证据、残余风险及人类风险 Owner |
 | PRD、产品语义、业务架构、对象、流程、规则、状态、验收、产品图 | `product-architecture-expert` | 符合前述候选条件时 `document-authoring`；有真实训诂问题时 `hanzi-philology` | 产品交付物检查器、业务 Owner、验收种子 |
-| 从零规划或重构用于说明和辅助佐证公司真实业务的企业官网，涉及业务范围、内容与公开证据，按交付目的选择指标、媒介和视口 | 候选 `business-website-planner`，仅在 admission 通过后使用 | 业务事实未稳定时消费 `product-architecture-expert`；需要界面设计时交 `ui-design-expert`，载体按本次约定选择；实现交 `senior-software-architect` | 业务权威、建议模块和可核实的内容；指标、媒体与验收按本次交付选择，Figma 写入另行授权 |
-| 按已确认需求独立验收业务逻辑、API/数据副作用、Web UI 交互、视觉还原、可访问性或运行结果 | 候选 `requirement-acceptance-testing`，仅在 admission 通过后使用 | 消费 `product-architecture-expert` 的需求与验收种子、`senior-software-architect` 的实现和测试证据、`ui-design-expert` 的设计与 Design QA 证据 | 需求与实现指纹、目标项目测试、浏览器/视觉证据、独立 Checker 和验收 Owner；Checker 不接管修复 |
-| Web UI 或浏览器应用界面、信息架构、任务流、页面层级、交互状态、响应式、视觉系统、可访问性、可用性评审 | `ui-design-expert` | 产品事实未稳定时先消费 `product-architecture-expert`；需要实现时协同 `senior-software-architect`；Figma 仅作执行工具；表达型 Web 页面在用户显式调用 Hallmark，或已确认产品与交互契约后确有反模板化缺口时，可装载 `hallmark` | 按本轮交付核对实际状态、受影响的交互及已约定的视口与输入方式；UED/产品 Owner 按职责验收，Hallmark 自评不构成准出证据 |
-| 系分、架构、ADR、重构、代码、Bug、TDD、源码 CR、发布、生产变更、工程图 | `senior-software-architect` | Java 任务必须读取 `wind-coding-conventions` 通用层，按证据叠加 Wind 专项；测试写入再直达适用测试实践；符合前述候选条件时用 `document-authoring` 正式成文 | 测试、静态检查、源码回读、独立 CR、发布证据 |
-| 实际新增、修改、重构、修复或测试代码写入，或显式 Karpathy Guidelines / `karpathy-guidelines` 编码卫生专项审查 | `llm-coding-hygiene` | 实际代码写入默认装载，作为静默协同护栏；跨阶段仍由当前 Agent 持有目标并遵守用户授权，工程实现、Bug 修复、TDD 和源码 CR 仍由 `senior-software-architect` 主责 | 行为 fixture、validator、目标项目测试、diff 回读和独立 Checker |
+| 从零规划或重构用于说明和辅助佐证公司真实业务的企业官网，涉及业务范围、内容与公开证据，按交付目的选择指标、媒介和视口 | 候选 `business-website-planner`，仅在 admission 通过后使用 | 业务事实未稳定时消费 `product-architecture-expert`；需要界面设计时交 `ui-design-expert`，载体按本次约定选择；实现交 `software-developer` | 业务权威、建议模块和可核实的内容；指标、媒体与验收按本次交付选择，Figma 写入另行授权 |
+| 按已确认需求独立验收业务逻辑、API/数据副作用、Web UI 交互、视觉还原、可访问性或运行结果 | 候选 `requirement-acceptance-testing`，仅在 admission 通过后使用 | 消费 `product-architecture-expert` 的需求与验收种子、`software-developer` 的实现和测试证据、`ui-design-expert` 的设计与 Design QA 证据 | 需求与实现指纹、目标项目测试、浏览器/视觉证据、独立 Checker 和验收 Owner；Checker 不接管修复 |
+| Web UI 或浏览器应用界面、信息架构、任务流、页面层级、交互状态、响应式、视觉系统、可访问性、可用性评审 | `ui-design-expert` | 产品事实未稳定时先消费 `product-architecture-expert`；需要实现时协同 `software-developer`；Figma 仅作执行工具；表达型 Web 页面在用户显式调用 Hallmark，或已确认产品与交互契约后确有反模板化缺口时，可装载 `hallmark` | 按本轮交付核对实际状态、受影响的交互及已约定的视口与输入方式；UED/产品 Owner 按职责验收，Hallmark 自评不构成准出证据 |
+| 系分、系统或模块架构、公共契约与数据归属、ADR、跨模块演进与迁移、架构审查、工程图 | `senior-software-architect` | 产品、支付与安全事实由各自专业能力提供；需要实际代码变更时装载 `software-developer`，不以架构讨论代替实现 | 契约与质量属性场景、架构审查、消费者及运行证据 |
+| 代码理解、局部设计与实现、Bug、调试、TDD、源码 CR、行为保持重构、构建与代码交付 | `software-developer` | Java 任务读取 `wind-coding-conventions` 通用层，按证据叠加 Wind 专项；实际代码写入加载编码卫生，测试直达适用实践。新系统责任、公共契约或跨模块取舍按需消费架构能力 | 真实diff、编译测试、静态检查、入口行为与独立CR，生产操作另守授权 |
+| 实际新增、修改、重构、修复或测试代码写入，或显式 Karpathy Guidelines / `karpathy-guidelines` 编码卫生专项审查 | `llm-coding-hygiene` | 实际代码写入默认装载，作为静默协同护栏；跨阶段仍由当前 Agent 持有目标并遵守用户授权，工程实现、Bug 修复、TDD 和源码 CR 仍由 `software-developer` 主责 | 行为 fixture、validator、目标项目测试、diff 回读和独立 Checker |
 | 短篇小说、长篇小说、连载小说、世界观、人物弧光、故事总纲、卷纲、章卡、正文创作、重写或连续性审查 | `novelist` | 必要校准依赖 `huaxia-practical-wisdom` 按小说接口轻量协同，按需形成叙事校准卡；创作用字考据用 `hanzi-philology`；符合前述候选条件时用 `document-authoring` 整理设定集和正式载体 | 作者确认、稿件权威回读、小说家/连载读者双视角、人物/时间/地理/规则/因果/揭示连续性 |
 | 报告、制度、手册、研究说明、材料合并、正式载体 | 候选 `document-authoring`，仅在上述准入与可用性条件满足后协同；否则由当前 Agent 使用可用文档能力 | 先消费产品、工程、法律、合规或考据结论 | 文档检查器、引用回读、渲染检查、领域 Owner |
 | 用户显式要求把本地 Markdown、PRD、系分或正式文档上传、同步、更新或发布到语雀 | 候选 `yuque-document-publisher`；当前仅作用户显式候选评估，准入后按届时调用策略使用 | 正文语义仍由 `product-architecture-expert`、`senior-software-architect` 或符合前述候选条件的 `document-authoring` 持有；UI 操作使用环境可用 Browser Skill | 本地版本与 SHA-256、稳定 docRef、草稿对账、Markdown/Mermaid/图片回读、目录复核和动作时授权 |
 | 教程、视频、代码、文档、规范和成功/失败产物到能力资产候选 | `resource-capability-distiller` | 领域事实仍由对应主能力裁决；只提炼和归位能力单元 | 来源锚点、冲突矩阵、正负 fixture、产物对比 |
 | 字源、字形、音韵、训诂、通假、异体、古文字 | `hanzi-philology` | 符合前述候选条件时用 `document-authoring` 整理正式报告；业务命名回到产品能力裁决 | 证据卡检查器、版本与材料复核、争议标注 |
 | 华夏经典视角下的现实决策、组织协作、长期成长、时势与行动取舍 | `huaxia-practical-wisdom` | 知止者持有目标，按需增加跨阶段控制；古籍考据交给 `hanzi-philology` | 事实、取舍、行动与反馈；需要结构化交付或交接时使用决策卡 |
-| DDL/schema/Java 类/字段表到 Java Service 骨架 | `java-service-code-generator` | 生成前消费 `wind-coding-conventions`，再由工程能力做源码 CR | fixture、golden hash、编译、测试、源码 CR |
+| DDL/schema/Java 类/字段表到 Java Service 骨架 | `java-service-code-generator` | 生成前消费 `wind-coding-conventions`，再由 `software-developer` 做源码 CR | fixture、golden hash、编译、测试、源码 CR |
 | 初始化或改进通用工程项目 AGENTS.md、校准工程原则与项目边界 | `senior-software-architect` | 按技术栈需要补语言专项；直接读其 `project-agents-template.md` | 项目事实、引用和实际验证入口；不默认采用 Wind 模板 |
 | 只问 Java/Wind 约规、规则适用层或项目 AGENTS.md 的 Java/Wind 专项 | `wind-coding-conventions` | 无；涉及源码执行时切换到工程能力 | 约规脚本、项目依赖与源码证据、人工规则复核 |
 | 方案、计划或设计的决策压力测试 | `grill-me` | 当前产品 / 工程主能力；需要经典校准时 `huaxia-practical-wisdom` | 单问给决定、理由和下一步；需恢复或明确交接时用问题台账与决策快照，保真度按问题取证 |
@@ -183,7 +184,7 @@ python3 wise-agent/scripts/read-reference-sections.py wise-agent/references \
 | 已获联网授权的公开、非敏感、多源 / 垂直 / 批量检索，且没有更权威的专用 Connector / API | 当前任务主能力；AnySearch 只作为观察执行能力 | 需要登录态、交互或页面实况时改用 Browser；已知官方来源直接读取原文 | 原始来源回读、来源日期 / 版本、交叉核验、出站数据检查；聚合结果不作权威或高风险结论 |
 | 其它领域 | 先判断通用能力是否足够，再审查已安装或候选 Skill | 仅装载能缩小错误空间的能力 | 该能力声明的 validator、来源证据或专业人工复核 |
 
-显式调用专业 Skill 时，不再反向追加无关能力。比如 `$senior-software-architect` 做普通 Java CR，可消费通用 Java 约规，但没有 Wind 证据不得加载 Wind 专项；`$ui-design-expert` 做界面设计时不替产品 Owner 发明业务规则，也不因存在 Figma 工具就自动调用；`$document-authoring` 做一句润色时直接完成，不展开完整文档流程。
+显式调用专业 Skill 时，不再反向追加无关能力。比如 `$software-developer` 做普通 Java CR，可消费通用 Java 约规，但没有 Wind 证据不得加载 Wind 专项；`$senior-software-architect` 面对实际编码请求时按需装载开发能力，纯架构分析不加载整套实现路径；`$ui-design-expert` 做界面设计时不替产品 Owner 发明业务规则，也不因存在 Figma 工具就自动调用；`$document-authoring` 做一句润色时直接完成，不展开完整文档流程。
 
 Hallmark 是 Web 视觉结构与反模板化方法，不是 UI 总权威。支付运营后台、高密度工作台、已有设计系统还原、Figma design-to-code、原生 App 和普通 UI 修复不自动装载；这些任务继续由 `ui-design-expert` 按真实内容、客户端、状态和交互契约裁决。Hallmark 只有在用户显式调用，或表达型 Web 页面存在明确的结构审美缺口时才作为可选协同能力，且不得因此获得联网、项目写入、删除或发布权限。调用前还要检查所选 verb、主题与 reference 的资源闭包；安装目录存在不等于每条上游引用都可用。
 
@@ -191,7 +192,7 @@ Hallmark 是 Web 视觉结构与反模板化方法，不是 UI 总权威。支�
 
 轻量产品任务同样适用：只要求为“退款申请”补通用验收种子，且没有原交易、支付轨道、资金账务、清结算、法域或合规事实时，只装载产品通用路径；需要卡组织退款、ACH return、资金回退或账务处理时才升级到 `payment-expert`。
 
-安全任务按交付物消歧：跨业务、协议、身份、数据、资金与运行层形成安全不变量、控制证据和残余风险时，由 `security-engineering-expert` 主责；普通安全代码修复仍由 `senior-software-architect` 承接，修复已验证或可信 finding 时加载 `codex-security:fix-finding` 作为方法能力。仓库/path 标准扫描用 `codex-security:security-scan`，Git-backed diff 用 `codex-security:security-diff-scan`，候选 finding 验证用 `codex-security:validation`，仓库威胁模型用 `codex-security:threat-model`，基于扫描证据的系统性加固建议用 `codex-security:propose-security-hardening`。支付对象、资金责任与清结算语义仍由 `payment-expert` 提供；出现“安全”“权限”或“加密”单词本身不触发跨层安全评审。
+安全任务按交付物消歧：跨业务、协议、身份、数据、资金与运行层形成安全不变量、控制证据和残余风险时，由 `security-engineering-expert` 主责；普通安全代码修复仍由 `software-developer` 承接，修复已验证或可信 finding 时加载 `codex-security:fix-finding` 作为方法能力。仓库/path 标准扫描用 `codex-security:security-scan`，Git-backed diff 用 `codex-security:security-diff-scan`，候选 finding 验证用 `codex-security:validation`，仓库威胁模型用 `codex-security:threat-model`，基于扫描证据的系统性加固建议用 `codex-security:propose-security-hardening`。支付对象、资金责任与清结算语义仍由 `payment-expert` 提供；出现“安全”“权限”或“加密”单词本身不触发跨层安全评审。
 
 ### 三 A、跨阶段状态契约
 
