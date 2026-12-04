@@ -88,7 +88,7 @@ description: |
 
 产品架构交付物必须在正式、完整、可评审、提交前、CR 或触发验证场景下做本地结构检查：正式 PRD 先运行 `scripts/check_product_qualification.py`，再运行 `scripts/check_product_deliverable.py --kind prd`；业务架构、产品架构方案、图形 brief、产品合议评审报告和跨应用原型范围规划继续使用 `check_product_deliverable.py` 的对应 `--kind`。脚本只检查可发现结构，不证明产品定性、概念事实、组织、指标或业务结论正确，也不写文件、不访问网络、不上传文件、不读取密钥；无法运行时必须说明原因、人工检查结果和残余风险。正式评审按 `references/product-design-and-prd.md` 的“PRD 生成、补全与符合性评审模式”区分工具未识别、真实缺失和语义冲突，不把诊断直接转成必改。
 
-图形化产物（含产品架构图）读取 `references/diagram-output.md`，正式图形化交付默认只生成 SVG；用户指定 Mermaid/Markdown 草图、PNG、PDF、截图或其他格式时遵循该格式并报告实际验证结果。
+图形化产物（含产品架构图）读取 `references/diagram-output.md`，按读者用途、消费格式和维护需求选择载体与当前可用后端，报告实际验证结果。
 
 ## 参考路由
 

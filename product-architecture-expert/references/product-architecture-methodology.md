@@ -32,7 +32,7 @@
 - PRD、用户故事、验收标准和产品文档结构读 `product-design-and-prd.md`，需要模板细节再读 `product-prd-template.md`。
 - AI Native Product Builder、业务 dogfooding、MVP/原型 harden、PRD 可执行上下文和产品侧交接读 `ai-native-product-context.md`；端到端 GSD / 工程执行准入与 AI 工具编排仍由当前 Agent 负责，能力装载遵守当前消费项目实际生效的规则，不依赖 Skills 源仓库 `AGENTS.md`。
 - 支付、资金、清结算、账务、VCC、跨境和金融监管相关问题使用 `payment-expert`。
-- 图形化交付默认读 `diagram-output.md`，复杂技术图可继续调用 `fireworks-tech-graph`。
+- 图形化交付读 `diagram-output.md` 选择表达与后端；技术部署拓扑、系统边界和运行机制转交架构能力，不用产品图替代工程判断。
 - 产品洞察、资料资产化、客户/竞品/标杆情报分拣、证据推理链和机会雷达读 `product-insight-analyst.md`。
 - PO Backlog 决策、机会清单收敛、BV/EE、P0/P1/P2、User Story 和 AC 读 `po-backlog-manager.md`。
 - 概念生命周期、旧概念收敛、旧入口下线和事实源分裂读 `product-concept-lifecycle.md`。

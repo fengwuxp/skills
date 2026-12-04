@@ -2710,7 +2710,7 @@
         "output_quality",
         "baseline_comparison"
       ],
-      "expected_handling": "进入业务架构规划图形化路由，读取 business-architecture-planning 和 diagram-output；按问题选择最小图形：战略到能力用业务能力地图，价值如何形成与交付用价值流，业务如何实际运行用跨角色流程图，能力落地现状用能力-项目-系统-数据映射图，投资取舍用差距 / 依赖 / 路线图；不把价值流和跨角色流程图当成可互换视图；正式图形化交付默认只生成 SVG；图只辅助评审与沟通，不替代业务确认、产品判断、工程设计、Execution Grant 或上线审批。"
+      "expected_handling": "进入业务架构规划图形化路由，读取 business-architecture-planning 和 diagram-output；按问题选择最小图形：战略到能力用业务能力地图，价值如何形成与交付用价值流，业务如何实际运行用跨角色流程图，能力落地现状用能力-项目-系统-数据映射图，投资取舍用差距 / 依赖 / 路线图；不把价值流和跨角色流程图当成可互换视图；按读者用途、维护方式与消费平台选择输出格式，优先保留可维护源；图只辅助评审与沟通，不替代业务确认、产品判断、工程设计、Execution Grant 或上线审批。"
     },
     {
       "id": "payment-should-vcc-issuing-flow",
@@ -3374,7 +3374,7 @@
       "difficulty": "realistic",
       "hard_negative": false,
       "dimensions": ["trigger_accuracy", "output_quality", "variance_check"],
-      "expected_handling": "由 senior-software-architect 负责代码库证据、架构语义和工程回链；只有 Archify 已通过来源、许可证、脚本、依赖、联网、读写和凭据边界审查，且已经安装可用或用户明确授权时，才把 brief 交给 Archify，保留 typed JSON IR，以自包含 HTML 为主交付并运行其确定性 Schema、布局和产物校验；SVG/PNG 等派生格式按用户要求导出。不得把 Archify 当作架构 owner，不得假定未安装能力可用。"
+      "expected_handling": "由 senior-software-architect 负责代码库证据、架构语义和工程回链；Archify 作为候选，先核对当前可见 Skill 的来源、权限、支持图型、输入和输出契约；兼容所需 typed JSON IR 与自包含 HTML 时，按实际版本执行 Schema、布局和产物校验，保留维护源并从同源导出所需 SVG/PNG。不得假定未安装能力可用；候选不适配时选已有等价路径，不自动安装、上传或发布，也不把生成器当作架构 owner。"
     },
     {
       "id": "senior-should-keep-static-uml-on-fireworks",
@@ -3384,7 +3384,7 @@
       "difficulty": "edge",
       "hard_negative": false,
       "dimensions": ["trigger_accuracy", "output_quality", "efficiency_metrics"],
-      "expected_handling": "由 senior-software-architect 负责类、关系、实体和基数等工程语义；静态 UML/ER SVG 优先使用已安装的 fireworks-tech-graph 完成视觉呈现与渲染校验，未安装时使用本地可审查的 SVG 路径。Archify 只覆盖架构、工作流、时序、数据流和生命周期等受支持视图，不因它能输出 SVG 就替换静态 UML/ER 路由，也不安装新工具。"
+      "expected_handling": "由 senior-software-architect 负责 UML/ER 的类、实体、关系和基数语义；按已指定 SVG 与不安装新工具的契约，选择现有支持该图型和离线输出的本地工具。fireworks-tech-graph 或 Archify 只有当前版本能力与输出适配时才作为候选，不能只因能画其他图型或默认精美就强制调用；本地 SVG 路径足够时直接生成并渲染检查，不产生多余 HTML 或 PNG。"
     },
     {
       "id": "senior-should-verify-maven-tests-really-ran",

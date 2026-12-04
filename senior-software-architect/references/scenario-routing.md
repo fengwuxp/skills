@@ -57,7 +57,7 @@
 | 症状反复 / 多主体反馈 / 政策阻力 / 时间延迟 / 战略前瞻 / Backcasting | `system-intervention-and-backcasting.md`；进入编码或生产动作时再加读 `../../software-developer/references/testing.md`、`../../software-developer/references/workflow.md` 或 `production-readiness.md` | 输出待验证的反馈模型或回溯路径，以及一个有 Owner、观察窗口、成功 / 失败信号、停止和回退的最小可逆干预；线性局部 Bug 直接走 Bug 修复。 |
 | PRD/产品方案/AI Native 产品上下文到系统设计 / 业务驱动架构 | `product-design.md`、`architecture.md`、`system-analysis-design.md`；AI Native 端到端产品到研发流程按 `../SKILL.md` 的决策与证据要求核对任务契约，已有知止者编排结论时消费其有效事实，产品侧缺口回 `产品架构专家` 的 `ai-native-product-context.md`；实际展开 TDD 或可执行测试计划时装载软件开发能力并读 `../../software-developer/references/testing.md`，仅消费验收种子不加载开发包 | 先校准产品目标、核心业务用例、对象状态、规则矩阵、验收场景和风险 owner；架构师消费已确认的 Hardened Candidate、AI Native 交接结论或等价用户与项目事实，再把业务 driver 转成服务/模块边界、质量属性场景、接口、数据、测试、监控、发布和取舍；需要 TDD 时输出业务驱动验证到测试资产映射。 |
 | 支付/资金/账本/清结算/对账系统设计、代码、测试或生产变更 | 系统设计读 `product-design.md`、`architecture.md`、`system-analysis-design.md`；实际实现或测试时装载软件开发能力，测试规则读 `../../software-developer/references/testing.md`；生产风险读 `production-readiness.md`；领域事实、不变量和停止条件消费 `payment-expert` | 架构师负责系统与契约设计，软件开发者负责实现与测试；不得用工程默认值补支付 Owner、法域、原事实、金额口径、幂等冲突、账本平衡、结算或对账规则。 |
-| 架构图 / 流程图 / 时序图 / 状态机 / ER 图 / 类图 / 部署图 / 迁移图 / 可视化产物 | `diagram-output.md`，按场景再读 `architecture.md`、`system-analysis-design.md`、`production-readiness.md` 或专项 reference | 图形目标、图形类型、工程落点、默认 SVG 输出、验证动作和剩余风险；Mermaid/Markdown 草图、PNG/PDF/截图等其他格式需用户明确提出。 |
+| 架构图 / 流程图 / 时序图 / 状态机 / ER 图 / 类图 / 部署图 / 迁移图 / 可视化产物 | `diagram-output.md`，按场景再读 `architecture.md`、`system-analysis-design.md`、`production-readiness.md` 或专项 reference | 图形目标、图形类型、工程落点；按用途选择维护源、后端和输出格式，报告验证动作及剩余风险。 |
 | 陌生代码库接手 / 项目现状分析 / 跨语言方案或非 Java 项目 | `language-agnostic-architecture.md`；实际编码或运行验证时装载软件开发能力 | 先做项目清单、技术指纹、入口路径、目录语义、配置、测试、数据和运行链路侦察，再迁移通用原则，不强套 Java/Spring 规则。 |
 | 纯 Java/Wind 约规检查 | 不触发本 Skill；交给 `wind-coding-conventions` | 纯 Java/Wind 约规检查不触发本 Skill，也不把规则清单升级成源码 CR。 |
 | 普通 Java 源码任务：设计、CR、TDD、修复或验证 | 项目本地规范、`wind-coding-conventions` 的 `java-coding-conventions.md`、`../../software-developer/references/coding-review-deep-dive.md`、`../../software-developer/references/workflow.md` | 由软件开发者主责，统一消费通用 Java 规则；没有 Wind 高置信度信号时不加载 Wind 专项。 |
@@ -118,7 +118,7 @@
 - 用户要“架构坏味/深度质量扫描”：在普通 Review 后输出坏味、证据、风险和最小整改步骤，避免无边界重构。
 - 用户要“设计”：输出架构方案或系分结构，必须包含目标、非目标、边界、数据、可靠性、安全、验证和发布。
 - 用户要“处理非标工程问题 / 无标准答案问题”：读取 `architecture.md`，先输出非标工程问题卡和最小可逆实验；只有验证路径、写入边界和风险 owner 清楚后，才进入实现、重构、TDD 或 GSD / 工程执行。
-- 用户要“画图 / 图形化产物”：读取 `diagram-output.md`，先说明图形目标、图形类型和工程落点；正式图形化交付默认只生成 SVG 并报告验证结论；Mermaid/Markdown 草图、PNG/PDF/截图等其他格式只在用户明确提出时生成。
+- 用户要“画图 / 图形化产物”：读取 `diagram-output.md`，先确定图形目标、图形类型和工程落点，按用途选择维护源、后端和输出格式，完成实际渲染回读并报告验证边界。
 - 用户要“写测试 / 补测试 / 加测试 / 按 TDD 推进”：先输出或执行测试选择，说明测试层级、真实链路、替身边界、断言事实和验证命令；TDD 场景先构造失败测试，再推进实现。
 - 用户要“修 Bug / 查异常 / 诊断失败”：先输出或执行复现与证据计划，说明反馈环、假设、插桩边界、最小修复和回归验证；生产故障补事实时间线和 5-Why 复盘草稿。
 - 用户要“选型”：输出 ADR 风格的取舍，不只给结论。

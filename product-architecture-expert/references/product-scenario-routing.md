@@ -146,7 +146,7 @@
 | AI Native Product Builder、业务 dogfooding、MVP/原型 harden、放下 PRD、PRD 可执行上下文、交给 AI Native 编排/架构师 | `ai-native-product-context.md`, `product-architecture-methodology.md`；端到端流程和 GSD / 工程执行准入由当前 Agent 核对，能力装载遵守当前消费项目实际生效的规则，不依赖 Skills 源仓库 `AGENTS.md`；正式 PRD 再读 PRD reference | AI Native 产品上下文包、Hardened Candidate 门禁、MVP 证据、对象规则、验收种子、风险确认和产品侧交接条件；不把可运行等同于可上线 |
 | 产品方案要交给架构师继续系统设计、业务驱动架构交接、产品语义到工程验证、验收种子到 TDD 交接 | `product-architecture-methodology.md`, `product-design-and-prd.md`, `product-prd-quality-gates.md` | 正式产品文档保持目标、定性、概要、流程、规则、接口抽象和验收摘要；详细验收矩阵、质量属性映射及工程交接控制进入执行计划 |
 | 能力地图、模块关系、产品架构 | `product-architecture-methodology.md` | 能力地图、模块边界、前后台能力、交付拆分 |
-| 画图、流程图、状态机、关系图、产品架构图、资金流图、运营后台结构图、可视化产物 | `diagram-output.md`，按场景再读 `product-architecture-methodology.md`、`product-design-and-prd.md` 或支付资金专项 reference | 默认生成 SVG，报告用途、假设、验证和待确认项；Mermaid/Markdown 草图、PNG/PDF/截图等其他格式需用户明确提出 |
+| 画图、流程图、状态机、关系图、产品架构图、资金流图、运营后台结构图、可视化产物 | `diagram-output.md`，按场景再读 `product-architecture-methodology.md`、`product-design-and-prd.md` 或支付资金专项 reference | 按消费场景选择维护源与交付格式，报告用途、假设、验证和待确认项 |
 | 复杂业务流程、跨角色协作 | `product-architecture-methodology.md`, `product-design-and-prd.md` | 主流程、逆向流程、异常流程、人工流程、SLA |
 | 状态机、生命周期、对象建模 | `product-architecture-methodology.md` | 对象模型、状态机、状态迁移、事件和不变量 |
 | 规则体系、额度、计费、审批、风控 | `product-architecture-methodology.md`, `product-design-and-prd.md` | 规则矩阵、优先级、版本、灰度、回滚和验收样例 |
@@ -176,7 +176,7 @@
 ## 输出路由
 
 - **用户要产品架构方案**：输出背景、目标、范围、用户、角色、能力地图、对象模型、流程、状态机、规则、权限、数据、运营、风险和验收。
-- **用户要业务架构规划**：读取 `business-architecture-planning.md`，先判断战略意图、真实问题和决策场景，按实际决策声明选用视图，交付最小且完整的视图组合；价值流、业务能力和业务流程只作为参考性工作基线，不宣称为普遍标准或固定交付清单。若需要图形化表达，继续读 `diagram-output.md`，正式图形化交付默认只生成 SVG；不把业务架构降级为组织架构图、系统清单、图形美观或 Execution Grant。
+- **用户要业务架构规划**：读取 `business-architecture-planning.md`，先判断战略意图、真实问题和决策场景，按实际决策声明选用视图，交付最小且完整的视图组合；价值流、业务能力和业务流程只作为参考性工作基线，不宣称为普遍标准或固定交付清单。若需要图形化表达，继续读 `diagram-output.md` 选择载体与执行方式；不把业务架构降级为组织架构图、系统清单、图形美观或 Execution Grant。
 - **用户要 AI Native 产品流程、Product Builder、业务 dogfooding、MVP harden 或 PRD 可执行上下文**：读取 `ai-native-product-context.md`，先判断输入是意图、问题地图、可运行 MVP、产品候选、Hardened Candidate 还是噪声，再输出产品上下文包、验收种子、风险确认和交给 AI Native 编排/架构师的产品侧条件；若用户要求端到端流程、Harness/GSD/工程执行准入或 AI 工具协作，由当前 Agent 继续负责，能力装载遵守当前消费项目实际生效的规则，不依赖 Skills 源仓库 `AGENTS.md`。
 - **用户要判断需求是否适合 AI，或直接要求 RAG、微调、小模型、AI 化 / 更智能**：读取 `ai-native-product-context.md` 的“2A. AI 适配性判断”，先输出 AI 适配性判断卡，比较非 AI 基线、候选机制、代表性评测、失败检测、人工容量和半年工作系统变化；不替架构师选择具体模型、检索、工具或训练实现。
 - **用户要交给架构师继续设计或业务驱动架构交接**：正式产品文档保持背景、目标、定性、概要、流程、规则、接口抽象和验收摘要的阅读主线；Product Context Card 或执行计划再承载参与方与 owner、详细验收矩阵、质量属性映射、待确认项和专业确认方，不把交接控制复制进 PRD 正文。
@@ -189,7 +189,7 @@
 - **用户要判断产品阶段或团队贡献方式**：读取 `product-architecture-methodology.md` 的“2.0F 产品阶段与贡献方式诊断”，先判断当前产品处于 0-1、PMF 迹象期还是强 PMF 阶段，再输出需要的原型验证、真实交付、复杂度清扫、增长放大或可靠维护贡献方式；不得写成固定岗位、组织调整、招聘标准或绩效结论。
 - **用户要治理概念膨胀、新旧概念并存、需求只加不减或旧规则退役**：读取 `product-architecture-methodology.md` 的“1.3 概念定名与需求止损”和 `product-concept-lifecycle.md`，输出 Concept Lifecycle Card，说明事实源、旧概念关系、收敛/合并/废弃规则、迁移路径、用户/运营/UED 影响、验收种子、下线 owner 和待确认项；产品专家不能只加新名词，也不能把概念退役写成工程删除授权。
 - **用户要消化洞察、机会清单或需求池，做 Backlog 决策、优先级、User Story 或 AC**：读取 `po-backlog-manager.md`，先做输入归一化、BV/EE 和业务/用户/工程三桌校验，再输出 P0/P1/P2、拒绝/延后理由、User Story、AC、技术现实主义风险、owner 和待确认项；不要把洞察清单直接改写成研发任务。
-- **用户要图形化产物**：读取 `diagram-output.md`，先判断图形目标和图形类型；正式图形化交付默认只生成 SVG；Mermaid/Markdown 草图、PNG/PDF/截图等其他格式只在用户明确提出时生成，并报告验证结论。
+- **用户要图形化产物**：读取 `diagram-output.md`，先判断图形目标和图形类型，再按消费场景选择维护源、交付格式与后端，并报告验证结论。
 - **用户要写作、生成、完善、补全或改写 PRD / 产品需求文档 / 需求说明书 / 模板**：优先读取 `product-prd-template.md`，输出可复制 PRD，覆盖问题背景、用户故事、功能范围、核心概念、业务抽象、业务规则、页面/交互说明、异常处理、埋点报表、权限、非功能和验收标准；提交前自检读取 `product-prd-quality-gates.md`；支付资金 PRD 协同 `payment-expert`；运营、通知、数据、发布读取 `product-prd-operations-and-data.md`；信息不足时保留“待确认”，不要只给提纲。用户给原型、HTML、页面截图、交互稿或页面说明时，先反推角色、对象、流程、规则、状态和验收，再生成 PRD；不要只描述页面控件。
 - **用户只要求需求评审、PRD 评审会前扫描或需求评审 Skill 化**：读取 `product-prd-quality-gates.md` 的“AI 预扫描四维度”，按完整性、一致性、可测试性、二义性输出疑似问题、章节锚点、影响、建议追问、建议改法、owner 和验证方式；只做评审前广度扫描和提问准备，不把 AI 结论当成已确认缺陷，也不替代正式评审，不默认重写全文。
 - **用户要多视角、多个 AI、PM/Reviewer、产品大师、MAGI 或合议式评审**：读取 `product-deliberation-workflow.md`，先判断是否需要合议，再输出阶段门、共识、分歧、必改、建议、待确认、owner、验证方式和下一步去向；需要正式 PRD 时再回到 `product-prd-template.md` 和 `product-design-and-prd.md`，不要新增独立产品大师 Skill。

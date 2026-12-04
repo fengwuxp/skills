@@ -386,6 +386,16 @@ Ponytail Codex 插件：`https://github.com/DietrichGebert/ponytail`。2026-06-2
 - 不把 next-ai-draw-io、draw.io、Mermaid、SVG 或 `$fireworks-tech-graph` 的生成结果写成架构质量结论；架构质量仍需回到业务目标、模块边界、接口契约、数据、测试、监控、发布和回滚。
 - 不默认把内部文档、代码、客户资料、生产配置或密钥上传到云端 AI 画图工具；涉及 API Key、OAuth 或仓库访问时必须说明数据边界、凭据边界、联网行为和写入范围。
 - 不复制 C4、arc42 或 draw.io 的图示、模板、品牌资产、站点样式或完整流程；只吸收视图选择、文档结构和版本化治理的轻量检查项。
+## 画图执行方式与图标保真（2026-12-04）
+
+- 文章：[这个 skills 画架构图，图标终于是官方原版了](https://mp.weixin.qq.com/s/ss-aeaSKIdtzfUciFNkCrw)，YaboZhao / 硅基漫谈，页面发布时间 2026-11-13 21:29。读取状态：普通网页工具无法读取，随后用浏览器自动化取得标题、作者、时间及完整正文（含末尾 References）。未归档或提交原文、图片。
+- 一手复核：[stack-diagram 仓库](https://github.com/caru-ini/stack-diagram)、[当前 SKILL.md](https://github.com/caru-ini/stack-diagram/blob/main/skills/stack-diagram/SKILL.md)。核对到内容/素材/布局/构建/视觉检查/交付分工，以及自包含 HTML 与派生格式、联网获取素材和可选公开图库步骤。未执行其脚本、安装或完成整个包供应链审查；本项目仅列条件候选，不宣称已集成或安全准入。
+- 官方素材入口：[AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)、[Google Cloud product icons](https://cloud.google.com/icons)、[Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)。本轮核对官方资源入口与使用指引；具体图标、部署作用域和使用条款仍须按实际任务复核，不把第三方索引等同官方授权。
+- 已有工具复核：本机可读 `archify` 入口标记版本 2.15，具备图型/schema、品牌资源、交付及视觉检查路径；`fireworks-tech-graph` 入口提供 SVG 与渲染导出路径。只用于校准调用协议的归属，不在运行规则缓存版本或命令，不代表本轮实际生成测试。
+- 归位：`diagram-output.md` 按用途区分维护源与交付格式，补部署边界、品牌与普通图形的区别、同源导出、中文标签及渲染回读；产品侧只保留本领域载体选择，技术拓扑交回工程能力。具体方法是本项目转译，不是作者原话或模型效果证明。
+- 未采纳：固定坐标/节点尺寸、第三方图库固定优先级、把所有架构图导向同一工具、自动双主题导出、图库分享推广，以及从通用模板推断真实公私网络。构建时下载不能自动消除商标或再分发限制。
+- 复核条件：后端升级、图型或输出变化、图标来源失效、厂商素材更新或许可变化时重查一手资料；验证状态区分规则/fixture检查、实际消费试用与外部工具运行。
+
 ## 已参考的公开来源：AI 编码流程治理
 ### 微信公众号文章：GSD 工作流
 - 来源：`https://mp.weixin.qq.com/s/VA_GhniSSrcJotXWlgk_lw`
