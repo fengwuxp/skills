@@ -390,7 +390,16 @@ cd skills
 ./sync-skills.sh --target claude wise-agent software-developer senior-software-architect wind-coding-conventions llm-coding-hygiene
 ```
 
-也可以通过 `CLAUDE_HOME=/path/to/claude-home` 指定 Claude Code home。`--with-agents` 只适用于 Codex，不会把 Codex 专属代理配置写入 Claude Code。
+也可以通过 `CLAUDE_HOME=/path/to/claude-home` 指定 Claude Code home。
+
+同步到 Antigravity 使用 `--target antigravity`，默认 Skill 目录为 `~/.gemini/config/skills`：
+
+```bash
+./sync-skills.sh --target antigravity --dry-run wise-agent software-developer senior-software-architect wind-coding-conventions llm-coding-hygiene
+./sync-skills.sh --target antigravity wise-agent software-developer senior-software-architect wind-coding-conventions llm-coding-hygiene
+```
+
+可通过 `ANTIGRAVITY_HOME=/path/to/config` 指定配置目录，Skill 同步到其 `skills` 子目录，备份位于 `skills/.backups`。`--with-agents` 只适用于 Codex，不会把 Codex 专属代理配置写入 Claude Code 或 Antigravity。
 
 ### 维护者全量镜像
 
@@ -403,7 +412,7 @@ cd skills
 
 `--overwrite` 仅用于 `all`：先将当前源目录同名的已安装 Skill，以及三个已知旧名称 `wind-project-coding-conventions`、`delivery-collab`、`huaxia-wisdom` 移入备份，从安装位置移除；全部清理后再复制当前全量 Skill。白名单按目录名精确匹配，不扫描其它 Skill 的内容或推断归属；`.system`、已有备份、其它名称的 Skill 和来源不明的历史目录均保留。源仓库已经删除且不在已知旧名称中的目录不会被自动清理。
 
-同步使用 `rsync --delete`，会清理选中目录内源端已删除的文件，并先备份已有安装；保留符号链接和备份路径冲突保护，不影响未选中的其它 Skill。脚本仍按替代关系退役 `wind-project-coding-conventions`、`delivery-collab` 和 `huaxia-wisdom`。完成后重启 Codex 或开启新会话。需要核对文件一致性时可单独运行 `scripts/validate-installed-skills.sh`，它不是同步门禁；准入与质量检查留在独立验证流程中。
+同步使用 `rsync --delete`，会清理选中目录内源端已删除的文件，并先备份已有安装；保留符号链接和备份路径冲突保护，不影响未选中的其它 Skill。脚本仍按替代关系退役 `wind-project-coding-conventions`、`delivery-collab` 和 `huaxia-wisdom`。完成后重启相应客户端或开启新会话。需要核对 Codex 安装文件一致性时可单独运行 `scripts/validate-installed-skills.sh`，它不是同步门禁；准入与质量检查留在独立验证流程中。
 
 ### 许可证状态
 

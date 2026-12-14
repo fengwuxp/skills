@@ -12,16 +12,19 @@ Usage:
  # clear this project's installed skills, then sync all
   sync-skills.sh --dry-run        # preview selected sync without writing target
   sync-skills.sh --target claude all  # sync all skills to Claude Code
+  sync-skills.sh --target antigravity all  # 同步到 Antigravity
   sync-skills.sh --with-agents wise-agent  # also sync global implementer/batch_worker profiles
 
 Environment:
   CODEX_HOME  Codex home directory. Defaults to "$HOME/.codex".
   CLAUDE_HOME Claude Code home (default: "$HOME/.claude"). Skills are installed under "$CLAUDE_HOME/skills".
+  ANTIGRAVITY_HOME Antigravity 配置目录，默认 "$HOME/.gemini/config"，Skill 位于其 skills 子目录。
 
 Notes:
   - Source skills are discovered from skill directories next to this script.
   - Codex skills are synced to "$CODEX_HOME/skills/<skill-dir>".
   - Claude Code skills are synced to "$CLAUDE_HOME/skills/<skill-dir>" with "--target claude".
+  - 使用 "--target antigravity" 同步到 "$ANTIGRAVITY_HOME/skills/<skill-dir>"。
   - Named skills or all discovered skills are copied without admission or dependency checks.
   - Existing installed skills are backed up before sync.
   - Overwrite mode moves current project names and known retired names to backup first.
@@ -55,12 +58,12 @@ while [[ $# -gt 0 ]]; do
     --target)
       shift
       if [[ $# -eq 0 ]]; then
-        echo "--target requires codex or claude" >&2
+        echo "--target requires codex, claude or antigravity" >&2
         exit 1
       fi
       TARGET="$1"
-      if [[ "${TARGET}" != "codex" && "${TARGET}" != "claude" ]]; then
-        echo "Unknown target: ${TARGET} (expected codex or claude)" >&2
+      if [[ "${TARGET}" != "codex" && "${TARGET}" != "claude" && "${TARGET}" != "antigravity" ]]; then
+        echo "Unknown target: ${TARGET} (expected codex, claude or antigravity)" >&2
         exit 1
       fi
       ;;
@@ -88,6 +91,8 @@ CODEX_HOME_DIR="${CODEX_HOME:-${HOME}/.codex}"
 CLAUDE_HOME_DIR="${CLAUDE_HOME:-${HOME}/.claude}"
 if [[ "${TARGET}" == "claude" ]]; then
   INSTALL_HOME_DIR="${CLAUDE_HOME_DIR}"
+elif [[ "${TARGET}" == "antigravity" ]]; then
+  INSTALL_HOME_DIR="${ANTIGRAVITY_HOME:-${HOME}/.gemini/config}"
 else
   INSTALL_HOME_DIR="${CODEX_HOME_DIR}"
 fi
@@ -524,6 +529,8 @@ fi
 
 if [[ "${TARGET}" == "claude" ]]; then
   echo "Done. Restart Claude Code or open a new session if skill metadata does not refresh immediately."
+elif [[ "${TARGET}" == "antigravity" ]]; then
+  echo "Done. Restart Antigravity or open a new session if skill metadata does not refresh immediately."
 else
   echo "Done. Restart Codex or open a new session if skill metadata does not refresh immediately."
 fi

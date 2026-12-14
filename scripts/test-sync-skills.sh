@@ -165,6 +165,51 @@ if CLAUDE_HOME="${tmp_dir}/claude-agent-home" \
 fi
 grep -Fq -- '--with-agents is only supported with --target codex' "${output_file}"
 
+antigravity_home="${tmp_dir}/antigravity config"
+ANTIGRAVITY_HOME="${antigravity_home}" "${fixture_repo}/sync-skills.sh" --target antigravity --dry-run all >"${output_file}" 2>&1
+test ! -e "${antigravity_home}"
+grep -Fq "Skill root:      ${antigravity_home}/skills" "${output_file}"
+
+ANTIGRAVITY_HOME="${antigravity_home}" "${fixture_repo}/sync-skills.sh" --target antigravity candidate >"${output_file}" 2>&1
+diff -qr "${fixture_repo}/candidate" "${antigravity_home}/skills/candidate"
+test -d "${antigravity_home}/skills/.backups"
+grep -Fq 'Restart Antigravity' "${output_file}"
+printf '%s\n' changed > "${antigravity_home}/skills/candidate/SKILL.md"
+printf '%s\n' stale > "${antigravity_home}/skills/candidate/stale.txt"
+mkdir -p "${antigravity_home}/skills/unrelated"
+printf '%s\n' keep > "${antigravity_home}/skills/unrelated/keep.txt"
+ANTIGRAVITY_HOME="${antigravity_home}" "${fixture_repo}/sync-skills.sh" --target antigravity --dry-run candidate >"${output_file}" 2>&1
+test "$(cat "${antigravity_home}/skills/candidate/SKILL.md")" = changed
+test -f "${antigravity_home}/skills/candidate/stale.txt"
+ANTIGRAVITY_HOME="${antigravity_home}" "${fixture_repo}/sync-skills.sh" --target antigravity candidate >"${output_file}" 2>&1
+diff -qr "${fixture_repo}/candidate" "${antigravity_home}/skills/candidate"
+antigravity_backup_file="$(find "${antigravity_home}/skills/.backups" -name SKILL.md -type f)"
+test -n "${antigravity_backup_file}"
+test "$(cat "${antigravity_backup_file}")" = changed
+test -f "$(dirname "${antigravity_backup_file}")/stale.txt"
+test "$(cat "${antigravity_home}/skills/unrelated/keep.txt")" = keep
+
+antigravity_agent_home="${tmp_dir}/antigravity-agent-home"
+if ANTIGRAVITY_HOME="${antigravity_agent_home}" \
+  "${fixture_repo}/sync-skills.sh" --target antigravity --with-agents candidate >"${output_file}" 2>&1; then
+  echo "FAIL Antigravity target accepted Codex agent profiles" >&2
+  exit 1
+fi
+grep -Fq -- '--with-agents is only supported with --target codex' "${output_file}"
+test ! -e "${antigravity_agent_home}"
+
+antigravity_link_home="${tmp_dir}/antigravity-link-home"
+mkdir -p "${antigravity_link_home}"
+ln -s "${outside_target}" "${antigravity_link_home}/skills"
+if ANTIGRAVITY_HOME="${antigravity_link_home}" \
+  "${fixture_repo}/sync-skills.sh" --target antigravity candidate >"${output_file}" 2>&1; then
+  echo "FAIL Antigravity sync accepted a symbolic-link Skill root" >&2
+  exit 1
+fi
+grep -Fq 'Refusing symbolic-link Skill root' "${output_file}"
+test "$(cat "${outside_target}/keep.txt")" = sentinel
+test ! -e "${outside_target}/candidate"
+
 all_home="${tmp_dir}/all-home"
 CODEX_HOME="${all_home}" "${fixture_repo}/sync-skills.sh" all >"${output_file}" 2>&1
 for key in candidate caller unchecked; do

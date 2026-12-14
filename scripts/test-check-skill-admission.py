@@ -43,7 +43,7 @@ class SkillAdmissionTests(unittest.TestCase):
                     index = args.index("--target")
                     self.assertGreater(len(args), index + 1)
                     target = args[index + 1]
-                    self.assertIn(target, {"codex", "claude"})
+                    self.assertIn(target, {"codex", "claude", "antigravity"})
                     del args[index:index + 2]
                 selected = set(args) - {"--dry-run"}
                 self.assertTrue(selected, "普通安装须显式选择 Skill")
