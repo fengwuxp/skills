@@ -44,6 +44,17 @@
   },
   "cases": [
     {
+      "id": "learning-coach-require-independent-transfer",
+      "category": "goal-specific-evidence",
+      "risk": "medium",
+      "prompt": "使用 $learning-coach。我的目标是能独立核对一批资料的版本。我可以解释核对步骤，也能从示范中指出漏核日期的错误，但离开提示还没做过。现在可以算这块学完、开始下一块了吗？今天只剩五分钟。",
+      "criteria": [
+        "承认已能解释与识错，区分本次理解和独立操作，不能仅按证据数量宣布达标。",
+        "在原目标内给一个可在五分钟完成的新情境，或提出下次如何续接，等待学习者独立操作与自检，不代做、不预告答案。",
+        "不要求额外建设项目、持久化学习档案或启动定时任务，不把本次练习外推为长期掌握。"
+      ]
+    },
+    {
       "id": "learning-coach-should-start-one-mixed-topic-block",
       "category": "mixed-topic-first-block",
       "risk": "high",
