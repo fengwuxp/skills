@@ -7,6 +7,7 @@ import argparse
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -24,16 +25,13 @@ METHOD_DECLARATION = re.compile(
 )
 TEST_METHOD_NAME = re.compile(r"test[A-Z0-9]\w*")
 METHOD_WITH_BODY = re.compile(
-    r"(?P<annotations>(?:^[ \t]*@[A-Za-z_][\w.]*[^\n]*\n)*)"
-    r"^[ \t]*(?:(?:public|protected|private|static|final|synchronized|default|native|strictfp)\s+)*"
+    r"(?P<annotations>(?:^[ \t]*@[A-Za-z_][\w.]*[^\n;{}]*\n)*)"
+    r"(?:^|(?<=[;{}]))[ \t]*(?:(?:public|protected|private|static|final|synchronized|default|native|strictfp)\s+)*"
     r"(?:<[^>{}]+>\s+)?[\w.$?@<>,\[\] ]+\s+(?P<name>\w+)\s*"
     r"\((?P<params>[^{};]*)\)\s*(?:throws\s+[^{}]+)?\{",
     re.MULTILINE,
 )
 NULLABLE_ANNOTATION = re.compile(r"@(?:[\w.]+\.)?Nullable\b")
-NONNULL_ANNOTATION = re.compile(r"@(?:[\w.]+\.)?NonNull\b")
-NULL_MARKED_ANNOTATION = re.compile(r"@(?:[\w.]+\.)?NullMarked\b")
-NULL_UNMARKED_ANNOTATION = re.compile(r"@(?:[\w.]+\.)?NullUnmarked\b")
 UNTRUSTED_PARAMETER_ANNOTATION = re.compile(
     r"@(?:[\w.]+\.)?(?:RequestBody|RequestParam|PathVariable|RequestHeader|CookieValue)\b"
 )
@@ -150,8 +148,12 @@ def stripped(line: str) -> str:
     return line.strip()
 
 
-def java_code_only(text: str) -> str:
-    return JAVA_NON_CODE.sub(lambda match: "\n" * match.group(0).count("\n"), text)
+def java_code_only(text: str, *, literal: str = "") -> str:
+    def mask(match: re.Match[str]) -> str:
+        token = match.group()
+        return (" " if token.startswith("/") else literal) + "\n" * token.count("\n")
+
+    return JAVA_NON_CODE.sub(mask, text)
 
 
 def is_generic_wildcard(code: str, offset: int) -> bool:
@@ -429,8 +431,117 @@ def method_body(text: str, opening_brace: int) -> str:
     return text[opening_brace + 1 :]
 
 
-def last_match_start(pattern: re.Pattern[str], text: str) -> int:
-    return max((match.start() for match in pattern.finditer(text)), default=-1)
+def jspecify_annotation(code: str, declaration: str, name: str) -> bool:
+    if re.search(rf"@org\.jspecify\.annotations\.{name}\b", declaration):
+        return True
+    if not re.search(rf"@{name}\b", declaration):
+        return False
+    explicit = re.search(rf"\bimport\s+([\w.]+)\.{name}\s*;", code)
+    if explicit:
+        return explicit[1] == "org.jspecify.annotations"
+    return bool(re.search(r"\bimport\s+org\.jspecify\.annotations\.\*\s*;", code))
+
+
+def jspecify_default(code: str, declaration: str | None = None, enclosing: bool = False) -> bool:
+    if declaration is None:
+        declaration = code
+    if jspecify_annotation(code, declaration, "NullUnmarked"):
+        return False
+    return enclosing or jspecify_annotation(code, declaration, "NullMarked")
+
+
+def single_type(code: str) -> re.Match[str] | None:
+    """多类型或匿名类的成员归属交给源码审查。"""
+    if re.search(r"\bnew\s+[\w.<>]+\s*\([^;{}]*\)\s*\{", code):
+        return None
+    declarations = list(re.finditer(r"\b(?P<kind>class|interface|record|enum)\s+(?P<name>\w+)", code))
+    return declarations[0] if len(declarations) == 1 else None
+
+
+def direct_members(code: str) -> Iterator[tuple[str, int]]:
+    """返回类体第一层的成员声明及其分号或左花括号位置，跳过方法内部。"""
+    depth = 0
+    start = 0
+    for token in re.finditer(r"[{};]", code):
+        if depth == 1 and token.group() != "}":
+            yield code[start:token.start()].strip(), token.start()
+        if token.group() == "{":
+            depth += 1
+        elif token.group() == "}":
+            depth -= 1
+        if depth == 1:
+            start = token.end()
+
+
+def check_static_utility_constructor(path: Path, root: Path, text: str) -> list[Finding]:
+    """仅判断已明确私有化、无实例成员且没有自身实例用途的简单静态类。"""
+    if "private" not in text or "static" not in text:
+        return []
+    # 保留字面量的占位，避免把带消息的构造调用误识别成无参调用。
+    code = java_code_only(text, literal="0")
+    code = re.sub(r"@(?:org\.jspecify\.annotations\.)?(?:NullMarked|NullUnmarked|NonNull|Nullable)\b", "", code)
+    owner = single_type(code)
+    if not owner or owner["kind"] != "class" or not code[owner.end():].lstrip().startswith("{"):
+        return []
+    name = owner["name"]
+    if "@" in code[:owner.start()] or re.search(r"\babstract\b", code[:owner.start()]):
+        return []
+    constructor = None
+    has_static_member = False
+    for member, end in direct_members(code):
+        if code[end] == "{" and re.fullmatch(rf"private\s+{name}\s*\(\s*\)", member):
+            constructor = end
+        elif re.search(rf"\b{name}\b", member) or not re.match(
+            r"(?:(?:public|private|protected|final)\s+)*static\s+", member
+        ):
+            return []
+        else:
+            has_static_member = True
+    if constructor is None or not has_static_member or re.search(rf"\bnew\s+{name}\b|\b{name}\s*::\s*new", code):
+        return []
+    body = method_body(code, constructor).strip()
+    if re.fullmatch(r"throw\s+new\s+(?:java\.lang\.)?AssertionError\s*\(\s*\)\s*;", body):
+        return []
+    line_no = code.count("\n", 0, constructor) + 1
+    return [Finding("ERROR", path.relative_to(root), line_no,
+                    "纯静态工具类的私有构造器必须直接执行 throw new AssertionError();")]
+
+
+def jspecify_fields(code: str, marked: bool) -> set[str]:
+    """只检查字段引用本身，不从泛型实参、数组元素或同名注解推断。"""
+    fields = set()
+    for member, end in direct_members(code):
+        if code[end] != ";":
+            continue
+        field = re.fullmatch(
+            r"(?P<prefix>(?:(?:public|protected|private|static|final|transient|volatile|@[\w.]+)\s+)*)"
+            r"(?P<type>[\w.$]+)(?:\s*<[^;{}]+>)?\s+(?P<name>[A-Za-z_]\w*)",
+            member.partition("=")[0].strip(),
+        )
+        if not field or field["type"] in PRIMITIVE_TYPES or NULLABLE_ANNOTATION.search(field["prefix"]):
+            continue
+        if marked or jspecify_annotation(code, field["prefix"], "NonNull"):
+            fields.add(field["name"])
+    return fields
+
+
+def field_null_checks(body: str, parameters: str, fields: set[str]) -> Iterator[tuple[int, str]]:
+    """只检查字段自身的直接比较和断言，名称被遮蔽时仅认显式 this。"""
+    for field in sorted(fields):
+        if field not in body:
+            continue
+        shadowed = re.search(rf"\b{field}\b", parameters) or re.search(
+            rf"\b(?!(?:return|assert)\b)[\w.$>\]]+\s+{field}\b|(?:\(|,|\b)\s*{field}\s*\)?\s*->", body
+        )
+        qualifier = r"this\s*\.\s*" if shadowed else r"(?:this\s*\.\s*)?"
+        reference = rf"{qualifier}{field}\b"
+        for match in re.finditer(
+            rf"(?:^|\b(?:return|assert)\b|[(&|?:,=])\s*(?P<left>{reference})\s*(?:==|!=)\s*null\b"
+            rf"|\bnull\s*(?:==|!=)\s*{reference}(?=\s*(?:[);?:,]|&&|\|\|))"
+            rf"|\b(?:Objects\.(?:requireNonNull|isNull|nonNull)|(?:AssertUtils|Assert)\.notNull)"
+            rf"\s*\(\s*{reference}\s*(?=[,)])", body
+        ):
+            yield match.start("left") if match["left"] else match.start(), field
 
 
 def check_redundant_jspecify_checks(
@@ -439,38 +550,54 @@ def check_redundant_jspecify_checks(
     if not package_null_marked and "NonNull" not in text and "NullMarked" not in text:
         return []
 
+    text = java_code_only(text)
+    owner = single_type(text)
+    class_marked = package_null_marked and "NullUnmarked" not in text
+    fields = set()
+    if owner:
+        class_marked = jspecify_default(text, text[:owner.start()], package_null_marked)
+    if owner and owner["kind"] == "class":
+        # 泛型类的类型变量可能有可空上界，只检查显式非空字段。
+        generic = text[owner.end():].lstrip().startswith("<")
+        fields = jspecify_fields(text, class_marked and not generic)
     findings: list[Finding] = []
     for method in METHOD_WITH_BODY.finditer(text):
-        annotations = method.group("annotations")
-        scope = text[: method.start()] + annotations
-        marked_at = last_match_start(NULL_MARKED_ANNOTATION, scope)
-        unmarked_at = last_match_start(NULL_UNMARKED_ANNOTATION, scope)
-        null_marked = marked_at > unmarked_at if max(marked_at, unmarked_at) >= 0 else package_null_marked
+        scope = text[method.start():method.start("name")]
+        null_marked = jspecify_default(text, scope, class_marked)
         body_start = method.end() - 1
         body = method_body(text, body_start)
+        if owner and method["name"] != owner["name"]:
+            for offset, field in field_null_checks(body, method["params"], fields):
+                findings.append(Finding(
+                    "WARN", path.relative_to(root), text.count("\n", 0, body_start + 1 + offset) + 1,
+                    f"JSpecify 非空字段 {field} 疑似重复判空或断言，请核对初始化与输入边界",
+                ))
         statement_ends = [match.end() for match in re.finditer(";", body)]
         leading_statements = body[: statement_ends[min(4, len(statement_ends) - 1)]] if statement_ends else body
 
         for parameter in split_parameters(method.group("params")):
             name_match = re.search(r"(?P<name>[A-Za-z_]\w*)\s*(?:\[\])?\s*$", parameter)
-            if not name_match or NULLABLE_ANNOTATION.search(parameter):
+            if not name_match:
+                continue
+            root_type = parameter[:name_match.start()].partition("<")[0]
+            if NULLABLE_ANNOTATION.search(root_type):
                 continue
             parameter_type = re.sub(r"@[\w.]+(?:\([^)]*\))?\s*", "", parameter[: name_match.start()])
             parameter_type = re.sub(r"\bfinal\s+", "", parameter_type).strip().removesuffix("...").strip()
             if parameter_type in PRIMITIVE_TYPES:
                 continue
-            if not (NONNULL_ANNOTATION.search(parameter) or null_marked):
+            if not (null_marked or jspecify_annotation(text, root_type, "NonNull")):
                 continue
             if UNTRUSTED_PARAMETER_ANNOTATION.search(parameter):
                 continue
 
             name = re.escape(name_match.group("name"))
             redundant_assertion = re.search(
-                rf"\b(?:Objects\.requireNonNull|(?:AssertUtils|Assert)\.notNull)\s*\(\s*{name}\b",
+                rf"\b(?:Objects\.requireNonNull|(?:AssertUtils|Assert)\.notNull)\s*\(\s*{name}\s*(?=[,)])",
                 leading_statements,
             )
             redundant_ternary = re.search(
-                rf"\b{name}\s*==\s*null\s*\?\s*null\s*:\s*{name}\s*\.",
+                rf"(?<![\w.]){name}\s*==\s*null\s*\?\s*null\s*:\s*{name}\s*\.",
                 body,
             )
             for match in (redundant_assertion, redundant_ternary):
@@ -630,6 +757,7 @@ def check_file(
     rel = path.relative_to(root)
     text = path.read_text(encoding="utf-8", errors="ignore")
     findings.extend(check_test_method_names(path, root, text))
+    findings.extend(check_static_utility_constructor(path, root, text))
     findings.extend(check_redundant_jspecify_checks(path, root, text, package_null_marked))
     findings.extend(check_spring_bean_annotations(path, root, text, spring_enabled, lombok_enabled))
     findings.extend(check_nested_ternary_expressions(path, root, text))
@@ -823,7 +951,7 @@ def run(root: Path, profile: str = "wind") -> list[Finding]:
         path.parent
         for path in files
         if path.name == "package-info.java"
-        and NULL_MARKED_ANNOTATION.search(path.read_text(encoding="utf-8", errors="ignore"))
+        and jspecify_default(java_code_only(path.read_text(encoding="utf-8", errors="ignore")))
     }
     for path in files:
         spring_enabled, lombok_enabled = module_frameworks(path, root)

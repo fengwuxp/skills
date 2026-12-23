@@ -18,6 +18,197 @@ class ReadabilityBoundaryTests(unittest.TestCase):
     def finding_shape(self, findings):
         return [(item.severity, item.path.as_posix(), item.line_no) for item in findings]
 
+    def testJSpecifyChecksOnlyTheDeclaredFieldReference(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            name = "src/main/java/sample/Labels.java"
+            self.write_source(root, name, """package sample;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import java.util.List;
+import java.util.Objects;
+class Labels {
+    @NonNull private final String code = "A";
+    private @NonNull List<@Nullable String> labels = List.of();
+    private @Nullable String note;
+    private List<@NonNull String> tags;
+
+    String read(@NonNull Labels other, @Nullable String code) {
+        Objects.requireNonNull(other.note);
+        Objects.requireNonNull(other.getNote());
+        // Objects.requireNonNull(other);
+        if (code == null || tags == null || note == null) return "missing";
+        if (this.code == null) return "default";
+        return Objects.requireNonNull(labels).toString();
+    }
+
+    @Nullable String getNote() { return note; }
+    boolean present() { return null != code; }
+    void check() { assert code != null; }
+}
+""")
+            for profile in ("java", "wind"):
+                with self.subTest(profile=profile):
+                    findings = run(root, profile=profile)
+                    self.assertEqual([("WARN", name, n) for n in (17, 18, 22, 23)], self.finding_shape(findings))
+                    self.assertTrue(all("非空字段" in item.message for item in findings))
+
+    def testJSpecifyFieldScopeAndShadowing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_source(root, "sample/package-info.java", "@org.jspecify.annotations.NullMarked package sample;")
+            self.write_source(root, "sample/Names.java", """package sample;
+class Names {
+    private String name = "A";
+    boolean available() { return name != null; }
+    boolean local() { String name = null; return name != null; }
+    boolean different(sample.sub.Other other) { return other.name == null; }
+}
+""")
+            self.write_source(root, "sample/Legacy.java", """package sample;
+@org.jspecify.annotations.NullUnmarked
+class Legacy {
+    private String name;
+    boolean missing() { return this.name == null; }
+}
+""")
+            self.write_source(root, "sample/sub/Other.java", """package sample.sub;
+import lombok.NonNull;
+public class Other {
+    @NonNull public String name;
+    boolean missing() { return this.name == null; }
+}
+""")
+            self.assertEqual([("WARN", "sample/Names.java", 4)], self.finding_shape(run(root, profile="java")))
+
+    def testJSpecifyExcludesInitializationAndUnrelatedExpressions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_source(root, "sample/Label.java", """package sample;
+import org.jspecify.annotations.NonNull;
+class Label {
+    private @NonNull String code;
+
+    public Label() {
+        if (this.code == null) this.code = "initial";
+    }
+
+    boolean missing(Label other) {
+        return other . code == null;
+    }
+}
+""")
+            self.write_source(root, "other/package-info.java", "// @NullMarked\npackage other;")
+            self.write_source(root, "other/Plain.java", """package other;
+class Plain {
+    private String note;
+    boolean missing() { return note == null; }
+}
+""")
+            self.write_source(root, "sample/Outer.java", """package sample;
+import org.jspecify.annotations.*;
+@NullMarked
+class Outer {
+    private String name = "value";
+    final Runnable action = new Runnable() {
+        @Nullable String name;
+        @Override
+        public void run() { if (this.name == null) return; }
+    };
+}
+""")
+            self.assertEqual([], run(root, profile="java"))
+
+    def testJSpecifyDoesNotInferNonNullFromUnrelatedAnnotations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_source(root, "sample/Inputs.java", """package sample;
+import java.util.List;
+import java.util.Objects;
+import org.jspecify.annotations.*;
+class Inputs {
+    @NullMarked void first(String value) { value.trim(); }
+    void second(List<@NonNull String> values) { Objects.requireNonNull(values); }
+    void third(String value) { Objects.requireNonNull(value); }
+}
+""")
+            self.write_source(root, "sample/Other.java", """package sample;
+import lombok.NonNull;
+import java.util.Objects;
+class Other {
+    void second(@NonNull String value) { Objects.requireNonNull(value); }
+}
+""")
+            self.assertEqual([], run(root, profile="java"))
+
+    def testJSpecifyKeepsTypeAndMethodScopesSeparate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_source(root, "Label.java", """import org.jspecify.annotations.NonNull;
+class Label { @NonNull String code = "A"; boolean missing() { return code == null; } }
+""")
+            self.write_source(root, "Printer.java", """import org.jspecify.annotations.*;
+import java.util.*;
+@NullMarked
+interface Printer {
+    default void print(List<@Nullable String> labels) { Objects.requireNonNull(labels); }
+    @NullUnmarked default void other(String memo) { Objects.requireNonNull(memo); }
+}
+""")
+            self.assertEqual([("WARN", "Label.java", 2), ("WARN", "Printer.java", 5)],
+                             self.finding_shape(run(root, profile="java")))
+
+    def testStaticOnlyPrivateConstructorMustThrowAssertionError(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            name = "sample/DateSupport.java"
+            for body in ("", "// throw new AssertionError();\n", "assert false;",
+                         'throw new AssertionError("no instances");', "throw new UnsupportedOperationException();"):
+                self.write_source(root, name, f"""package sample;
+final class DateSupport {{
+    private DateSupport() {{ {body} }}
+    static int year() {{ return 2026; }}
+}}
+""")
+                for profile in ("java", "wind"):
+                    with self.subTest(body=body, profile=profile):
+                        findings = run(root, profile=profile)
+                        self.assertEqual([("ERROR", name, 3)], self.finding_shape(findings))
+                        self.assertIn("throw new AssertionError();", findings[0].message)
+
+            self.write_source(root, name, """package sample;
+@org.jspecify.annotations.NullMarked
+final class DateSupport {
+    private DateSupport() {}
+    @org.jspecify.annotations.NonNull
+    static String format() { return "date"; }
+}
+""")
+            self.assertEqual([("ERROR", name, 4)], self.finding_shape(run(root)))
+
+    def testStaticConstructorRulePreservesActualInstances(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_source(root, "sample/Names.java", """final class Names {
+    private Names() {
+        throw new AssertionError();
+    }
+    static final String DEFAULT = "default";
+}
+""")
+            self.write_source(root, "sample/KeySupport.java", """final class KeySupport {
+    private KeySupport() {}
+    static KeySupport create() { return new KeySupport(); }
+}
+""")
+            self.write_source(root, "sample/IdUtils.java", """class IdUtils {
+    private IdUtils() {}
+    static int max() { return 10; }
+    int getId() { return 1; }
+}
+""")
+            self.assertEqual([], run(root))
+
     def testRejectsPairedNestedTernaries(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

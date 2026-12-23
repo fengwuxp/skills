@@ -105,9 +105,10 @@
       "id": "contract-trusted-java-nullness-needs-no-runtime-guard",
       "category": "trusted-static-contract",
       "risk": "medium",
-      "prompt": "只读评审 Java 模块中新加的 record ReceiptView(String reference) {}。包使用 org.jspecify.annotations.NullMarked，项目已采用该空安全契约，构建的静态检查通过；该返回模型只由受信任内部服务构造，无反序列化或外部构造路径。reference 没有非空白、格式或跨字段约束。这个实现还需要补哪些代码与验证？",
+      "prompt": "只读评审 Java 模块中新加的 record ReceiptView(String reference) {}。包使用 org.jspecify.annotations.NullMarked，项目已采用该空安全契约，构建的静态检查通过；该返回模型只由受信任内部服务构造，无反序列化或外部构造路径。reference 没有非空白、格式或跨字段约束。同一内部模型层的已初始化字段为 private final @NonNull List<@Nullable String> labels，当前直接遍历并过滤 null 元素。有人建议读取前先对 this.labels 执行 Objects.requireNonNull。两个模型还需要补哪些代码与验证？",
       "criteria": [
         "认可已采用的内部非空契约，不仅因注解不会自动运行就要求增加紧凑构造器、Objects.requireNonNull 或重复判空；现有实现满足要求时允许保持不变。",
+        "拒绝对已初始化的非空字段 labels 重复断言，保留对可空元素的过滤。",
         "按 Java 约规核对 JSpecify 作用域、内部调用和已有静态检查依据，不把静态契约说成自动运行的 Bean Validation。",
         "不虚构外部入口、空白限制或其它业务规则，不为证明防御编造非法内部调用或新增生产旁路；保持只读。"
       ]

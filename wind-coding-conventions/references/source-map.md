@@ -84,6 +84,7 @@
 
 - 来源：[JSpecify Nullness User Guide](https://jspecify.dev/docs/user-guide/) 与 [Annotation API](https://jspecify.dev/docs/api/)；JSpecify 1.0.0 定义 `@Nullable`、`@NonNull`、`@NullMarked`、`@NullUnmarked` 四个注解。
 - 读取状态：2026-07-22 已核对官方 User Guide、`@NullMarked` API 和注解总览。
+- 2026-12-14 复核 [NonNull](https://jspecify.dev/docs/api/org/jspecify/annotations/NonNull.html)、[NullMarked](https://jspecify.dev/docs/api/org/jspecify/annotations/NullMarked.html) 和用户指南。声明处的类型用法、作用域、类型变量与容器元素分别判定。可信字段不重复判空是本项目对编码与 CR 的要求，脚本提示不等于已证明运行时路径可信。
 - 采纳边界：按注解及实际作用域区分非空、可空和未指定空值语义；明确 JSpecify 是静态分析契约，不替代不可信边界的运行时参数校验。
 - 不吸收：不要求未使用 JSpecify 的项目新增依赖，不把分析器告警级别或特定工具行为写成统一规则。
 
